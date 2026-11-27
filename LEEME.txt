@@ -1,0 +1,26 @@
+SENSOCHEF - PROTOTIPO WEB INICIAL
+
+PARA ABRIR:
+1. Descomprime la carpeta SensoChef.
+2. Abre Visual Studio Code.
+3. Selecciona Archivo > Abrir carpeta y elige SensoChef.
+4. Abre index.html con Live Server (si lo tienes instalado), o abre index.html directamente en el navegador.
+
+PARA PUBLICAR EN NETLIFY:
+1. Entra a https://app.netlify.com/drop
+2. Inicia sesión.
+3. Arrastra la carpeta SensoChef completa al área de publicación.
+4. Netlify creará una URL pública.
+
+IMPORTANTE:
+Esta versión incluye recetario, temporizador, juego, registro de demostración y panel local.
+Los registros se guardan únicamente en el navegador mediante localStorage. No son compartidos entre dispositivos
+ni están protegidos como un sistema real de cuentas. No ingreses datos personales reales ni la uses para
+seguimiento real de menores hasta configurar Firebase Authentication, Firestore y reglas de seguridad.
+
+Siguiente fase:
+Configurar un proyecto Firebase, autenticar roles de estudiante/docente, guardar registros en Firestore
+y restringir el panel docente mediante permisos.
+
+VERSIÓN CON SELECTOR DE PERFILES:
+La página incluye botones separados para estudiante y docente y una pantalla de acceso visual. El formulario aún no autentica usuarios: se debe conectar Firebase Authentication y aplicar reglas de autorización antes de habilitar cuentas reales.
