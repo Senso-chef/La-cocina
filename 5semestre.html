@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SensoChef | Planeaciones Montaje y Atención al Comensal (5.º Semestre)</title>
+  <style>
+    :root {
+      --azul-marino: #153152;
+      --azul-oscuro: #0e223a;
+      --amarillo-sol: #f5b82e;
+      --fondo-crema: #fffaf0;
+      --fondo-suave: #fef4dc;
+      --tarjeta: #ffffff;
+      --borde-madera: #d8b482;
+      --naranja-boton: #e86f1c;
+      --naranja-oscuro: #c4570d;
+      --texto: #153152;
+      --texto-suave: #455a72;
+      --exito: #2e7d32;
+      --error: #b71c1c;
+
+      --sentido-vista: #1d8fe1;
+      --sentido-oido: #f39c12;
+      --sentido-olfato: #7cb342;
+      --sentido-gusto: #e91e63;
+      --sentido-tacto: #7b1fa2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, var(--fondo-crema) 0%, var(--fondo-suave) 100%);
+      color: var(--texto);
+      line-height: 1.65;
+      font-size: 17px;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: var(--azul-marino);
+      color: #ffffff;
+      padding: 0.85rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 4px solid var(--amarillo-sol);
+      box-shadow: 0 3px 10px rgba(21, 49, 82, 0.16);
+    }
+
+    .nav-contenedor {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.35rem;
+    }
+
+    .marca-mini-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: contain;
+      padding: 2px;
+      border: 2px solid var(--amarillo-sol);
+      background-color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.4rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      background-color: var(--naranja-boton);
+      outline: 2px solid var(--amarillo-sol);
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3rem;
+    }
+
+    section {
+      margin-bottom: 2.25rem;
+    }
+
+    .tarjeta {
+      background-color: var(--tarjeta);
+      border: 2px solid var(--borde-madera);
+      border-radius: 18px;
+      padding: 1.75rem;
+      box-shadow: 0 6px 18px rgba(21, 49, 82, 0.06);
+    }
+
+    h1, h2, h3, h4 {
+      margin-top: 0;
+      color: var(--azul-marino);
+      line-height: 1.3;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.75rem;
+      align-items: center;
+      background: linear-gradient(135deg, #ffffff 0%, #fff6df 100%);
+    }
+
+    .logo-portada-caja {
+      text-align: center;
+      background-color: #ffffff;
+      border: 2.5px solid var(--amarillo-sol);
+      border-radius: 18px;
+      padding: 1.15rem;
+      box-shadow: 0 6px 16px rgba(21, 49, 82, 0.08);
+    }
+
+    .logo-portada-img {
+      max-width: 100%;
+      max-height: 320px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 14px;
+      display: block;
+      margin: 0 auto;
+      filter: contrast(1.03);
+    }
+
+    .lema {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--naranja-boton);
+      margin-bottom: 0.35rem;
+    }
+
+    .sentidos-barra {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .pildora-sentido {
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .grid-tarjetas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .item-visual {
+      background-color: var(--fondo-crema);
+      border: 1.5px solid var(--borde-madera);
+      border-radius: 14px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .pictograma {
+      font-size: 2.3rem;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      background-color: var(--fondo-suave);
+      color: var(--azul-marino);
+      border: 1px solid var(--borde-madera);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-top: 0.35rem;
+    }
+
+    .btn {
+      background-color: var(--naranja-boton);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.65rem 1.1rem;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn:hover,
+    .btn:focus {
+      background-color: var(--naranja-oscuro);
+      outline: 2px solid var(--azul-marino);
+      outline-offset: 2px;
+    }
+
+    .btn-secundario {
+      background-color: var(--fondo-suave);
+      color: var(--azul-marino);
+      border: 1.5px solid var(--azul-marino);
+    }
+
+    .btn-secundario:hover {
+      background-color: #fde8b8;
+    }
+
+    .btn-activo {
+      background-color: var(--azul-marino);
+      color: #ffffff;
+      border: 1.5px solid var(--azul-marino);
+    }
+
+    /* Cronómetro */
+    .cronometro-panel {
+      background: linear-gradient(135deg, var(--fondo-crema) 0%, var(--fondo-suave) 100%);
+      border: 2px solid var(--amarillo-sol);
+      border-radius: 16px;
+      padding: 1.35rem;
+      text-align: center;
+    }
+
+    .cronometro-display {
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--azul-marino);
+      background-color: #ffffff;
+      border: 2px solid var(--borde-madera);
+      border-radius: 14px;
+      padding: 0.5rem 1.25rem;
+      display: inline-block;
+      margin: 0.5rem 0 1rem;
+    }
+
+    .cronometro-display.finalizado {
+      border-color: var(--naranja-boton);
+      background-color: #fff0e5;
+      color: var(--naranja-oscuro);
+    }
+
+    .cronometro-controles,
+    .cronometro-presets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    /* Filtros y catálogo */
+    .filtros-continente {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .buscador-box {
+      margin-bottom: 1.25rem;
+    }
+
+    .buscador-input {
+      width: 100%;
+      max-width: 520px;
+      padding: 0.7rem 1rem;
+      border: 2px solid var(--borde-madera);
+      border-radius: 10px;
+      font-size: 1rem;
+      background-color: var(--fondo-crema);
+      color: var(--texto);
+    }
+
+    .buscador-input:focus {
+      border-color: var(--naranja-boton);
+      outline: none;
+      background-color: #ffffff;
+    }
+
+    .lista-botones-recetas {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .receta-card-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-align: left;
+      background-color: var(--fondo-crema);
+      border: 2px solid var(--borde-madera);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      cursor: pointer;
+      font-size: 0.96rem;
+      color: var(--texto);
+    }
+
+    .receta-card-btn:hover {
+      border-color: var(--naranja-boton);
+      background-color: var(--fondo-suave);
+    }
+
+    .receta-card-btn.seleccionada {
+      border-color: var(--azul-marino);
+      background-color: #fde9ba;
+      font-weight: 700;
+    }
+
+    .detalle-receta {
+      border-top: 2px dashed var(--borde-madera);
+      padding-top: 1.5rem;
+    }
+
+    .receta-cabecera {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .layout-receta-superior {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+      align-items: start;
+      margin-bottom: 1.35rem;
+    }
+
+    .ingredientes-caja {
+      background-color: var(--fondo-suave);
+      border: 1.5px solid var(--amarillo-sol);
+      border-radius: 14px;
+      padding: 1.15rem 1.35rem;
+    }
+
+    .ingredientes-lista {
+      margin: 0.5rem 0 0;
+      padding-left: 1.25rem;
+    }
+
+    .ingredientes-lista li {
+      margin-bottom: 0.3rem;
+    }
+
+    .foto-clase-caja {
+      background-color: var(--fondo-crema);
+      border: 2px dashed var(--borde-madera);
+      border-radius: 14px;
+      padding: 1.15rem;
+      text-align: center;
+    }
+
+    .foto-clase-marco {
+      width: 100%;
+      min-height: 210px;
+      max-height: 290px;
+      border-radius: 12px;
+      background-color: #ffffff;
+      border: 1px solid var(--borde-madera);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin: 0.65rem 0 0.9rem;
+      padding: 0.5rem;
+    }
+
+    .foto-clase-marco img {
+      width: 100%;
+      height: 100%;
+      max-height: 270px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .acciones-foto {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .paso-lista {
+      list-style: none;
+      padding: 0;
+      margin: 0.75rem 0 0;
+    }
+
+    .paso-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 0.85rem 1rem;
+      border: 1.5px solid var(--borde-madera);
+      border-radius: 12px;
+      margin-bottom: 0.7rem;
+      background-color: var(--fondo-crema);
+    }
+
+    .paso-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 0.25rem;
+      accent-color: var(--naranja-boton);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .paso-completado {
+      text-decoration: line-through;
+      color: var(--texto-suave);
+      opacity: 0.75;
+    }
+
+    .barra-fondo {
+      width: 100%;
+      height: 22px;
+      background-color: var(--fondo-suave);
+      border: 1px solid var(--borde-madera);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.75rem 0;
+    }
+
+    .barra-relleno {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--amarillo-sol) 0%, var(--naranja-boton) 100%);
+      transition: width 0.3s ease;
+    }
+
+    /* Quiz */
+    .quiz-cabecera {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .quiz-audio-controles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .opciones-quiz {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin: 1.15rem 0;
+    }
+
+    .opcion-fila {
+      display: flex;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+
+    .opcion-btn {
+      flex: 1;
+      text-align: left;
+      background-color: var(--fondo-crema);
+      color: var(--texto);
+      border: 2px solid var(--borde-madera);
+      border-radius: 12px;
+      padding: 0.85rem 1.05rem;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .opcion-btn:hover {
+      border-color: var(--naranja-boton);
+      background-color: var(--fondo-suave);
+    }
+
+    .opcion-voz-btn {
+      background-color: var(--fondo-suave);
+      color: var(--azul-marino);
+      border: 2px solid var(--borde-madera);
+      border-radius: 12px;
+      padding: 0 0.9rem;
+      font-size: 1.05rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .opcion-voz-btn:hover,
+    .opcion-voz-btn:focus {
+      border-color: var(--azul-marino);
+      background-color: #fde8b8;
+      outline: 2px solid var(--azul-marino);
+      outline-offset: 1px;
+    }
+
+    .retroalimentacion {
+      min-height: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+    }
+
+    .correcto {
+      color: var(--exito);
+    }
+
+    .incorrecto {
+      color: var(--error);
+    }
+
+    /* Rúbrica docente */
+    .rubrica-tabla-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+
+    .rubrica-tabla {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      font-size: 0.94rem;
+    }
+
+    .rubrica-tabla th,
+    .rubrica-tabla td {
+      border: 1.5px solid var(--borde-madera);
+      padding: 0.75rem;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .rubrica-tabla th {
+      background-color: var(--azul-marino);
+      color: #ffffff;
+    }
+
+    .celda-puntaje-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background-color: var(--fondo-crema);
+      color: var(--texto);
+      border: 1.5px solid transparent;
+      border-radius: 10px;
+      padding: 0.5rem 0.6rem;
+      cursor: pointer;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .celda-puntaje-btn:hover {
+      background-color: var(--fondo-suave);
+      border-color: var(--naranja-boton);
+    }
+
+    .celda-puntaje-btn.activa {
+      background-color: #fde9ba;
+      border-color: var(--azul-marino);
+      font-weight: 700;
+      box-shadow: inset 0 0 0 1px var(--azul-marino);
+    }
+
+    .rubrica-resumen {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background-color: var(--fondo-suave);
+      border: 1.5px solid var(--amarillo-sol);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+    }
+
+    footer {
+      background-color: var(--azul-marino);
+      color: #ffffff;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      border-top: 4px solid var(--amarillo-sol);
+    }
+
+    footer p {
+      margin: 0.25rem 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-contenedor">
+      <a href="#inicio" class="marca">
+        <img
+          src="./logo-sensochef.jpg"
+          alt="Logo SensoChef"
+          class="marca-mini-logo"
+          onerror="this.style.display='none'"
+        />
+        <span>SensoChef</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#cronometro">Cronómetro</a></li>
+          <li><a href="#recetas">Planeaciones (9)</a></li>
+          <li><a href="#ingredientes">Equipo y montaje</a></li>
+          <li><a href="#utensilios">Recursos de taller</a></li>
+          <li><a href="#tecnicas">Transversalidad y PEC</a></li>
+          <li><a href="#actividades">Actividades</a></li>
+          <li><a href="#progreso">Mi progreso</a></li>
+          <li><a href="#rubrica">Rúbrica docente</a></li>
+          <li><a href="index.html">Regresar a la pagína anterior</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Portada -->
+    <section id="inicio" class="tarjeta hero">
+      <div>
+        <p class="lema">Cocina con Sentido, Sabores sin Barreras</p>
+        <h1>Atiende al Comensal de Acuerdo con el Tipo de Servicio · 5.º Semestre</h1>
+        <p>
+          Aplicación educativa inclusiva para la especialidad de Preparación de Alimentos
+          y Bebidas (CBTis No. 92 · Ciclo escolar 2025–2026). Integra las planeaciones
+          didácticas de los submódulos <em>Prepara el servicio de atención al comensal
+          conforme al protocolo y etiqueta</em> (80 h) y <em>Atiende al comensal en eventos</em>
+          (112 h) con lectura en voz alta, cronómetro, evidencia fotográfica y rúbrica[cite: 50, 70].
+        </p>
+
+        <div class="sentidos-barra" aria-label="Estímulos sensoriales del servicio">
+          <span class="pildora-sentido" style="background-color: var(--sentido-vista);">👁️ Vista</span>
+          <span class="pildora-sentido" style="background-color: var(--sentido-oido);">👂 Oído</span>
+          <span class="pildora-sentido" style="background-color: var(--sentido-olfato);">👃 Olfato</span>
+          <span class="pildora-sentido" style="background-color: var(--sentido-gusto);">👅 Gusto</span>
+          <span class="pildora-sentido" style="background-color: var(--sentido-tacto);">✋ Tacto</span>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+          <a href="#recetas" class="btn" style="text-decoration:none;">Explorar planeaciones</a>
+          <a href="#cronometro" class="btn btn-secundario" style="text-decoration:none;">Abrir cronómetro</a>
+        </div>
+      </div>
+
+      <div class="logo-portada-caja">
+        <img
+          src="./logo-sensochef.jpg"
+          alt="Logotipo oficial de SensoChef: robot chef con cuchara de madera y charola, sobre letrero Cocina con Sentido, Sabores sin Barreras"
+          class="logo-portada-img"
+          onerror="this.replaceWith(crearRespaldoLogo())"
+        />
+        <p style="margin:0.65rem 0 0; font-size:0.88rem; color:var(--texto-suave);">
+          Plantel: <strong>CBTis No. 92</strong> · Ciclo: <strong>2025–2026</strong>[cite: 50, 70]
+        </p>
+      </div>
+    </section>
+
+    <!-- Cronómetro -->
+    <section id="cronometro" class="tarjeta">
+      <h2>⏱️ Cronómetro de prácticas y exposiciones</h2>
+      <p>Controla tiempos de montaje práctico, exposiciones por equipo (5–7 min), simulacros o servicio en sala[cite: 76]:</p>
+
+      <div class="cronometro-panel">
+        <div class="cronometro-presets">
+          <button type="button" class="btn btn-secundario" onclick="setTimerMinutes(5)">5 min (Exposición)</button>
+          <button type="button" class="btn btn-secundario" onclick="setTimerMinutes(7)">7 min (Ronda equipo)</button>
+          <button type="button" class="btn btn-secundario" onclick="setTimerMinutes(10)">10 min (Simulacro)</button>
+          <button type="button" class="btn btn-secundario" onclick="setTimerMinutes(15)">15 min (Montaje)</button>
+          <button type="button" class="btn btn-secundario" onclick="setTimerMinutes(25)">25 min (Práctica)</button>
+        </div>
+
+        <div id="timerDisplay" class="cronometro-display" aria-live="polite">05:00</div>
+
+        <div class="cronometro-controles">
+          <button type="button" class="btn" onclick="startTimer()">▶️ Iniciar</button>
+          <button type="button" class="btn btn-secundario" onclick="pauseTimer()">⏸️ Pausar</button>
+          <button type="button" class="btn btn-secundario" onclick="resetTimer()">🔄 Reiniciar</button>
+        </div>
+
+        <p id="timerStatus" style="margin:0; font-weight:600; color:var(--texto-suave);">
+          Listo para iniciar.
+        </p>
+      </div>
+    </section>
+
+    <!-- Módulo de Planeaciones -->
+    <section id="recetas" class="tarjeta">
+      <h2>📋 Secuencias y Prácticas de Planeación Didáctica (5.º Semestre)</h2>
+      <p>Filtra por bloque de la planeación o busca una práctica, evento, protocolo o concepto:</p>
+
+      <div class="filtros-continente" id="continentFilters">
+        <button type="button" class="btn btn-activo" data-continente="Todos">📚 Todas (9)</button>
+        <button type="button" class="btn btn-secundario" data-continente="Montaje">🥂 Montaje y Servilletas (3)</button>
+        <button type="button" class="btn btn-secundario" data-continente="Servicio">🤵 Tipos de Servicio y Charolas (3)</button>
+        <button type="button" class="btn btn-secundario" data-continente="Operación">📝 Comandas, Uniforme y Proyecto (3)</button>
+      </div>
+
+      <div class="buscador-box">
+        <label for="searchRecipe" class="etiqueta" style="margin-bottom:0.4rem;">Buscar práctica o tema de planeación:</label><br />
+        <input
+          type="text"
+          id="searchRecipe"
+          class="buscador-input"
+          placeholder="Ej. Montaje, Servilleta, Francés, Comanda, Charola, Uniforme, Restaurante..."
+        />
+      </div>
+
+      <div id="recipeGrid" class="lista-botones-recetas"></div>
+
+      <div class="detalle-receta" id="recipeDetail">
+        <div class="receta-cabecera">
+          <div>
+            <span id="recipeBadge" class="etiqueta">🥂 Montaje y Servilletas</span>
+            <h3 id="recipeTitle" style="font-size:1.55rem; margin-top:0.4rem; margin-bottom:0;">
+              Disposición de mesas y tipos de montaje según el evento
+            </h3>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <button type="button" class="btn" onclick="speakRecipe()">🔊 Escuchar práctica</button>
+            <button type="button" class="btn btn-secundario" onclick="stopSpeech()">⏹️ Detener voz</button>
+          </div>
+        </div>
+
+        <div class="layout-receta-superior">
+          <div class="ingredientes-caja">
+            <h4>🧰 Recursos, materiales y evidencias de la planeación</h4>
+            <ul id="recipeIngredients" class="ingredientes-lista"></ul>
+          </div>
+
+          <div class="foto-clase-caja">
+            <h4>📸 Fotografía de evidencia en clase / montaje</h4>
+            <div id="recipePhotoPreview" class="foto-clase-marco"></div>
+            <input
+              type="file"
+              id="recipePhotoInput"
+              accept="image/*"
+              style="display:none;"
+              onchange="handlePhotoUpload(event)"
+            />
+            <div class="acciones-foto">
+              <button
+                type="button"
+                class="btn"
+                onclick="document.getElementById('recipePhotoInput').click()"
+              >
+                📷 Subir / Tomar foto
+              </button>
+              <button
+                type="button"
+                class="btn btn-secundario"
+                onclick="removeRecipePhoto()"
+              >
+                🗑️ Quitar foto
+              </button>
+            </div>
+            <p style="margin:0.55rem 0 0; font-size:0.85rem; color:var(--texto-suave);">
+              Guarda aquí la evidencia fotográfica del montaje, simulacro o actividad en el aula.
+            </p>
+          </div>
+        </div>
+
+        <h4>👣 Actividades y pasos sugeridos (Apertura, Desarrollo y Cierre — marca cada paso)</h4>
+        <ul id="recipeSteps" class="paso-lista"></ul>
+      </div>
+    </section>
+
+    <!-- Equipo y montaje -->
+    <section id="ingredientes" class="tarjeta">
+      <h2>🥂 Mobiliario, mantelería, vajilla, cristalería y plaqué</h2>
+      <p>Elementos clave contemplados en las prácticas de montaje y servicio[cite: 59, 68]:</p>
+      <div class="grid-tarjetas">
+        <div class="item-visual">
+          <span class="pictograma" aria-hidden="true">🪑</span>
+          <strong>Mesas y sillas según evento</strong>
+          <div><span class="etiqueta">Redondas, rectangulares, cuadradas · Aforo</span></div>
+        </div>
+        <div class="item-visual">
+          <span class="pictograma" aria-hidden="true">🧻</span>
+          <strong>Mantelería y servilletas de tela</strong>
+          <div><span class="etiqueta">Triángulo, bolsa para cubiertos, copa o flor</span></div>
+        </div>
+        <div class="item-visual">
+          <span class="pictograma" aria-hidden="true">🍽️</span>
+          <strong>Vajilla, cubiertos y centros de mesa</strong>
+          <div><span class="etiqueta">Platos base, trinche, panero · Simetría y orden</span></div>
+        </div>
+        <div class="item-visual">
+          <span class="pictograma" aria-hidden="true">🍷</span>
+          <strong>Cristalería y charolas</strong>
+          <div><span class="etiqueta">Agua, vino tinto/blanco, cóctel · Rectangular/Redonda</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recursos de taller -->
+    <section id="utensilios" class="tarjeta">
+      <h2>🛠️ Recursos didácticos, equipo de taller y de limpieza</h2>
+      <div class="grid-tarjetas">
+        <div class="item-visual">
+          <span class="pictograma" aria-hidden="true">📋</span>
+          <strong>Comandas y guías de trabajo</strong>
+          <div><span class="etiqueta">Manuales, digitales o electrónicas · Roles</span></div>
+        </div>
+        <div class="item-visual">
+          <span class="pictograma" aria-hidden="true">⚖️</span>
+          <strong>Charolas, pinzas, cucharones y fuentes</strong>
+          <div><span class="etiqueta">Agarre, equilibrio, postura y seguridad</span></div>
+        </div>
+        <div class="item-visual">
+          <span class="pictograma" aria-hidden="true">👔</span>
+          <strong>Uniforme y presentación personal</strong>
+          <div><span class="etiqueta">Camisa/blusa, delantal, paño, calzado cerrado</span></div>
+        </div>
+        <div class="item-visual">
+          <span class="pictograma" aria-hidden="true">🧼</span>
+          <strong>Equipo e insumos de limpieza</strong>
+          <div><span class="etiqueta">Servicios sanitarios, higiene e inocuidad</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transversalidad, PEC y Sostenibilidad -->
+    <section id="tecnicas" class="tarjeta">
+      <h2>🌱 Transversalidad curricular, PEC y Sostenibilidad (CBTis No. 92)</h2>
+      <p>Vinculación pedagógica registrada en la planeación didáctica del ciclo escolar 2025–2026[cite: 50, 52, 53, 70]:</p>
+      <div class="grid-tarjetas">
+        <div class="item-visual">
+          <span class="pictograma" aria-hidden="true">🗣️</span>
+          <strong>Currículum Fundamental</strong>
+          <div><span class="etiqueta">Lengua y Comunicación (Prog. 15) · Ciencias Naturales (Prog. 2)</span></div>
+        </div>
+        <div class="item-visual">
+          <span class="pictograma" aria-hidden="true">🤝</span>
+          <strong>Currículum Ampliado y HVYT</strong>
+          <div><span class="etiqueta">Responsabilidad Social (Prog. 2) · Empatía, metas y toma de decisiones</span></div>
+        </div>
+        <div class="item-visual">
+          <span class="pictograma" aria-hidden="true">🥗</span>
+          <strong>Proyecto Escolar Comunitario (PEC)</strong>
+          <div><span class="etiqueta">Alimentación Saludable Para Una Vida Mejor en CBTIS 92</span></div>
+        </div>
+        <div class="item-visual">
+          <span class="pictograma" aria-hidden="true">♻️</span>
+          <strong>COCEDS y Residuos</strong>
+          <div><span class="etiqueta">Sistemas socioecológicos · Compostaje y jabón por saponificación</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Actividades interactivas -->
+    <section id="actividades" class="tarjeta">
+      <h2>🎯 Actividades interactivas</h2>
+      <p>Refuerza los conceptos clave de montaje, tipos de servicio, comandas, charoleo y uniforme:</p>
+
+      <div class="quiz-cabecera">
+        <h3 id="questionText" style="margin-bottom:0; flex:1;">Pregunta</h3>
+        <div class="quiz-audio-controles">
+          <button type="button" class="btn btn-secundario" onclick="speakQuestion()">
+            🔊 Escuchar pregunta
+          </button>
+          <button type="button" class="btn btn-secundario" onclick="stopSpeech()">
+            ⏹️ Detener voz
+          </button>
+        </div>
+      </div>
+
+      <div id="optionsContainer" class="opciones-quiz"></div>
+      <p id="feedbackText" class="retroalimentacion" aria-live="polite"></p>
+      <button type="button" class="btn" onclick="nextQuestion()">Siguiente pregunta</button>
+    </section>
+
+    <!-- Progreso -->
+    <section id="progreso" class="tarjeta">
+      <h2>📊 Mi progreso en la práctica actual</h2>
+      <p id="progressRecipeName" style="font-weight:600; margin-bottom:0.25rem;">
+        Práctica: Disposición de mesas y tipos de montaje según el evento
+      </p>
+      <p id="progressText">0% completado (0 de 0)</p>
+      <div class="barra-fondo">
+        <div id="progressBar" class="barra-relleno"></div>
+      </div>
+      <button type="button" class="btn btn-secundario" onclick="resetCurrentProgress()">
+        🔄 Reiniciar pasos de esta práctica
+      </button>
+    </section>
+
+    <!-- Rúbrica docente -->
+    <section id="rubrica" class="tarjeta">
+      <h2>📝 Rúbrica de evaluación docente</h2>
+      <p>
+        Selecciona el nivel alcanzado en cada criterio durante la práctica, montaje o exposición para
+        calcular el puntaje sobre <strong>20 puntos</strong> y su equivalencia sobre <strong>10</strong>:
+      </p>
+
+      <div class="rubrica-tabla-wrap">
+        <table class="rubrica-tabla" id="rubricaTable">
+          <thead>
+            <tr>
+              <th>Criterio</th>
+              <th>Excelente (4 pts)</th>
+              <th>Bueno (3 pts)</th>
+              <th>En proceso (2 pts)</th>
+              <th>Requiere apoyo (1 pt)</th>
+            </tr>
+          </thead>
+          <tbody id="rubricaBody"></tbody>
+        </table>
+      </div>
+
+      <div class="rubrica-resumen">
+        <div>
+          <strong id="rubricaTotalText">Puntaje: 0 / 20 pts · Calificación: 0.0 / 10</strong>
+          <p id="rubricaDetalleText" style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--texto-suave);">
+            Selecciona un nivel en cada uno de los 5 criterios.
+          </p>
+        </div>
+        <button type="button" class="btn btn-secundario" onclick="resetRubrica()">
+          🔄 Limpiar evaluación
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>SensoChef — Cocina con Sentido, Sabores sin Barreras</strong></p>
+    <p>Atiende al Comensal de Acuerdo con el Tipo de Servicio · 5.º Semestre · Docente: Alma Elisa Gordillo Ponce[cite: 50, 70]</p>
+    <p>Especialidad: Preparación de Alimentos y Bebidas | CBTis No. 92 · Ciclo Escolar 2025–2026[cite: 50, 70]</p>
+  </footer>
+
+  <script>
+    function crearRespaldoLogo() {
+      const div = document.createElement("div");
+      div.style.padding = "1.5rem";
+      div.innerHTML = "<div style='font-size:3rem;'>🤖🍽️</div><strong>SensoChef</strong><br><small>Cocina con Sentido, Sabores sin Barreras</small>";
+      return div;
+    }
+
+    // ==================== CRONÓMETRO ====================
+    let timerInitialSeconds = 5 * 60;
+    let timerRemainingSeconds = 5 * 60;
+    let timerInterval = null;
+
+    function formatTime(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function updateTimerDisplay() {
+      const display = document.getElementById("timerDisplay");
+      display.textContent = formatTime(timerRemainingSeconds);
+      display.classList.toggle("finalizado", timerRemainingSeconds === 0);
+    }
+
+    function setTimerMinutes(minutes) {
+      pauseTimer();
+      timerInitialSeconds = minutes * 60;
+      timerRemainingSeconds = timerInitialSeconds;
+      updateTimerDisplay();
+      document.getElementById("timerStatus").textContent = `Temporizador ajustado a ${minutes} min.`;
+    }
+
+    function playTimerBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.45);
+      } catch (e) {}
+    }
+
+    function startTimer() {
+      if (timerInterval) return;
+      if (timerRemainingSeconds <= 0) {
+        timerRemainingSeconds = timerInitialSeconds;
+      }
+      document.getElementById("timerStatus").textContent = "Cronómetro en marcha...";
+      timerInterval = setInterval(() => {
+        if (timerRemainingSeconds > 0) {
+          timerRemainingSeconds--;
+          updateTimerDisplay();
+        }
+        if (timerRemainingSeconds <= 0) {
+          pauseTimer();
+          document.getElementById("timerStatus").textContent = "¡Tiempo completado! Revisa la actividad.";
+          playTimerBeep();
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        if (timerRemainingSeconds > 0) {
+          document.getElementById("timerStatus").textContent = "Cronómetro en pausa.";
+        }
+      }
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timerRemainingSeconds = timerInitialSeconds;
+      updateTimerDisplay();
+      document.getElementById("timerStatus").textContent = "Cronómetro reiniciado.";
+    }
+
+    updateTimerDisplay();
+
+    // ==================== PRÁCTICAS DE LA PLANEACIÓN (9) ====================
+    const recetario = [
+      // MONTAJE Y SERVILLETAS
+      {
+        id: "montaje-eventos",
+        continente: "Montaje",
+        icono: "🥂",
+        titulo: "Disposición de mesas y tipos de montaje según el evento",
+        fotoLocal: "./fotos/montaje-eventos.jpg",
+        ingredientes: [
+          "Eventos analizados: boda, cena de gala, conferencia, buffet, cóctel, banquete y empresarial[cite: 54, 55, 57]",
+          "Mesas (redondas, rectangulares, cuadradas), sillas y mantelería de distintos colores y tamaños[cite: 59]",
+          "Vajilla (platos base, trinche, panero), cubiertos, cristalería y centros de mesa[cite: 59]",
+          "Evidencias: reporte de investigación con dibujos, análisis en equipo y montaje práctico[cite: 55, 56, 58]"
+        ],
+        pasos: [
+          "Investigar de forma individual el nombre, características, ventajas y desventajas de cada tipo de montaje y elaborar dibujos gráficos[cite: 53, 54].",
+          "Observar imágenes de distintos eventos (boda, cena de gala, conferencia, buffet, cóctel) y comentar en lluvia de ideas por qué cambia la disposición de mesas[cite: 54].",
+          "Responder en equipo para el evento asignado: qué mesas se usan, cuál es la distribución más común y qué distingue este montaje de otros[cite: 55].",
+          "Realizar el montaje práctico cuidando simetría, orden, uso de servilletas, ubicación de sillas y decoración básica[cite: 58].",
+          "Presentar el montaje al grupo explicando el evento, la elección del diseño, dificultades y soluciones[cite: 58]."
+        ]
+      },
+      {
+        id: "evolucion-servilleta",
+        continente: "Montaje",
+        icono: "📜",
+        titulo: "Evolución, estilo y comunicación de la servilleta",
+        fotoLocal: "./fotos/evolucion-servilleta.jpg",
+        ingredientes: [
+          "Reseña sobre el uso de la servilleta y su evolución en el montaje de mesas[cite: 60]",
+          "Servilletas de tela dobladas en distintos modelos (triángulo, bolsa para cubiertos, abanico, copa, flor, etc.)[cite: 61, 62]",
+          "Libreta, pizarrón y marcadores para registro y reflexión[cite: 61]"
+        ],
+        pasos: [
+          "Leer la reseña sobre la evolución de la servilleta en el servicio de mesas y elaborar en equipo una línea del tiempo para compartir[cite: 60].",
+          "Observar los montajes con distintos doblados de servilletas expuestos en clase[cite: 61].",
+          "En pareja, elegir un doblado y responder qué tipo de evento sugiere y qué mensaje transmite al comensal (elegancia, simplicidad, informalidad o creatividad)[cite: 61].",
+          "Reflexionar sobre la doble función de la servilleta: higiene/funcionalidad y aporte estético-comunicativo al evento[cite: 62]."
+        ]
+      },
+      {
+        id: "doblado-modelos",
+        continente: "Montaje",
+        icono: "🦢",
+        titulo: "Práctica de doblado: triángulo, bolsa y copa",
+        fotoLocal: "./fotos/doblado-modelos.jpg",
+        ingredientes: [
+          "Servilletas de tela (2 por alumno) y platos base para montaje rápido[cite: 64]",
+          "Mesas de apoyo para trabajo en equipo[cite: 64]",
+          "Modelos base: triángulo (casual/banquetes sencillos), bolsa (cubiertos en cenas formales) y copa/abanico/flor (gala)[cite: 63]"
+        ],
+        pasos: [
+          "Identificar cuándo conviene emplear doblado básico en triángulo, tipo bolsa para cubiertos o en copa/abanico/flor[cite: 63].",
+          "Observar la demostración paso a paso del docente y replicar cada modelo con las servilletas de tela[cite: 64].",
+          "Presentar el montaje de servilleta en plato base y explicar para qué tipo de evento se utilizaría[cite: 65].",
+          "Integrar la retroalimentación del docente y compañeros sobre la coherencia del doblado con el evento[cite: 65]."
+        ]
+      },
+
+      // TIPOS DE SERVICIO Y CHAROLAS
+      {
+        id: "tipos-servicio",
+        continente: "Servicio",
+        icono: "🤵",
+        titulo: "Tipos de servicio al comensal y representación práctica",
+        fotoLocal: "./fotos/tipos-servicio.jpg",
+        ingredientes: [
+          "Estilos: servicio francés, ruso, inglés, americano, gueridón y buffet[cite: 74, 79]",
+          "Mesas, sillas, mantelería, vajilla, cubiertos, cristalería, charolas, bandejas y servilletas[cite: 79]",
+          "Utensilios básicos de servicio (tenazas, cucharón, pinzas) y recursos para ficha/cuadro comparativo[cite: 77, 79]"
+        ],
+        pasos: [
+          "Investigar en equipo el tipo de servicio asignado: definición, origen, características, rol del mesero y del comensal, ventajas, desventajas y ejemplos[cite: 76].",
+          "Elaborar ficha informativa, presentación breve, mapa mental o cuadro comparativo y exponer al grupo (5–7 min por equipo)[cite: 75, 77].",
+          "Responder la pregunta guía: si tuvieras que elegir un servicio para un restaurante elegante, ¿cuál usarías y por qué?[cite: 78]",
+          "Representar en equipo el servicio asignado frente al grupo mostrando la dinámica entre mesero y comensal[cite: 80].",
+          "Analizar fortalezas, áreas de mejora y situaciones reales de aplicación de cada estilo de servicio[cite: 81]."
+        ]
+      },
+      {
+        id: "uso-charolas",
+        continente: "Servicio",
+        icono: "⚖️",
+        titulo: "Variedades de charolas, agarre, equilibrio y transporte",
+        fotoLocal: "./fotos/uso-charolas.jpg",
+        ingredientes: [
+          "Charolas de distintos tamaños, materiales y formas: rectangular, redonda, ovalada y con compartimentos/bandejas apilables[cite: 90, 96]",
+          "Platos y vasos (reales o simulados con material ligero), mesas y conos/obstáculos opcionales[cite: 96, 97]",
+          "Guías de análisis o notas en libreta[cite: 90, 91]"
+        ],
+        pasos: [
+          "Identificar las variedades de charolas, sus materiales, ventajas, desventajas y el servicio más adecuado para cada una[cite: 90, 91].",
+          "Observar la demostración de postura corporal, agarre con mano dominante, apoyo y distribución de carga[cite: 96].",
+          "Practicar en parejas (mesero y comensal): cargar la charola, caminar la distancia asignada y entregar con seguridad[cite: 97].",
+          "Superar variantes prácticas (más platos/bebidas, distintas formas de charola o pasos/obstáculos simulados) y comentar mejoras[cite: 97, 98]."
+        ]
+      },
+      {
+        id: "integracion-montaje-servicio",
+        continente: "Servicio",
+        icono: "🏛️",
+        titulo: "Selección del tipo de servicio y montaje + servicio integrado",
+        fotoLocal: "./fotos/integracion-servicio.jpg",
+        ingredientes: [
+          "Mesas, sillas, mantelería, servilletas, vajilla, cubiertos, cristalería, charolas, fuentes y utensilios[cite: 100]",
+          "Cartulinas, plumones o presentaciones digitales para esquema y exposición[cite: 100]"
+        ],
+        pasos: [
+          "Analizar un concepto de restaurante y elegir el tipo de servicio más adecuado justificando ventajas y retos de implementación[cite: 100].",
+          "Diseñar un esquema visual (en papel o digital) con distribución de mesas/sillas, loza, cristalería, cubiertos y simulación de roles[cite: 100].",
+          "Montar la mesa y representar una breve atención con mesero y comensal coherente con el concepto elegido[cite: 101].",
+          "Exponer al grupo cómo el montaje y el servicio fortalecen la identidad del restaurante y recibir retroalimentación[cite: 102]."
+        ]
+      },
+
+      // COMANDAS, UNIFORME Y PROYECTO
+      {
+        id: "toma-comanda-simulacro",
+        continente: "Operación",
+        icono: "📝",
+        titulo: "Toma de comanda (manual, digital, electrónica) y simulacro",
+        fotoLocal: "./fotos/toma-comanda-simulacro.jpg",
+        ingredientes: [
+          "Datos clave: número de mesa, número de comensales, platos y bebidas, modificaciones/solicitudes especiales, hora y firma del mesero[cite: 86]",
+          "Ejemplos impresos de comandas (correctas y con errores) y plantillas de comanda[cite: 83, 87]",
+          "Mesas, sillas y utensilios simulados para rotación de roles (mesero, comensal, cocina/encargado)[cite: 86, 87]"
+        ],
+        pasos: [
+          "Analizar ejemplos de comandas (una correcta y otra con errores) para detectar fallos de claridad, legibilidad o información faltante[cite: 84].",
+          "Participar en el simulacro de restaurante rotando los roles de mesero, comensal y encargado/cocina[cite: 86, 87].",
+          "Registrar pedidos completos incluyendo variantes de complejidad (mesas con varios comensales o cambios de última hora)[cite: 87].",
+          "Compartir en el cierre qué errores se cometieron y qué estrategias aseguran una comanda clara y completa[cite: 88]."
+        ]
+      },
+      {
+        id: "uniforme-presentacion",
+        continente: "Operación",
+        icono: "👔",
+        titulo: "Importancia del uniforme y normas de presentación personal",
+        fotoLocal: "./fotos/uniforme-presentacion.jpg",
+        ingredientes: [
+          "Componentes básicos: camisa o blusa, pantalón o falda, delantal, paño o servilleta de apoyo, zapatos cerrados y antideslizantes (y opcionales según estilo)[cite: 93]",
+          "Normas de higiene personal: cabello recogido, uñas limpias, sin joyería excesiva[cite: 93]",
+          "Imágenes de uniformes correctos e incorrectos, libreta y pizarrón[cite: 92, 94]"
+        ],
+        pasos: [
+          "Dialogar sobre por qué el uniforme es indispensable para la imagen, confianza, higiene y seguridad en el servicio[cite: 92, 93].",
+          "Revisar los componentes básicos del uniforme y las normas de presentación personal y aseo[cite: 93].",
+          "Evaluar en equipo imágenes de uniformes correctos e incorrectos señalando aciertos, mejoras y tipo de restaurante correspondiente[cite: 94]."
+        ]
+      },
+      {
+        id: "proyecto-concepto-restaurante",
+        continente: "Operación",
+        icono: "🍽️",
+        titulo: "Proyecto integrador: Concepto de restaurante y montaje temático",
+        fotoLocal: "./fotos/proyecto-restaurante.jpg",
+        ingredientes: [
+          "Definición de nombre, tipo de restaurante, cliente objetivo, estilo de servicio, montaje y detalles (colores, decoración, servilletas, cristalería)[cite: 67]",
+          "Mesas, sillas, mantelería, vajilla, cubertería, cristalería, servilletas y decoración sencilla (flores, velas, menús)[cite: 67]",
+          "Cartulinas, plumones o diapositivas para presentación digital y presencial[cite: 67, 68]"
+        ],
+        pasos: [
+          "Definir en equipo un concepto de restaurante original (casual, fine dining, buffet, temático, cafetería, etc.) y su público objetivo[cite: 66, 67].",
+          "Preparar la presentación digital especificando estilo de servicio, tipo de montaje, cristalería, servilletas y elementos decorativos[cite: 67].",
+          "Realizar el montaje de mesa real cuidando elección correcta de equipo, orden, simetría, limpieza, doblado de servilletas y decoración[cite: 67].",
+          "Presentar el proyecto ante el grupo explicando el concepto y la coherencia del montaje, y responder preguntas[cite: 68]."
+        ]
+      }
+    ];
+
+    let continenteActivo = "Todos";
+    let recetaActual = recetario[0];
+
+    const continenteEmojis = {
+      Montaje: "🥂 Montaje y Servilletas",
+      Servicio: "🤵 Tipos de Servicio y Charolas",
+      Operación: "📝 Comandas, Uniforme y Proyecto"
+    };
+
+    function getPhotoStorageKey(id) {
+      return `sensochef_planeacion_foto_${id}`;
+    }
+
+    function renderRecipePhoto() {
+      const marco = document.getElementById("recipePhotoPreview");
+      const guardada = localStorage.getItem(getPhotoStorageKey(recetaActual.id));
+
+      marco.innerHTML = "";
+      const img = document.createElement("img");
+      img.alt = `Fotografía de evidencia de ${recetaActual.titulo}`;
+
+      if (guardada) {
+        img.src = guardada;
+        marco.appendChild(img);
+        return;
+      }
+
+      img.src = recetaActual.fotoLocal;
+      img.onload = () => {
+        marco.innerHTML = "";
+        marco.appendChild(img);
+      };
+      img.onerror = () => {
+        marco.innerHTML = `
+          <span style="font-size:2.4rem;">${recetaActual.icono}</span>
+          <strong style="margin-top:0.35rem;">Sin foto cargada aún</strong>
+          <small style="color:var(--texto-suave);">Sube una foto del montaje, simulacro o actividad: <em>${recetaActual.titulo}</em>.</small>
+        `;
+      };
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          localStorage.setItem(getPhotoStorageKey(recetaActual.id), e.target.result);
+        } catch (err) {}
+        const marco = document.getElementById("recipePhotoPreview");
+        marco.innerHTML = `<img src="${e.target.result}" alt="Fotografía de evidencia de ${recetaActual.titulo}" />`;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = "";
+    }
+
+    function removeRecipePhoto() {
+      localStorage.removeItem(getPhotoStorageKey(recetaActual.id));
+      renderRecipePhoto();
+    }
+
+    function renderRecipeButtons() {
+      const grid = document.getElementById("recipeGrid");
+      const textoBusqueda = document.getElementById("searchRecipe").value.toLowerCase().trim();
+      grid.innerHTML = "";
+
+      const filtradas = recetario.filter((r) => {
+        const coincideTipo = continenteActivo === "Todos" || r.continente === continenteActivo;
+        const coincideTexto =
+          r.titulo.toLowerCase().includes(textoBusqueda) ||
+          r.ingredientes.some((ing) => ing.toLowerCase().includes(textoBusqueda));
+        return coincideTipo && coincideTexto;
+      });
+
+      if (filtradas.length === 0) {
+        grid.innerHTML = "<p>No se encontraron prácticas con ese filtro.</p>";
+        return;
+      }
+
+      filtradas.forEach((receta) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "receta-card-btn" + (receta.id === recetaActual.id ? " seleccionada" : "");
+        btn.innerHTML = `<span style="font-size:1.4rem;">${receta.icono}</span> <span>${receta.titulo}</span>`;
+        btn.addEventListener("click", () => {
+          seleccionarReceta(receta.id);
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function seleccionarReceta(id) {
+      stopSpeech();
+      const encontrada = recetario.find((r) => r.id === id);
+      if (!encontrada) return;
+      recetaActual = encontrada;
+
+      document.getElementById("recipeBadge").textContent = continenteEmojis[recetaActual.continente];
+      document.getElementById("recipeTitle").textContent = `${recetaActual.icono} ${recetaActual.titulo}`;
+      document.getElementById("progressRecipeName").textContent = `Práctica: ${recetaActual.titulo}`;
+
+      renderRecipePhoto();
+
+      const ingUl = document.getElementById("recipeIngredients");
+      ingUl.innerHTML = "";
+      recetaActual.ingredientes.forEach((ing) => {
+        const li = document.createElement("li");
+        li.textContent = ing;
+        ingUl.appendChild(li);
+      });
+
+      const pasosUl = document.getElementById("recipeSteps");
+      pasosUl.innerHTML = "";
+      recetaActual.pasos.forEach((paso, index) => {
+        const li = document.createElement("li");
+        li.className = "paso-item";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "task";
+        checkbox.id = `step-${recetaActual.id}-${index}`;
+
+        const label = document.createElement("label");
+        label.htmlFor = checkbox.id;
+        label.textContent = `Paso ${index + 1}: ${paso}`;
+
+        checkbox.addEventListener("change", () => {
+          label.classList.toggle("paso-completado", checkbox.checked);
+          updateProgress();
+        });
+
+        li.appendChild(checkbox);
+        li.appendChild(label);
+        pasosUl.appendChild(li);
+      });
+
+      renderRecipeButtons();
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const tasks = document.querySelectorAll(".task");
+      const total = tasks.length;
+      const completed = Array.from(tasks).filter((t) => t.checked).length;
+      const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+      document.getElementById("progressBar").style.width = percentage + "%";
+      document.getElementById("progressText").textContent =
+        `${percentage}% completado (${completed} de ${total} pasos)`;
+    }
+
+    function resetCurrentProgress() {
+      document.querySelectorAll(".task").forEach((cb) => {
+        cb.checked = false;
+        cb.dispatchEvent(new Event("change"));
+      });
+    }
+
+    function hablarTexto(texto) {
+      if (!("speechSynthesis" in window)) {
+        alert("Tu navegador no admite lectura en voz alta.");
+        return;
+      }
+      stopSpeech();
+      const utterance = new SpeechSynthesisUtterance(texto);
+      utterance.lang = "es-MX";
+      utterance.rate = 0.95;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakRecipe() {
+      const texto =
+        `Práctica: ${recetaActual.titulo}. ` +
+        `Recursos y evidencias: ${recetaActual.ingredientes.join(", ")}. ` +
+        `Actividades y pasos: ` +
+        recetaActual.pasos.map((p, i) => `Paso ${i + 1}: ${p}`).join(" ");
+      hablarTexto(texto);
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    document.getElementById("continentFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-continente]");
+      if (!btn) return;
+      continenteActivo = btn.dataset.continente;
+
+      document.querySelectorAll("#continentFilters button").forEach((b) => {
+        b.className = b === btn ? "btn btn-activo" : "btn btn-secundario";
+      });
+
+      renderRecipeButtons();
+    });
+
+    document.getElementById("searchRecipe").addEventListener("input", renderRecipeButtons);
+
+    // ==================== QUIZ INTERACTIVO ====================
+    const questions = [
+      {
+        question: "[Montaje] ¿Qué aspectos deben considerarse al seleccionar el tipo de montaje para un evento como boda, gala, buffet o conferencia?",
+        options: [
+          { icon: "🥂", text: "El tipo de evento, aforo, disposición de mesas, mantelería, vajilla, cristalería y cubiertos", correct: true },
+          { icon: "🎲", text: "Usar siempre la misma distribución sin importar el evento", correct: false },
+          { icon: "🚫", text: "Ignorar el espacio de circulación y el número de invitados", correct: false }
+        ]
+      },
+      {
+        question: "[Servilletas] Según la planeación de doblado de servilletas, ¿qué uso se sugiere para el doblado básico en triángulo y para el tipo bolsa?",
+        options: [
+          { icon: "🦢", text: "Triángulo para montaje casual o banquetes sencillos; bolsa para introducir cubiertos en cenas formales", correct: true },
+          { icon: "🗑️", text: "Ambos sirven únicamente para limpiar el piso", correct: false },
+          { icon: "🔥", text: "El tipo bolsa se usa solo para quemar en el rechaud", correct: false }
+        ]
+      },
+      {
+        question: "[Tipos de servicio] En el servicio americano, ¿cómo llegan los alimentos a la mesa en comparación con el servicio buffet?",
+        options: [
+          { icon: "🍽️", text: "En el americano llegan emplatados; en el buffet los comensales se sirven directamente en una estación o mesa central", correct: true },
+          { icon: "🛒", text: "En el americano siempre se cocina frente al cliente en carro gueridón", correct: false },
+          { icon: "🥤", text: "En el buffet solo se sirven bebidas embotelladas", correct: false }
+        ]
+      },
+      {
+        question: "[Comandas] ¿Cuáles son datos esenciales que debe contener una comanda bien elaborada?",
+        options: [
+          { icon: "📝", text: "Número de mesa, número de comensales, platos y bebidas, modificaciones/solicitudes especiales, hora y firma del mesero", correct: true },
+          { icon: "🎨", text: "Solo el color del mantel y el nombre del cantante", correct: false },
+          { icon: "❓", text: "Anotar únicamente los platos sin indicar mesa ni modificaciones", correct: false }
+        ]
+      },
+      {
+        question: "[Charolas] ¿Qué características y cuidados se destacan al utilizar charolas en el servicio?",
+        options: [
+          { icon: "⚖️", text: "Elegir según el servicio (rectangular, redonda, ovalada o con compartimentos), cuidar agarre, equilibrio, postura y seguridad", correct: true },
+          { icon: "🏃", text: "Cargarlas corriendo con una sola mano sin revisar el equilibrio", correct: false },
+          { icon: "📐", text: "Usar siempre charola resbaladiza para cualquier carga", correct: false }
+        ]
+      },
+      {
+        question: "[Uniforme] ¿Qué elementos básicos y normas de presentación corresponden a un mesero?",
+        options: [
+          { icon: "👔", text: "Camisa/blusa, pantalón/falda, delantal, paño de apoyo, zapatos cerrados antideslizantes, cabello recogido, uñas limpias y sin exceso de joyería", correct: true },
+          { icon: "🩴", text: "Sandalias abiertas, cabello suelto y pulseras colgantes", correct: false },
+          { icon: "💤", text: "El uniforme no influye en la higiene ni en la confianza del cliente", correct: false }
+        ]
+      },
+      {
+        question: "[Sostenibilidad / PEC] ¿Qué acciones se vinculan con la sustentabilidad y el manejo de residuos en la planeación del CBTis 92?",
+        options: [
+          { icon: "♻️", text: "Separación de residuos orgánicos e inorgánicos para compostaje, reciclaje de aceite mediante saponificación y alimentación saludable", correct: true },
+          { icon: "🔥", text: "Verter aceites usados en el drenaje sin tratamiento", correct: false },
+          { icon: "🗑️", text: "Mezclar toda la basura sin separar", correct: false }
+        ]
+      }
+    ];
+
+    let currentQuestionIndex = 0;
+
+    function speakQuestion() {
+      const q = questions[currentQuestionIndex];
+      const opcionesTexto = q.options
+        .map((opt, idx) => `Opción ${idx + 1}: ${opt.text}`)
+        .join(". ");
+      hablarTexto(`${q.question}. ${opcionesTexto}`);
+    }
+
+    function speakOption(index) {
+      const q = questions[currentQuestionIndex];
+      const opt = q.options[index];
+      if (!opt) return;
+      hablarTexto(`Opción ${index + 1}: ${opt.text}`);
+    }
+
+    function loadQuestion() {
+      const q = questions[currentQuestionIndex];
+      document.getElementById("questionText").textContent =
+        `Pregunta ${currentQuestionIndex + 1} de ${questions.length}: ${q.question}`;
+      document.getElementById("feedbackText").textContent = "";
+      document.getElementById("feedbackText").className = "retroalimentacion";
+
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
+
+      q.options.forEach((opt, idx) => {
+        const fila = document.createElement("div");
+        fila.className = "opcion-fila";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opcion-btn";
+        btn.innerHTML = `<span style="font-size:1.5rem;">${opt.icon}</span> <span>${opt.text}</span>`;
+        btn.addEventListener("click", () => {
+          const feedback = document.getElementById("feedbackText");
+          if (opt.correct) {
+            feedback.textContent = "¡Muy bien! Respuesta correcta.";
+            feedback.className = "retroalimentacion correcto";
+            hablarTexto("¡Muy bien! Respuesta correcta.");
+          } else {
+            feedback.textContent = "Casi, intenta con otra opción.";
+            feedback.className = "retroalimentacion incorrecto";
+            hablarTexto("Casi, intenta con otra opción.");
+          }
+        });
+
+        const btnVoz = document.createElement("button");
+        btnVoz.type = "button";
+        btnVoz.className = "opcion-voz-btn";
+        btnVoz.setAttribute("aria-label", `Escuchar opción ${idx + 1}: ${opt.text}`);
+        btnVoz.title = "Escuchar esta opción";
+        btnVoz.textContent = "🔊";
+        btnVoz.addEventListener("click", () => speakOption(idx));
+
+        fila.appendChild(btn);
+        fila.appendChild(btnVoz);
+        container.appendChild(fila);
+      });
+    }
+
+    function nextQuestion() {
+      stopSpeech();
+      currentQuestionIndex = (currentQuestionIndex + 1) % questions.length;
+      loadQuestion();
+    }
+
+    // ==================== RÚBRICA DOCENTE ====================
+    const criteriosRubrica = [
+      {
+        id: "participacion_organizacion",
+        nombre: "Participación, organización y trabajo en equipo",
+        niveles: {
+          4: "Participa activamente, asume roles con responsabilidad, colabora con empatía y organiza el trabajo de forma efectiva.",
+          3: "Participa de manera constante y colabora adecuadamente con su equipo con ligeros recordatorios.",
+          2: "Participa de forma irregular o requiere guía para organizarse con sus compañeros.",
+          1: "Muestra poca disposición o no se integra a las actividades individuales o en equipo."
+        }
+      },
+      {
+        id: "exactitud_montaje_servicio",
+        nombre: "Exactitud técnica en montaje, doblado o servicio",
+        niveles: {
+          4: "Aplica con precisión las normas de montaje, doblado de servilletas, charoleo o tipo de servicio según el evento o concepto.",
+          3: "Cumple con los lineamientos técnicos principales con leves detalles por afinar.",
+          2: "Presenta imprecisiones en la disposición de materiales, postura, charoleo o ejecución del servicio.",
+          1: "No logra aplicar los criterios técnicos básicos de montaje o servicio."
+        }
+      },
+      {
+        id: "comanda_protocolo",
+        nombre: "Claridad en comandas, comunicación y protocolo",
+        niveles: {
+          4: "Registra comandas completas y legibles, comunica con claridad y respeta las normas de etiqueta y presentación personal.",
+          3: "Elabora comandas funcionales y mantiene trato cordial con omisiones menores.",
+          2: "Omite datos importantes en la comanda o presenta dificultades en la comunicación durante el simulacro.",
+          1: "No registra información adecuada en la comanda ni aplica el protocolo de atención."
+        }
+      },
+      {
+        id: "creatividad_coherencia",
+        nombre: "Creatividad, coherencia y presentación oral",
+        niveles: {
+          4: "Sustenta con claridad su montaje, servicio o concepto de restaurante, explicando decisiones y resolviendo retos con creatividad.",
+          3: "Expone sus ideas con orden y coherencia respecto a la actividad o evento asignado.",
+          2: "Presenta explicación breve o parcial de su diseño, montaje o análisis.",
+          1: "No justifica sus decisiones ni presenta de forma clara su evidencia."
+        }
+      },
+      {
+        id: "higiene_sostenibilidad_app",
+        nombre: "Higiene, uso de recursos, sostenibilidad y seguimiento",
+        niveles: {
+          4: "Cuida la higiene, el orden y el buen uso de recursos/residuos, y registra su avance y fotografía en SensoChef.",
+          3: "Cumple con la higiene y cuidado del material y registra gran parte de su seguimiento en la aplicación.",
+          2: "Tiene descuidos ocasionales en orden, limpieza o registro de evidencia.",
+          1: "No respeta el cuidado del equipo/entorno ni registra seguimiento en SensoChef."
+        }
+      }
+    ];
+
+    const puntajesSeleccionados = {};
+
+    function renderRubrica() {
+      const tbody = document.getElementById("rubricaBody");
+      tbody.innerHTML = "";
+
+      criteriosRubrica.forEach((crit) => {
+        const tr = document.createElement("tr");
+
+        const tdNombre = document.createElement("td");
+        tdNombre.innerHTML = `<strong>${crit.nombre}</strong>`;
+        tr.appendChild(tdNombre);
+
+        [4, 3, 2, 1].forEach((pts) => {
+          const td = document.createElement("td");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "celda-puntaje-btn" + (puntajesSeleccionados[crit.id] === pts ? " activa" : "");
+          btn.textContent = crit.niveles[pts];
+          btn.addEventListener("click", () => {
+            puntajesSeleccionados[crit.id] = pts;
+            renderRubrica();
+            actualizarPuntajeRubrica();
+          });
+          td.appendChild(btn);
+          tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function actualizarPuntajeRubrica() {
+      const evaluados = Object.keys(puntajesSeleccionados).length;
+      const suma = Object.values(puntajesSeleccionados).reduce((acc, val) => acc + val, 0);
+      const calificacionSobre10 = ((suma / 20) * 10).toFixed(1);
+
+      document.getElementById("rubricaTotalText").textContent =
+        `Puntaje: ${suma} / 20 pts · Calificación: ${calificacionSobre10} / 10`;
+      document.getElementById("rubricaDetalleText").textContent =
+        `Criterios evaluados: ${evaluados} de ${criteriosRubrica.length}.`;
+    }
+
+    function resetRubrica() {
+      Object.keys(puntajesSeleccionados).forEach((k) => delete puntajesSeleccionados[k]);
+      renderRubrica();
+      actualizarPuntajeRubrica();
+    }
+
+    seleccionarReceta("montaje-eventos");
+    loadQuestion();
+    renderRubrica();
+    actualizarPuntajeRubrica();
+  </script>
+</body>
+</html>

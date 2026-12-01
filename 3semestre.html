@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SensoChef | Cocina con Sentido, Sabores sin Barreras</title>
+  <style>
+    :root {
+      --azul-marino: #153152;
+      --azul-oscuro: #0e223a;
+      --amarillo-sol: #f5b82e;
+      --fondo-crema: #fffaf0;
+      --fondo-suave: #fef4dc;
+      --tarjeta: #ffffff;
+      --borde-madera: #d8b482;
+      --naranja-boton: #e86f1c;
+      --naranja-oscuro: #c4570d;
+      --texto: #153152;
+      --texto-suave: #455a72;
+      --exito: #2e7d32;
+      --error: #b71c1c;
+
+      /* Colores de los 5 sentidos del logo */
+      --sentido-vista: #1d8fe1;
+      --sentido-oido: #f39c12;
+      --sentido-olfato: #7cb342;
+      --sentido-gusto: #e91e63;
+      --sentido-tacto: #7b1fa2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, var(--fondo-crema) 0%, var(--fondo-suave) 100%);
+      color: var(--texto);
+      line-height: 1.65;
+      font-size: 17px;
+      min-height: 100vh;
+    }
+
+    /* Encabezado */
+    header {
+      background-color: var(--azul-marino);
+      color: #ffffff;
+      padding: 0.85rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 4px solid var(--amarillo-sol);
+      box-shadow: 0 3px 10px rgba(21, 49, 82, 0.16);
+    }
+
+    .nav-contenedor {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.35rem;
+    }
+
+    .marca-mini-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: contain;
+      padding: 2px;
+      border: 2px solid var(--amarillo-sol);
+      background-color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.4rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      background-color: var(--naranja-boton);
+      outline: 2px solid var(--amarillo-sol);
+    }
+
+    /* Contenedor principal */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3rem;
+    }
+
+    section {
+      margin-bottom: 2.25rem;
+    }
+
+    .tarjeta {
+      background-color: var(--tarjeta);
+      border: 2px solid var(--borde-madera);
+      border-radius: 18px;
+      padding: 1.75rem;
+      box-shadow: 0 6px 18px rgba(21, 49, 82, 0.06);
+    }
+
+    h1, h2, h3, h4 {
+      margin-top: 0;
+      color: var(--azul-marino);
+      line-height: 1.3;
+    }
+
+    /* Portada con logotipo real */
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.75rem;
+      align-items: center;
+      background: linear-gradient(135deg, #ffffff 0%, #fff6df 100%);
+    }
+
+    .logo-portada-caja {
+      text-align: center;
+      background-color: #ffffff;
+      border: 2.5px solid var(--amarillo-sol);
+      border-radius: 18px;
+      padding: 1.15rem;
+      box-shadow: 0 6px 16px rgba(21, 49, 82, 0.08);
+    }
+
+    .logo-portada-img {
+      max-width: 100%;
+      max-height: 320px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 14px;
+      display: block;
+      margin: 0 auto;
+      filter: contrast(1.03);
+    }
+
+    .lema {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--naranja-boton);
+      margin-bottom: 0.35rem;
+    }
+
+    .sentidos-barra {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .pildora-sentido {
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .grid-tarjetas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .item-visual {
+      background-color: var(--fondo-crema);
+      border: 1.5px solid var(--borde-madera);
+      border-radius: 14px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .pictograma {
+      font-size: 2.3rem;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      background-color: var(--fondo-suave);
+      color: var(--azul-marino);
+      border: 1px solid var(--borde-madera);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-top: 0.35rem;
+    }
+
+    /* Botones */
+    .btn {
+      background-color: var(--naranja-boton);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.65rem 1.1rem;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn:hover,
+    .btn:focus {
+      background-color: var(--naranja-oscuro);
+      outline: 2px solid var(--azul-marino);
+      outline-offset: 2px;
+    }
+
+    .btn-secundario {
+      background-color: var(--fondo-suave);
+      color: var(--azul-marino);
+      border: 1.5px solid var(--azul-marino);
+    }
+
+    .btn-secundario:hover {
+      background-color: #fde8b8;
+    }
+
+    .btn-activo {
+      background-color: var(--azul-marino);
+      color: #ffffff;
+      border: 1.5px solid var(--azul-marino);
+    }
+
+    /* Cronómetro de cocina */
+    .cronometro-panel {
+      background: linear-gradient(135deg, var(--fondo-crema) 0%, var(--fondo-suave) 100%);
+      border: 2px solid var(--amarillo-sol);
+      border-radius: 16px;
+      padding: 1.35rem;
+      text-align: center;
+    }
+
+    .cronometro-display {
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--azul-marino);
+      background-color: #ffffff;
+      border: 2px solid var(--borde-madera);
+      border-radius: 14px;
+      padding: 0.5rem 1.25rem;
+      display: inline-block;
+      margin: 0.5rem 0 1rem;
+    }
+
+    .cronometro-display.finalizado {
+      border-color: var(--naranja-boton);
+      background-color: #fff0e5;
+      color: var(--naranja-oscuro);
+    }
+
+    .cronometro-controles,
+    .cronometro-presets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    /* Filtros y catálogo de recetas */
+    .filtros-continente {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .buscador-box {
+      margin-bottom: 1.25rem;
+    }
+
+    .buscador-input {
+      width: 100%;
+      max-width: 460px;
+      padding: 0.7rem 1rem;
+      border: 2px solid var(--borde-madera);
+      border-radius: 10px;
+      font-size: 1rem;
+      background-color: var(--fondo-crema);
+      color: var(--texto);
+    }
+
+    .buscador-input:focus {
+      border-color: var(--naranja-boton);
+      outline: none;
+      background-color: #ffffff;
+    }
+
+    .lista-botones-recetas {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .receta-card-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-align: left;
+      background-color: var(--fondo-crema);
+      border: 2px solid var(--borde-madera);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      cursor: pointer;
+      font-size: 0.96rem;
+      color: var(--texto);
+    }
+
+    .receta-card-btn:hover {
+      border-color: var(--naranja-boton);
+      background-color: var(--fondo-suave);
+    }
+
+    .receta-card-btn.seleccionada {
+      border-color: var(--azul-marino);
+      background-color: #fde9ba;
+      font-weight: 700;
+    }
+
+    /* Detalle de receta */
+    .detalle-receta {
+      border-top: 2px dashed var(--borde-madera);
+      padding-top: 1.5rem;
+    }
+
+    .receta-cabecera {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .layout-receta-superior {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+      align-items: start;
+      margin-bottom: 1.35rem;
+    }
+
+    .ingredientes-caja {
+      background-color: var(--fondo-suave);
+      border: 1.5px solid var(--amarillo-sol);
+      border-radius: 14px;
+      padding: 1.15rem 1.35rem;
+    }
+
+    .ingredientes-lista {
+      margin: 0.5rem 0 0;
+      padding-left: 1.25rem;
+    }
+
+    .ingredientes-lista li {
+      margin-bottom: 0.3rem;
+    }
+
+    .foto-clase-caja {
+      background-color: var(--fondo-crema);
+      border: 2px dashed var(--borde-madera);
+      border-radius: 14px;
+      padding: 1.15rem;
+      text-align: center;
+    }
+
+    .foto-clase-marco {
+      width: 100%;
+      min-height: 210px;
+      max-height: 290px;
+      border-radius: 12px;
+      background-color: #ffffff;
+      border: 1px solid var(--borde-madera);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin: 0.65rem 0 0.9rem;
+      padding: 0.5rem;
+    }
+
+    .foto-clase-marco img {
+      width: 100%;
+      height: 100%;
+      max-height: 270px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .acciones-foto {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .paso-lista {
+      list-style: none;
+      padding: 0;
+      margin: 0.75rem 0 0;
+    }
+
+    .paso-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 0.85rem 1rem;
+      border: 1.5px solid var(--borde-madera);
+      border-radius: 12px;
+      margin-bottom: 0.7rem;
+      background-color: var(--fondo-crema);
+    }
+
+    .paso-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 0.25rem;
+      accent-color: var(--naranja-boton);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .paso-completado {
+      text-decoration: line-through;
+      color: var(--texto-suave);
+      opacity: 0.75;
+    }
+
+    /* Barra de progreso */
+    .barra-fondo {
+      width: 100%;
+      height: 22px;
+      background-color: var(--fondo-suave);
+      border: 1px solid var(--borde-madera);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.75rem 0;
+    }
+
+    .barra-relleno {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--amarillo-sol) 0%, var(--naranja-boton) 100%);
+      transition: width 0.3s ease;
+    }
+
+    /* Actividades interactivas */
+    .quiz-cabecera {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .quiz-audio-controles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .opciones-quiz {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin: 1.15rem 0;
+    }
+
+    .opcion-fila {
+      display: flex;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+
+    .opcion-btn {
+      flex: 1;
+      text-align: left;
+      background-color: var(--fondo-crema);
+      color: var(--texto);
+      border: 2px solid var(--borde-madera);
+      border-radius: 12px;
+      padding: 0.85rem 1.05rem;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .opcion-btn:hover {
+      border-color: var(--naranja-boton);
+      background-color: var(--fondo-suave);
+    }
+
+    .opcion-voz-btn {
+      background-color: var(--fondo-suave);
+      color: var(--azul-marino);
+      border: 2px solid var(--borde-madera);
+      border-radius: 12px;
+      padding: 0 0.9rem;
+      font-size: 1.05rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .opcion-voz-btn:hover,
+    .opcion-voz-btn:focus {
+      border-color: var(--azul-marino);
+      background-color: #fde8b8;
+      outline: 2px solid var(--azul-marino);
+      outline-offset: 1px;
+    }
+
+    .retroalimentacion {
+      min-height: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+    }
+
+    .correcto {
+      color: var(--exito);
+    }
+
+    .incorrecto {
+      color: var(--error);
+    }
+
+    /* Rúbrica docente */
+    .rubrica-tabla-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+
+    .rubrica-tabla {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      font-size: 0.94rem;
+    }
+
+    .rubrica-tabla th,
+    .rubrica-tabla td {
+      border: 1.5px solid var(--borde-madera);
+      padding: 0.75rem;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .rubrica-tabla th {
+      background-color: var(--azul-marino);
+      color: #ffffff;
+    }
+
+    .celda-puntaje-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background-color: var(--fondo-crema);
+      color: var(--texto);
+      border: 1.5px solid transparent;
+      border-radius: 10px;
+      padding: 0.5rem 0.6rem;
+      cursor: pointer;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .celda-puntaje-btn:hover {
+      background-color: var(--fondo-suave);
+      border-color: var(--naranja-boton);
+    }
+
+    .celda-puntaje-btn.activa {
+      background-color: #fde9ba;
+      border-color: var(--azul-marino);
+      font-weight: 700;
+      box-shadow: inset 0 0 0 1px var(--azul-marino);
+    }
+
+    .rubrica-resumen {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background-color: var(--fondo-suave);
+      border: 1.5px solid var(--amarillo-sol);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+    }
+
+    footer {
+      background-color: var(--azul-marino);
+      color: #ffffff;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      border-top: 4px solid var(--amarillo-sol);
+    }
+
+    footer p {
+      margin: 0.25rem 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-contenedor">
+      <a href="#inicio" class="marca">
+        <img
+          src="./logo-sensochef.jpg"
+          alt="Logo SensoChef"
+          class="marca-mini-logo"
+          onerror="this.style.display='none'"
+        />
+        <span>SensoChef</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#cronometro">Cronómetro</a></li>
+          <li><a href="#recetas">Recetario (32)</a></li>
+          <li><a href="#ingredientes">Ingredientes</a></li>
+          <li><a href="#utensilios">Utensilios</a></li>
+          <li><a href="#tecnicas">Técnicas e higiene</a></li>
+          <li><a href="#actividades">Actividades</a></li>
+          <li><a href="#progreso">Mi progreso</a></li>
+          <li><a href="#rubrica">Rúbrica docente</a></li>
+          <li> <a href="index.html">Regresar a la pagína anterior</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Portada con logotipo real -->
+    <section id="inicio" class="tarjeta hero">
+      <div>
+        <p class="lema">Cocina con Sentido, Sabores sin Barreras</p>
+        <h1>Aprende, explora y cocina a tu manera</h1>
+        <p>
+          Aplicación educativa inclusiva para la especialidad de Técnico en Preparación
+          de Alimentos y Bebidas (CBTis No. 92). Consulta las 32 recetas de Cocina
+          Internacional con apoyos visuales, pasos secuenciados, cronómetro, lectura en
+          voz alta, fotografía de clase y rúbrica docente.
+        </p>
+
+        <div class="sentidos-barra" aria-label="Estímulos sensoriales del aprendizaje">
+          <span class="pildora-sentido" style="background-color: var(--sentido-vista);">👁️ Vista</span>
+          <span class="pildora-sentido" style="background-color: var(--sentido-oido);">👂 Oído</span>
+          <span class="pildora-sentido" style="background-color: var(--sentido-olfato);">👃 Olfato</span>
+          <span class="pildora-sentido" style="background-color: var(--sentido-gusto);">👅 Gusto</span>
+          <span class="pildora-sentido" style="background-color: var(--sentido-tacto);">✋ Tacto</span>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+          <a href="#recetas" class="btn" style="text-decoration:none;">Explorar recetas</a>
+          <a href="#cronometro" class="btn btn-secundario" style="text-decoration:none;">Abrir cronómetro</a>
+        </div>
+      </div>
+
+      <div class="logo-portada-caja">
+        <img
+          src="./logo-sensochef.jpg"
+          alt="Logotipo oficial de SensoChef: robot chef con cuchara de madera y charola, sobre letrero Cocina con Sentido, Sabores sin Barreras"
+          class="logo-portada-img"
+          onerror="this.replaceWith(crearRespaldoLogo())"
+        />
+        <p style="margin:0.65rem 0 0; font-size:0.88rem; color:var(--texto-suave);">
+          Archivo en carpeta <strong>SENSOCHEF</strong>: <strong>logo-sensochef.jpg</strong>
+        </p>
+      </div>
+    </section>
+
+    <!-- Cronómetro de cocina -->
+    <section id="cronometro" class="tarjeta">
+      <h2>⏱️ Cronómetro de cocina</h2>
+      <p>Usa el temporizador rápido para cocciones, reposos o fermentaciones en el taller:</p>
+
+      <div class="cronometro-panel">
+        <div class="cronometro-presets">
+          <button type="button" class="btn btn-secundario" onclick="setTimerMinutes(1)">1 min</button>
+          <button type="button" class="btn btn-secundario" onclick="setTimerMinutes(5)">5 min</button>
+          <button type="button" class="btn btn-secundario" onclick="setTimerMinutes(10)">10 min</button>
+          <button type="button" class="btn btn-secundario" onclick="setTimerMinutes(15)">15 min</button>
+          <button type="button" class="btn btn-secundario" onclick="setTimerMinutes(30)">30 min</button>
+        </div>
+
+        <div id="timerDisplay" class="cronometro-display" aria-live="polite">05:00</div>
+
+        <div class="cronometro-controles">
+          <button type="button" class="btn" onclick="startTimer()">▶️ Iniciar</button>
+          <button type="button" class="btn btn-secundario" onclick="pauseTimer()">⏸️ Pausar</button>
+          <button type="button" class="btn btn-secundario" onclick="resetTimer()">🔄 Reiniciar</button>
+        </div>
+
+        <p id="timerStatus" style="margin:0; font-weight:600; color:var(--texto-suave);">
+          Listo para iniciar.
+        </p>
+      </div>
+    </section>
+
+    <!-- Módulo de Recetario Completo -->
+    <section id="recetas" class="tarjeta">
+      <h2>📖 Recetario de Cocina Internacional</h2>
+      <p>Filtra por continente o escribe el nombre de una receta o ingrediente:</p>
+
+      <div class="filtros-continente" id="continentFilters">
+        <button type="button" class="btn btn-activo" data-continente="Todos">🌍 Todos (32)</button>
+        <button type="button" class="btn btn-secundario" data-continente="Asia">🥢 Asia (9)</button>
+        <button type="button" class="btn btn-secundario" data-continente="Europa">🥖 Europa (15)</button>
+        <button type="button" class="btn btn-secundario" data-continente="América">🌽 América (4)</button>
+        <button type="button" class="btn btn-secundario" data-continente="Oceanía">🥝 Oceanía (3)</button>
+        <button type="button" class="btn btn-secundario" data-continente="África">🥘 África (1)</button>
+      </div>
+
+      <div class="buscador-box">
+        <label for="searchRecipe" class="etiqueta" style="margin-bottom:0.4rem;">Buscar receta:</label><br />
+        <input
+          type="text"
+          id="searchRecipe"
+          class="buscador-input"
+          placeholder="Ej. Ramen, Paella, Ceviche, Pavlova, Shakshuka..."
+        />
+      </div>
+
+      <div id="recipeGrid" class="lista-botones-recetas"></div>
+
+      <div class="detalle-receta" id="recipeDetail">
+        <div class="receta-cabecera">
+          <div>
+            <span id="recipeBadge" class="etiqueta">🥢 Cocina de Asia</span>
+            <h3 id="recipeTitle" style="font-size:1.55rem; margin-top:0.4rem; margin-bottom:0;">
+              Teppanyaki Mixto
+            </h3>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <button type="button" class="btn" onclick="speakRecipe()">🔊 Escuchar receta</button>
+            <button type="button" class="btn btn-secundario" onclick="stopSpeech()">⏹️ Detener voz</button>
+          </div>
+        </div>
+
+        <div class="layout-receta-superior">
+          <div class="ingredientes-caja">
+            <h4>🧺 Ingredientes</h4>
+            <ul id="recipeIngredients" class="ingredientes-lista"></ul>
+          </div>
+
+          <div class="foto-clase-caja">
+            <h4>📸 Fotografía del platillo tomada en clase</h4>
+            <div id="recipePhotoPreview" class="foto-clase-marco"></div>
+            <input
+              type="file"
+              id="recipePhotoInput"
+              accept="image/*"
+              style="display:none;"
+              onchange="handlePhotoUpload(event)"
+            />
+            <div class="acciones-foto">
+              <button
+                type="button"
+                class="btn"
+                onclick="document.getElementById('recipePhotoInput').click()"
+              >
+                📷 Subir / Tomar foto
+              </button>
+              <button
+                type="button"
+                class="btn btn-secundario"
+                onclick="removeRecipePhoto()"
+              >
+                🗑️ Quitar foto
+              </button>
+            </div>
+            <p style="margin:0.55rem 0 0; font-size:0.85rem; color:var(--texto-suave);">
+              También puedes guardar tus fotos en <strong>./fotos/</strong> (ej. <em>teppanyaki.jpg</em>).
+            </p>
+          </div>
+        </div>
+
+        <h4>👣 Procedimiento paso a paso (marca cada paso al terminarlo)</h4>
+        <ul id="recipeSteps" class="paso-lista"></ul>
+      </div>
+    </section>
+
+    <!-- Ingredientes -->
+    <section id="ingredientes" class="tarjeta">
+      <h2>🥕 Identificación de ingredientes clave</h2>
+      <p>Apoyos visuales para reconocer insumos básicos del recetario internacional:</p>
+      <div class="grid-tarjetas">
+        <div class="item-visual">
+          <span class="pictograma" aria-hidden="true">🍚</span>
+          <strong>Arroz (Sushi / Grano corto)</strong>
+          <div><span class="etiqueta">Asia y Europa · Lavar hasta agua clara</span></div>
+        </div>
+        <div class="item-visual">
+          <span class="pictograma" aria-hidden="true">🫚</span>
+          <strong>Jengibre y Ajo</strong>
+          <div><span class="etiqueta">Aromáticos · Cocina asiática y peruana</span></div>
+        </div>
+        <div class="item-visual">
+          <span class="pictograma" aria-hidden="true">🧀</span>
+          <strong>Quesos (Parmesano, Mozzarella, Cheddar)</strong>
+          <div><span class="etiqueta">Europa y América · Salsas y gratinados</span></div>
+        </div>
+        <div class="item-visual">
+          <span class="pictograma" aria-hidden="true">🌿</span>
+          <strong>Hierbas (Albahaca, Tomillo, Cilantro)</strong>
+          <div><span class="etiqueta">Condimentos frescos y bouquet garni</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Utensilios -->
+    <section id="utensilios" class="tarjeta">
+      <h2>🔪 Utensilios y equipos de cocina</h2>
+      <div class="grid-tarjetas">
+        <div class="item-visual">
+          <span class="pictograma" aria-hidden="true">🔪</span>
+          <strong>Cuchillo de chef</strong>
+          <div><span class="etiqueta">Cortes: juliana, brunoise y bastones</span></div>
+        </div>
+        <div class="item-visual">
+          <span class="pictograma" aria-hidden="true">🍳</span>
+          <strong>Sartén / Plancha</strong>
+          <div><span class="etiqueta">Saltear, sellar y cuajar preparaciones</span></div>
+        </div>
+        <div class="item-visual">
+          <span class="pictograma" aria-hidden="true">🥣</span>
+          <strong>Bowl y Colador</strong>
+          <div><span class="etiqueta">Mezclar masas, marinar y tamizar</span></div>
+        </div>
+        <div class="item-visual">
+          <span class="pictograma" aria-hidden="true">🧁</span>
+          <strong>Manga pastelera y Moldes</strong>
+          <div><span class="etiqueta">Éclair, papas duquesas y crème brûlée</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Técnicas e higiene -->
+    <section id="tecnicas" class="tarjeta">
+      <h2>🧼 Técnicas culinarias e higiene alimentaria</h2>
+      <div class="grid-tarjetas">
+        <div class="item-visual">
+          <span class="pictograma" aria-hidden="true">🧼</span>
+          <strong>Lavado y desinfección</strong>
+          <div><span class="etiqueta">Manos limpias y vegetales desinfectados</span></div>
+        </div>
+        <div class="item-visual">
+          <span class="pictograma" aria-hidden="true">📋</span>
+          <strong>Mise en place</strong>
+          <div><span class="etiqueta">Pesar, cortar y organizar antes del fuego</span></div>
+        </div>
+        <div class="item-visual">
+          <span class="pictograma" aria-hidden="true">🔥</span>
+          <strong>Sellar y Saltear</strong>
+          <div><span class="etiqueta">Fuego alto para dorar y conservar jugos</span></div>
+        </div>
+        <div class="item-visual">
+          <span class="pictograma" aria-hidden="true">♨️</span>
+          <strong>Baño María</strong>
+          <div><span class="etiqueta">Cocción suave en horno (Crème Brûlée)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Actividades interactivas -->
+    <section id="actividades" class="tarjeta">
+      <h2>🎯 Actividades interactivas</h2>
+      <p>Refuerza tus conocimientos sobre técnicas, cortes e higiene del recetario:</p>
+
+      <div class="quiz-cabecera">
+        <h3 id="questionText" style="margin-bottom:0; flex:1;">Pregunta</h3>
+        <div class="quiz-audio-controles">
+          <button type="button" class="btn btn-secundario" onclick="speakQuestion()">
+            🔊 Escuchar pregunta
+          </button>
+          <button type="button" class="btn btn-secundario" onclick="stopSpeech()">
+            ⏹️ Detener voz
+          </button>
+        </div>
+      </div>
+
+      <div id="optionsContainer" class="opciones-quiz"></div>
+      <p id="feedbackText" class="retroalimentacion" aria-live="polite"></p>
+      <button type="button" class="btn" onclick="nextQuestion()">Siguiente pregunta</button>
+    </section>
+
+    <!-- Progreso -->
+    <section id="progreso" class="tarjeta">
+      <h2>📊 Mi progreso en la receta actual</h2>
+      <p id="progressRecipeName" style="font-weight:600; margin-bottom:0.25rem;">Receta: Teppanyaki Mixto</p>
+      <p id="progressText">0% completado (0 de 0)</p>
+      <div class="barra-fondo">
+        <div id="progressBar" class="barra-relleno"></div>
+      </div>
+      <button type="button" class="btn btn-secundario" onclick="resetCurrentProgress()">
+        🔄 Reiniciar pasos de esta receta
+      </button>
+    </section>
+
+    <!-- Rúbrica docente -->
+    <section id="rubrica" class="tarjeta">
+      <h2>📝 Rúbrica de evaluación docente</h2>
+      <p>
+        Haz clic en el nivel alcanzado en cada criterio durante la práctica para calcular el puntaje
+        sobre <strong>20 puntos</strong> y su equivalencia sobre <strong>10</strong>:
+      </p>
+
+      <div class="rubrica-tabla-wrap">
+        <table class="rubrica-tabla" id="rubricaTable">
+          <thead>
+            <tr>
+              <th>Criterio</th>
+              <th>Excelente (4 pts)</th>
+              <th>Bueno (3 pts)</th>
+              <th>En proceso (2 pts)</th>
+              <th>Requiere apoyo (1 pt)</th>
+            </tr>
+          </thead>
+          <tbody id="rubricaBody"></tbody>
+        </table>
+      </div>
+
+      <div class="rubrica-resumen">
+        <div>
+          <strong id="rubricaTotalText">Puntaje: 0 / 20 pts · Calificación: 0.0 / 10</strong>
+          <p id="rubricaDetalleText" style="margin:0.2rem 0 0; font-size:0.9rem; color:var(--texto-suave);">
+            Selecciona un nivel en cada uno de los 5 criterios.
+          </p>
+        </div>
+        <button type="button" class="btn btn-secundario" onclick="resetRubrica()">
+          🔄 Limpiar evaluación
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>SensoChef — Cocina con Sentido, Sabores sin Barreras</strong></p>
+    <p>Recetario de Cocina Internacional · 3.er Semestre · Chef Alma Elisa Gordillo Ponce</p>
+    <p>Especialidad: Preparación de Alimentos y Bebidas | CBTis No. 92</p>
+  </footer>
+
+  <script>
+    function crearRespaldoLogo() {
+      const div = document.createElement("div");
+      div.style.padding = "1.5rem";
+      div.innerHTML = "<div style='font-size:3rem;'>🤖🍳</div><strong>SensoChef</strong><br><small>Cocina con Sentido, Sabores sin Barreras</small>";
+      return div;
+    }
+
+    // ==================== CRONÓMETRO DE COCINA ====================
+    let timerInitialSeconds = 5 * 60;
+    let timerRemainingSeconds = 5 * 60;
+    let timerInterval = null;
+
+    function formatTime(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function updateTimerDisplay() {
+      const display = document.getElementById("timerDisplay");
+      display.textContent = formatTime(timerRemainingSeconds);
+      display.classList.toggle("finalizado", timerRemainingSeconds === 0);
+    }
+
+    function setTimerMinutes(minutes) {
+      pauseTimer();
+      timerInitialSeconds = minutes * 60;
+      timerRemainingSeconds = timerInitialSeconds;
+      updateTimerDisplay();
+      document.getElementById("timerStatus").textContent = `Temporizador ajustado a ${minutes} min.`;
+    }
+
+    function playTimerBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.45);
+      } catch (e) {
+        // Ignorar si el navegador bloquea audio sin interacción previa
+      }
+    }
+
+    function startTimer() {
+      if (timerInterval) return;
+      if (timerRemainingSeconds <= 0) {
+        timerRemainingSeconds = timerInitialSeconds;
+      }
+      document.getElementById("timerStatus").textContent = "Cronómetro en marcha...";
+      timerInterval = setInterval(() => {
+        if (timerRemainingSeconds > 0) {
+          timerRemainingSeconds--;
+          updateTimerDisplay();
+        }
+        if (timerRemainingSeconds <= 0) {
+          pauseTimer();
+          document.getElementById("timerStatus").textContent = "¡Tiempo completado! Revisa tu preparación.";
+          playTimerBeep();
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        if (timerRemainingSeconds > 0) {
+          document.getElementById("timerStatus").textContent = "Cronómetro en pausa.";
+        }
+      }
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timerRemainingSeconds = timerInitialSeconds;
+      updateTimerDisplay();
+      document.getElementById("timerStatus").textContent = "Cronómetro reiniciado.";
+    }
+
+    updateTimerDisplay();
+
+    // ==================== RECETARIO (32 RECETAS) ====================
+    const recetario = [
+      // ASIA
+      {
+        id: "teppanyaki",
+        continente: "Asia",
+        icono: "🥢",
+        titulo: "Teppanyaki Mixto",
+        fotoLocal: "./fotos/teppanyaki.jpg",
+        ingredientes: [
+          "250 g de pechuga de pollo",
+          "250 g de camarón fresco",
+          "250 g de milanesa de res",
+          "1 pimiento rojo y 1 pimiento verde",
+          "1/2 cebolla",
+          "1 brócoli pequeño",
+          "2 calabazas italianas y 2 zanahorias",
+          "100 g de germinado de soya",
+          "2 cdas de aceite de ajonjolí y 2 cdas de mantequilla",
+          "Salsa de soya, sal y pimienta (c/n)",
+          "2 dientes de ajo",
+          "250 g de arroz"
+        ],
+        pasos: [
+          "Lavar y desinfectar todos los vegetales.",
+          "Cortar la pechuga de pollo en fajitas.",
+          "Pelar el camarón y retirar el intestino.",
+          "Cortar la carne de res en fajitas.",
+          "Condimentar todas las proteínas por separado con sal, pimienta y ajo.",
+          "Lavar el arroz hasta que el agua salga transparente y cocer únicamente con agua.",
+          "Cortar zanahoria, calabaza, pimientos y cebolla en julianas.",
+          "Cortar el brócoli en ramilletes (sommités).",
+          "Colocar las 2 cdas de mantequilla en una sartén o plancha muy caliente.",
+          "Saltear la res, después cebolla, zanahoria, pollo, pimientos, camarón, brócoli, calabaza y germinado de soya hasta cocer bien.",
+          "Agregar salsa de soya y aceite de ajonjolí al gusto.",
+          "Servir acompañado con el arroz blanco cocido."
+        ]
+      },
+      {
+        id: "onigiri",
+        continente: "Asia",
+        icono: "🍙",
+        titulo: "Onigiri de Atún y Mayonesa",
+        fotoLocal: "./fotos/onigiri.jpg",
+        ingredientes: [
+          "500 g de arroz de sushi",
+          "2 latas de atún drenadas",
+          "1 1/2 cdas de mayonesa",
+          "Salsa de soya y sal (c/n)",
+          "1 paquete de alga nori",
+          "1 manojo de cebollín",
+          "Vinagre de arroz",
+          "2 cdas de azúcar",
+          "Ajonjolí negro"
+        ],
+        pasos: [
+          "Lavar el arroz unas 5 veces hasta que el agua salga limpia, escurrir y reposar 20 minutos.",
+          "Hervir el arroz tapado 2 minutos, bajar al mínimo y cocer 13 minutos más sin destapar.",
+          "Reposar 10 minutos tapado, pasar a una bandeja, verter vinagre de arroz tibio con azúcar y sal, remover sin aplastar y enfriar bajo un paño húmedo.",
+          "Mezclar en un bowl el atún escurrido con mayonesa, cebollín picado y unas gotas de salsa de soya.",
+          "Humedecer las palmas de las manos con agua y sal, tomar una porción de arroz, hacer un hueco, rellenar con atún y cerrar formando un triángulo.",
+          "Decorar cada onigiri con una tira de alga nori, ajonjolí negro y acompañar con salsa de soya."
+        ]
+      },
+      {
+        id: "ramen",
+        continente: "Asia",
+        icono: "🍜",
+        titulo: "Ramen",
+        fotoLocal: "./fotos/ramen.jpg",
+        ingredientes: [
+          "1 litro de caldo de pollo",
+          "1 cebolla blanca y 1 poro",
+          "2 zanahorias medianas",
+          "3 dientes de ajo y 5 cm de jengibre fresco",
+          "1 pieza de pork belly (panceta)",
+          "2 huevos grandes",
+          "100 ml de salsa de soya, 50 ml de mirin, 50 ml de sake y 1 cda de azúcar",
+          "200 g de fideos de ramen",
+          "Cebollín fresco, alga nori y ajonjolí negro"
+        ],
+        pasos: [
+          "Combinar en una olla grande el caldo de pollo, cebolla, zanahorias, ajo, jengibre y poro.",
+          "Llevar a ebullición, reducir el fuego y cocinar a fuego lento al menos 1 hora.",
+          "Dorar la panceta (pork belly) en una sartén por todos lados hasta que quede crujiente e incorporarla al caldo.",
+          "Hervir los huevos exactamente 6 minutos con 30 segundos, enfriar en agua helada y pelar.",
+          "Mezclar salsa de soya, mirin, sake y azúcar; marinar ahí los huevos durante al menos 2 horas.",
+          "Cocinar los fideos de ramen al dente según el empaque, escurrir y reservar.",
+          "Colar el caldo caliente, ajustar sazón y verter sobre los fideos en un tazón.",
+          "Decorar con rodajas de panceta, huevos marinados a la mitad, cebollín, alga nori y ajonjolí negro."
+        ]
+      },
+      {
+        id: "pollo-cantones",
+        continente: "Asia",
+        icono: "🍗",
+        titulo: "Pollo Cantonés",
+        fotoLocal: "./fotos/pollo-cantones.jpg",
+        ingredientes: [
+          "500 g de pechuga de pollo en trozos",
+          "1 huevo, sal y pimienta al gusto",
+          "1/2 taza de maicena + 2 cdtas de jengibre en polvo (para empanizar)",
+          "1 1/2 cdas de maicena + 1/2 taza de agua (para la salsa)",
+          "1/4 taza de salsa de soya y 2 cdas de salsa cátsup",
+          "1/4 taza de azúcar morena",
+          "3 cdtas de aceite de ajonjolí",
+          "3 cdtas de ajo picado y aceite vegetal para freír",
+          "Ajonjolí y cebollín picado"
+        ],
+        pasos: [
+          "Para la salsa: disolver 1 1/2 cdas de maicena en el agua; añadir salsa de soya, cátsup, azúcar morena y aceite de ajonjolí. Reservar.",
+          "Salpimentar el pollo en un bowl, agregar el huevo batido e integrar.",
+          "Pasar cada trozo de pollo por la mezcla de 1/2 taza de maicena con jengibre en polvo.",
+          "Freír el pollo en tandas en aceite caliente (6 a 8 minutos) hasta dorar; escurrir en papel absorbente.",
+          "En la sartén con un poco de aceite sofreír el ajo 30 segundos, agregar la salsa y hervir moviendo hasta espesar.",
+          "Incorporar el pollo crujiente, bañar con la salsa y servir con ajonjolí y cebollín."
+        ]
+      },
+      {
+        id: "banana-tempura",
+        continente: "Asia",
+        icono: "🍌",
+        titulo: "Banana Tempura",
+        fotoLocal: "./fotos/banana-tempura.jpg",
+        ingredientes: [
+          "4 plátanos macho maduros en rodajas",
+          "2 huevos grandes",
+          "1/2 taza de agua mineral fría",
+          "1/2 taza de harina",
+          "1/4 taza de maicena",
+          "Aceite vegetal para freír",
+          "Helado de vainilla y salsa de chocolate para acompañar"
+        ],
+        pasos: [
+          "En un tazón batir ligeramente los huevos con el agua mineral fría.",
+          "Agregar la harina y la maicena mezclando suavemente (la masa puede conservar pequeños grumos).",
+          "Calentar suficiente aceite en una olla profunda.",
+          "Sumergir las rodajas de plátano en la masa y freír en tandas de 3 o 4 piezas hasta que estén doradas.",
+          "Escurrir sobre papel absorbente y servir calientes con helado de vainilla y salsa de chocolate."
+        ]
+      },
+      {
+        id: "bao-cerdo",
+        continente: "Asia",
+        icono: "🥟",
+        titulo: "Bao Relleno de Cerdo Agridulce",
+        fotoLocal: "./fotos/bao-cerdo.jpg",
+        ingredientes: [
+          "250 g de harina de trigo y 5 g de levadura seca",
+          "1 cda de azúcar, 1 pizca de sal y 130 ml de agua tibia",
+          "1 cda de aceite vegetal",
+          "300 g de carne de cerdo en trozos pequeños",
+          "2 cdas de salsa de soya, 2 cdas de cátsup, 1 cda de vinagre y 1 cda de azúcar (salsa agridulce)",
+          "1/4 cebolla, 1/2 pimiento y cebollín picado"
+        ],
+        pasos: [
+          "Mezclar harina, levadura, azúcar, sal, agua tibia y aceite; amasar 8 minutos hasta lograr una masa lisa.",
+          "Dejar fermentar tapada 45 minutos hasta duplicar volumen, formar bollitos ovalados, doblar con papel encerado al centro y reposar 15 minutos.",
+          "Cocer los panes bao al vapor durante 12 minutos.",
+          "Saltear el cerdo con cebolla y pimiento, añadir la salsa agridulce y cocinar hasta glasear.",
+          "Abrir los panes bao al vapor, rellenar con el cerdo agridulce y decorar con cebollín."
+        ]
+      },
+      {
+        id: "kebab-pita",
+        continente: "Asia",
+        icono: "🥙",
+        titulo: "Kebab con Pan Pita y Tzatziki",
+        fotoLocal: "./fotos/kebab-pita.jpg",
+        ingredientes: [
+          "Kebab: 1 kg de carne molida de res, 1 cebolla, 2 ajos, 20 g perejil, 20 g cilantro, 1 cda menta, 1 cda páprika, 1 cdita canela, 1 cdita comino, sal y pimienta",
+          "Pan pita: 500 g harina, 340 ml agua, 50 ml aceite de oliva, 10 g levadura, 12 g sal y comino",
+          "Tzatziki: 250 ml yogur griego, 1/2 pepino rallado, 1 ajo, 1 cda aceite de oliva, 2 cdas menta, 1/2 limón, sal y pimienta",
+          "3 tomates en rodajas para montar"
+        ],
+        pasos: [
+          "Mezclar la carne molida con cebolla, ajo, hierbas y especias; reposar 1 hora en refrigeración.",
+          "Formar brochetas alargadas y dorar en sartén o plancha unos 3 minutos por lado.",
+          "Para el pan pita: amasar harina, levadura, sal, agua y aceite; fermentar, dividir en bollos de 100 g, estirar como tortillas y cocer en plancha caliente.",
+          "Para el tzatziki: escurrir bien el pepino rallado y mezclar con yogur griego, ajo, limón, menta, aceite, sal y pimienta.",
+          "Rellenar el pan pita caliente con el kebab, rodajas de tomate, pepino y salsa tzatziki."
+        ]
+      },
+      {
+        id: "curry-pollo",
+        continente: "Asia",
+        icono: "🍛",
+        titulo: "Curry de Pollo",
+        fotoLocal: "./fotos/curry-pollo.jpg",
+        ingredientes: [
+          "2 pechugas de pollo deshuesadas en cubos",
+          "2 dientes de ajo y 2 cm de jengibre rallado",
+          "1 cebolla mediana y 1 tomate grande triturado",
+          "1/2 taza de leche de coco",
+          "1 cda de curry en polvo, 1/2 cda de comino y 1/2 cda de cúrcuma",
+          "Sal, pimienta y aceite vegetal al gusto"
+        ],
+        pasos: [
+          "Picar el pollo en cubos medianos, la cebolla y ajo en brunoise, rallar el jengibre y triturar el tomate.",
+          "Sofreír cebolla, ajo, jengibre y tomate en una sartén profunda con aceite.",
+          "Agregar el curry, comino, cúrcuma, sal y pimienta; revolver 2 minutos a fuego medio.",
+          "Incorporar el pollo y sellar por todos lados; añadir 1/2 vaso de agua y cocinar 15 minutos a fuego suave.",
+          "Verter la 1/2 taza de leche de coco, mezclar y cocinar 5 minutos más antes de servir."
+        ]
+      },
+      {
+        id: "wonton-frito",
+        continente: "Asia",
+        icono: "🥟",
+        titulo: "Wonton Frito",
+        fotoLocal: "./fotos/wonton-frito.jpg",
+        ingredientes: [
+          "Masa: 200 g de harina, 100 g de agua, 1/2 cda de sal y maicena para estirar",
+          "Relleno: 200 g de carne de cerdo picada, 1 cda salsa de ostras, 1 cda salsa de soya, 1 cdita aceite de ajonjolí, 1 cdita pimienta, 1/2 cdita sal y 1 cebollín en brunoise",
+          "Aderezo: 100 ml de mayonesa y 1 lata chica de salsa chipotle"
+        ],
+        pasos: [
+          "Amasar harina, agua y sal durante 5 a 10 minutos hasta obtener masa lisa; reposar 20 minutos cubierta con paño húmedo.",
+          "Estirar la masa muy fina espolvoreando maicena y cortar cuadros de 10 x 10 cm.",
+          "Mezclar todos los ingredientes del relleno y marinar 30 minutos en refrigeración.",
+          "Colocar relleno al centro de cada cuadro, humedecer bordes con agua y unir las puntas presionando suavemente.",
+          "Freír en aceite caliente hasta dorar, escurrir y servir con aderezo de chipotle."
+        ]
+      },
+
+      // EUROPA
+      {
+        id: "pasta-fresca",
+        continente: "Europa",
+        icono: "🍝",
+        titulo: "Pasta Fresca",
+        fotoLocal: "./fotos/pasta-fresca.jpg",
+        ingredientes: [
+          "500 g de harina",
+          "3 huevos",
+          "1 pizca de sal"
+        ],
+        pasos: [
+          "Formar un volcán con la harina sobre la mesa y hacer un hueco en el centro.",
+          "Romper los huevos dentro del hueco, añadir la pizca de sal y batir con un tenedor.",
+          "Incorporar la harina poco a poco desde los bordes hasta formar una masa.",
+          "Amasar con las manos durante 10 a 15 minutos hasta que quede lisa, elástica y sin grumos.",
+          "Envolver en plástico film y dejar reposar en el refrigerador mínimo 30 minutos antes de estirar y cortar."
+        ]
+      },
+      {
+        id: "fetuccini-carbonara",
+        continente: "Europa",
+        icono: "🥓",
+        titulo: "Fetuccini Carbonara",
+        fotoLocal: "./fotos/fetuccini-carbonara.jpg",
+        ingredientes: [
+          "450 g de fetuccini",
+          "8 rebanadas de tocino picado",
+          "4 huevos",
+          "1 1/2 tazas de queso parmesano fresco rallado",
+          "1 1/2 tazas de crema",
+          "Aceite de oliva, sal y pimienta negra (c/n)"
+        ],
+        pasos: [
+          "Dorar el tocino en trozos a fuego medio hasta que quede crujiente y escurrir en papel absorbente.",
+          "Cocer el fetuccini en agua hirviendo con sal y un chorrito de aceite durante 9 a 10 minutos (al dente); escurrir.",
+          "Batir en un tazón los huevos con el queso parmesano, la crema y el tocino.",
+          "Verter la mezcla sobre la pasta caliente y revolver suavemente con pinzas.",
+          "Cocinar a fuego muy bajo 1 a 2 minutos sin que se cuaje el huevo, sazonar con pimienta negra y servir."
+        ]
+      },
+      {
+        id: "noquis-quesos",
+        continente: "Europa",
+        icono: "🥔",
+        titulo: "Ñoquis en Salsa de 4 Quesos",
+        fotoLocal: "./fotos/noquis-quesos.jpg",
+        ingredientes: [
+          "Ñoquis: 1 kg de papas cocidas y peladas, 1 huevo, 100 g queso parmesano rallado, 350 g harina de trigo, nuez moscada y sal",
+          "Salsa: 200 g de champiñones, 50 g de tocino, 200 ml de crema, 50 g mantequilla, queso parmesano, cebollín, sal y pimienta"
+        ],
+        pasos: [
+          "Hacer puré con las papas cocidas y colocar sobre mesa enharinada.",
+          "Agregar huevo, parmesano, harina, nuez moscada y sal; amasar suavemente hasta integrar.",
+          "Formar cilindros delgados y cortar porciones de 1 cm de largo.",
+          "Cocer los ñoquis en agua hirviendo con sal hasta que floten en la superficie; escurrir y reservar.",
+          "Para la salsa: saltear champiñones en mantequilla, añadir tocino, incorporar crema, salpimentar y mezclar con queso parmesano y los ñoquis."
+        ]
+      },
+      {
+        id: "tiramisu",
+        continente: "Europa",
+        icono: "☕",
+        titulo: "Tiramisú",
+        fotoLocal: "./fotos/tiramisu.jpg",
+        ingredientes: [
+          "500 ml de agua y 4 cdas de café soluble",
+          "5 cdas de licor de café",
+          "4 yemas de huevo y 250 g de azúcar (dividida)",
+          "1 queso crema (tipo Philadelphia)",
+          "600 ml de crema para batir muy fría",
+          "500 g de galletas soletas / champaña",
+          "Cocoa en polvo (c/n)"
+        ],
+        pasos: [
+          "Disolver el café soluble en los 500 ml de agua caliente con 1 cda de azúcar y el licor de café; dejar entibiar.",
+          "Batir las yemas con 125 g de azúcar hasta obtener una crema amarilla pálida.",
+          "En otro bowl batir la crema fría con el queso crema y los otros 125 g de azúcar hasta formar picos firmes.",
+          "Integrar las yemas a la crema batida con movimientos envolventes.",
+          "En un molde (35x25 cm) alternar capas de galletas humedecidas en café y capas de crema; espolvorear cocoa con colador y refrigerar."
+        ]
+      },
+      {
+        id: "panna-cotta",
+        continente: "Europa",
+        icono: "🍮",
+        titulo: "Panna Cotta",
+        fotoLocal: "./fotos/panna-cotta.jpg",
+        ingredientes: [
+          "1/2 litro de crema para batir",
+          "200 ml de leche",
+          "120 g de azúcar",
+          "1 raja de canela y ralladura de limón",
+          "1 cdita de extracto de vainilla",
+          "10 g de grenetina",
+          "Frutos rojos para decorar"
+        ],
+        pasos: [
+          "Hervir la crema para batir con el azúcar, la canela, la ralladura de limón y la vainilla; retirar del fuego al romper hervor.",
+          "Calentar la leche y disolver en ella la grenetina; incorporar a la crema caliente mezclando bien.",
+          "Colar la mezcla y verter en vasitos individuales.",
+          "Refrigerar mínimo 3 horas hasta que cuaje por completo y decorar con compota de frutos rojos."
+        ]
+      },
+      {
+        id: "focaccia",
+        continente: "Europa",
+        icono: "🫓",
+        titulo: "Focaccia",
+        fotoLocal: "./fotos/focaccia.jpg",
+        ingredientes: [
+          "500 g de harina de trigo",
+          "9 g de levadura en polvo y 5 g de azúcar",
+          "325 ml de agua y 50 ml de aceite de oliva",
+          "10 g de sal",
+          "Cubierta: sal en grano, tomate cherry, ajo, romero fresco y aceitunas negras"
+        ],
+        pasos: [
+          "Formar un volcán de harina con sal en la orilla; colocar levadura y azúcar al centro con un poco de agua.",
+          "Amasar incorporando el agua y luego el aceite de oliva hasta lograr una masa húmeda y homogénea.",
+          "Fermentar en un tazón aceitado hasta duplicar tamaño, dividir en 2 y extender en charola engrasada.",
+          "Hacer una segunda fermentación, hundir las yemas de los dedos sobre la masa y decorar con tomates cherry, aceitunas, ajo, romero, aceite de oliva y sal en grano.",
+          "Reposar 20 minutos y hornear a 220 °C durante 12 minutos hasta dorar."
+        ]
+      },
+      {
+        id: "pizza-napolitana",
+        continente: "Europa",
+        icono: "🍕",
+        titulo: "Pizza Napolitana",
+        fotoLocal: "./fotos/pizza-napolitana.jpg",
+        ingredientes: [
+          "500 g de harina",
+          "350 ml de agua",
+          "13 g de sal",
+          "5 g de levadura instantánea",
+          "250 g de queso mozzarella",
+          "200 ml de salsa pomodoro"
+        ],
+        pasos: [
+          "Disolver la sal en el agua, añadir la levadura e incorporar la harina integrando sin amasar en exceso.",
+          "Reposar tapada 20 minutos y amasar hasta obtener un bollo liso.",
+          "Fermentar 90 minutos, dividir en 3 bollos y refrigerar tapados por 24 horas.",
+          "Estirar con los dedos del centro hacia afuera respetando el borde aireado.",
+          "Cubrir con salsa pomodoro y mozzarella, y hornear a temperatura alta hasta que esté dorada."
+        ]
+      },
+      {
+        id: "ratatouille",
+        continente: "Europa",
+        icono: "🍆",
+        titulo: "Ratatouille",
+        fotoLocal: "./fotos/ratatouille.jpg",
+        ingredientes: [
+          "2 berenjenas y 3 calabazas italianas",
+          "4 tomates rojos maduros y 3 tomates bola",
+          "2 cebollas, 2 pimientos rojos y 1 pimiento verde",
+          "5 dientes de ajo y 125 ml de aceite de oliva",
+          "Perejil, tomillo, romero, albahaca, sal y pimienta"
+        ],
+        pasos: [
+          "Asar, pelar y trocear los pimientos.",
+          "Sofreír cebolla y ajo en aceite de oliva, añadir tomates triturados y cocer hasta espesar.",
+          "Incorporar los pimientos, salpimentar y condimentar con tomillo y romero; colocar esta salsa en la base del molde.",
+          "Cortar berenjena, calabaza y tomates bola en rodajas de 0.5 cm y acomodar en círculos concéntricos sobre la salsa.",
+          "Barnizar con aceite aromático de ajo y hierbas, tapar con papel aluminio y hornear 2 horas a 150 °C; destapar y hornear 30 minutos más a 180 °C."
+        ]
+      },
+      {
+        id: "coq-au-vin",
+        continente: "Europa",
+        icono: "🍲",
+        titulo: "Coq au Vin",
+        fotoLocal: "./fotos/coq-au-vin.jpg",
+        ingredientes: [
+          "1 pollo entero cortado en octavos",
+          "350 ml de vino tinto",
+          "130 g de tocino en cubos",
+          "12 champiñones y 12 cebollas cambray",
+          "1 barra de mantequilla y 3 cdas de aceite de oliva",
+          "2 dientes de ajo, 3 ramas de tomillo, perejil, 1 cda azúcar, harina (c/n), sal y pimienta"
+        ],
+        pasos: [
+          "Salpimentar el pollo, pasarlo ligeramente por harina y dorar por ambos lados en sartén con aceite caliente.",
+          "Blanquear las cebollas cambray peladas en agua hirviendo y saltear con los champiñones y un chorrito de vino.",
+          "En una cacerola profunda dorar el tocino en mantequilla y aceite, añadir ajo picado, azúcar y flambear con vino tinto.",
+          "Incorporar el resto del vino tinto, las piezas de pollo, los champiñones, las cebollas y el tomillo; cocinar hasta que el pollo esté tierno y la salsa espese.",
+          "Servir en plato hondo espolvoreado con perejil picado."
+        ]
+      },
+      {
+        id: "boeuf-bourguignon",
+        continente: "Europa",
+        icono: "🥩",
+        titulo: "Boeuf Bourguignon",
+        fotoLocal: "./fotos/boeuf-bourguignon.jpg",
+        ingredientes: [
+          "1 kg de pierna de res en cubos",
+          "750 ml de vino tinto",
+          "150 ml de puré de jitomate",
+          "125 g de tocino y 75 g de mantequilla",
+          "500 g de zanahorias en medias lunas",
+          "250 g de papas cambray y 250 g de champiñones en cuartos",
+          "1 cebolla en brunoise, 3 ajos, 1 bouquet garni, sal y pimienta"
+        ],
+        pasos: [
+          "Sofreír el tocino, la cebolla y el ajo en mantequilla durante 5 minutos.",
+          "Sellar los cubos de pierna de res por todos lados hasta dorar y reservar.",
+          "Cocinar en la olla las zanahorias y papas cambray por 15 minutos; añadir champiñones y saltear 2 minutos más.",
+          "Incorporar la carne, el vino tinto, el puré de jitomate, bouquet garni, sal y pimienta.",
+          "Tapar y cocinar a fuego bajo durante 1 hora o hasta que el líquido reduzca a la mitad."
+        ]
+      },
+      {
+        id: "tarta-tatin",
+        continente: "Europa",
+        icono: "🥧",
+        titulo: "Tarta Tatin",
+        fotoLocal: "./fotos/tarta-tatin.jpg",
+        ingredientes: [
+          "Masa: 250 g de harina, 160 g mantequilla fría en cubos, 50 ml leche, 15 g azúcar, 5 g sal y 1 yema",
+          "Relleno: 1 kg de manzana en cuartos, 200 g de azúcar y 75 g de mantequilla"
+        ],
+        pasos: [
+          "Frotar la harina con la mantequilla fría hasta lograr textura arenosa; añadir leche y yema, unir sin sobretrabajar y refrigerar 1 hora.",
+          "Hacer un caramelo rubio con los 200 g de azúcar y 75 g de mantequilla en sartén apta para horno; añadir las manzanas y cocer 20 minutos.",
+          "Dejar entibiar las manzanas caramelizadas.",
+          "Estirar la masa a 4 mm de grosor, cubrir las manzanas remetiendo los bordes hacia adentro y hornear a 180 °C por 25 minutos hasta dorar.",
+          "Reposar ligeramente y desmoldar volteando sobre una bandeja."
+        ]
+      },
+      {
+        id: "creme-brulee",
+        continente: "Europa",
+        icono: "🍮",
+        titulo: "Crème Brûlée",
+        fotoLocal: "./fotos/creme-brulee.jpg",
+        ingredientes: [
+          "2 3/4 tazas de crema para batir",
+          "4 yemas de huevo + 1 huevo entero grande",
+          "3/4 de taza de azúcar + azúcar extra para caramelizar",
+          "1 cda de esencia de vainilla"
+        ],
+        pasos: [
+          "Calentar la crema para batir con la vainilla a fuego medio-bajo sin que hierva.",
+          "Batir en un bowl las yemas, el huevo entero y el azúcar.",
+          "Verter la crema caliente poco a poco sobre los huevos batiendo constantemente para temperar.",
+          "Colar la mezcla, llenar moldes individuales y hornear a baño María por 30 minutos hasta que los bordes estén firmes.",
+          "Enfriar en refrigeración al menos 3 horas; espolvorear azúcar encima y caramelizar con soplete de cocina antes de servir."
+        ]
+      },
+      {
+        id: "eclair",
+        continente: "Europa",
+        icono: "🍫",
+        titulo: "Éclair de Chocolate",
+        fotoLocal: "./fotos/eclair.jpg",
+        ingredientes: [
+          "Masa choux: 125 ml leche, 125 ml agua, 100 g mantequilla, 170 g harina, 5 huevos y pizca de sal",
+          "Crema pastelera: 500 ml leche, 6 yemas, 125 g azúcar, 40 g maicena, 100 g chocolate semiamargo y 1 cdita vainilla"
+        ],
+        pasos: [
+          "Hervir agua, leche, sal y mantequilla; agregar la harina de golpe y mover hasta que la masa se despegue de la cacerola.",
+          "Entibiar la masa e incorporar los huevos uno por uno hasta obtener una pasta brillante.",
+          "Duyar bastones alargados sobre charola y hornear a 200 °C por 15 minutos; bajar a 160 °C y cocer 15-20 minutos más.",
+          "Para el relleno: hervir leche, verter sobre yemas batidas con azúcar y maicena, espesar al fuego y fundir el chocolate y vainilla; enfriar.",
+          "Rellenar los éclairs fríos con la crema pastelera de chocolate y decorar."
+        ]
+      },
+      {
+        id: "papas-duquesas",
+        continente: "Europa",
+        icono: "🥔",
+        titulo: "Papas Duquesas",
+        fotoLocal: "./fotos/papas-duquesas.jpg",
+        ingredientes: [
+          "700 g de papas",
+          "1/2 cda de mantequilla blanda",
+          "1 yema de huevo",
+          "1/2 taza de harina",
+          "Sal y pimienta blanca al gusto",
+          "Huevo batido para barnizar"
+        ],
+        pasos: [
+          "Cocer las papas en agua con sal hasta que estén blandas, escurrir, hacer puré y dejar enfriar.",
+          "Mezclar el puré frío con mantequilla, yema, harina, sal y pimienta blanca hasta formar una masa manejable.",
+          "Colocar en manga pastelera con boquilla rizada ancha y formar rosetones sobre papel encerado.",
+          "Barnizar cada pieza con huevo batido y hornear a 200 °C hasta que estén doradas."
+        ]
+      },
+      {
+        id: "paella-valenciana",
+        continente: "Europa",
+        icono: "🥘",
+        titulo: "Paella Valenciana",
+        fotoLocal: "./fotos/paella-valenciana.jpg",
+        ingredientes: [
+          "300 g de arroz de grano corto",
+          "1.2 litros de caldo de pollo",
+          "200 g de costilla de cerdo y 200 g de pollo troceado",
+          "100 g de chorizo español",
+          "100 g de camarones frescos y 100 g de mejillones",
+          "50 g de ejote y 50 g de chícharo",
+          "1/2 cebolla, 1 pimiento rojo, 1 pimiento verde y 2 dientes de ajo",
+          "1 g de azafrán, 2 cdtas de páprika, aceite de oliva y sal"
+        ],
+        pasos: [
+          "Sazonar y sellar los camarones en aceite de oliva caliente 1 minuto por lado; reservar.",
+          "Dorar el chorizo, el pollo y la costilla de cerdo en la paellera.",
+          "Añadir cebolla, pimientos, ajo y azafrán; sofreír de 6 a 7 minutos.",
+          "Incorporar el arroz y nacarar 3 minutos con páprika y sal.",
+          "Verter el caldo caliente y cocinar sin mover el arroz hasta que casi absorba el líquido; acomodar chícharos, ejotes, mejillones y camarones, tapar 10 minutos y reposar antes de servir."
+        ]
+      },
+      {
+        id: "tortilla-espanola",
+        continente: "Europa",
+        icono: "🥚",
+        titulo: "Tortilla Española",
+        fotoLocal: "./fotos/tortilla-espanola.jpg",
+        ingredientes: [
+          "5 papas grandes",
+          "1 cebolla en julianas",
+          "5 huevos",
+          "Aceite de oliva virgen extra y sal"
+        ],
+        pasos: [
+          "Pelar las papas y cortarlas en rodajas o gajos medianos; picar la cebolla en julianas.",
+          "Confitar las papas en abundante aceite de oliva a fuego medio 5 minutos; añadir la cebolla, tapar y cocinar 25-30 minutos hasta que estén suaves.",
+          "Escurrir el exceso de aceite, rectificar sal y mezclar con los 5 huevos batidos.",
+          "Cuajar la mezcla en sartén caliente a fuego medio-bajo, voltear con ayuda de un plato y cocinar 1 minuto más."
+        ]
+      },
+
+      // AMÉRICA
+      {
+        id: "mac-and-cheese",
+        continente: "América",
+        icono: "🧀",
+        titulo: "Mac and Cheese",
+        fotoLocal: "./fotos/mac-and-cheese.jpg",
+        ingredientes: [
+          "150 g de macarrones",
+          "40 g de mantequilla y 30 g de harina de trigo",
+          "400 ml de leche",
+          "150 g de queso cheddar rallado",
+          "180 g de queso parmesano rallado (150 g salsa + 30 g gratinado)"
+        ],
+        pasos: [
+          "Preparar una salsa bechamel ligera fundiendo la mantequilla, cocinando la harina y añadiendo la leche poco a poco.",
+          "Integrar 150 g de queso cheddar y 150 g de parmesano a fuego bajo hasta fundir.",
+          "Cocer los macarrones en agua hirviendo con sal a la mitad del tiempo indicado, escurrir y mezclar con la salsa de quesos.",
+          "Colocar en refractario, espolvorear los 30 g restantes de parmesano y hornear a 180 °C por 10 minutos hasta gratinar."
+        ]
+      },
+      {
+        id: "poutine",
+        continente: "América",
+        icono: "🍟",
+        titulo: "Poutine",
+        fotoLocal: "./fotos/poutine.jpg",
+        ingredientes: [
+          "5 papas peladas cortadas en bastones",
+          "Aceite vegetal para freír",
+          "Queso en grano fresco (cheddar o mozzarella)",
+          "Gravy: 1 cda mantequilla, 1 cda harina, 500 ml caldo de carne o pollo y pimienta"
+        ],
+        pasos: [
+          "Preparar el gravy haciendo un roux oscuro con mantequilla y harina; verter el caldo caliente moviendo hasta espesar ligeramente.",
+          "Freír las papas en bastones en aceite caliente hasta que queden doradas y crujientes; escurrir.",
+          "Servir las papas calientes en plato hondo, distribuir los trozos de queso encima y bañar abundantemente con el gravy caliente."
+        ]
+      },
+      {
+        id: "ceviche-peruano",
+        continente: "América",
+        icono: "🐟",
+        titulo: "Ceviche Peruano",
+        fotoLocal: "./fotos/ceviche-peruano.jpg",
+        ingredientes: [
+          "500 g de filete de pescado fresco en cubos de 3 cm",
+          "12 limones (su jugo)",
+          "1 cebolla morada en julianas, 1 pimiento amarillo y 1 chile manzano o habanero",
+          "1/2 manojo de cilantro, 2 ajos, sal y pimienta",
+          "Leche de tigre: 200 ml caldo de pescado, 70 g recortes de pescado, ajo, jengibre, apio, ají y cilantro",
+          "Guarnición: maíz tierno sancochado, camote sancochado y hojas de lechuga"
+        ],
+        pasos: [
+          "Licuar los ingredientes de la leche de tigre y colar para obtener un caldo concentrado.",
+          "Mezclar los cubos de pescado con el jugo de limón, leche de tigre, ajo machacado, pimiento, cilantro y cebolla morada.",
+          "Dejar marinar unos minutos y salpimentar al gusto.",
+          "Servir frío acompañado de camote sancochado, maíz tierno y lechuga."
+        ]
+      },
+      {
+        id: "alfajores",
+        continente: "América",
+        icono: "🍪",
+        titulo: "Alfajores de Maicena",
+        fotoLocal: "./fotos/alfajores.jpg",
+        ingredientes: [
+          "150 g de maicena y 100 g de harina",
+          "80 g de azúcar y 100 g de mantequilla a temperatura ambiente",
+          "2 yemas de huevo",
+          "1 cdita de polvo para hornear y esencia de vainilla",
+          "Dulce de leche (cajeta) y coco rallado"
+        ],
+        pasos: [
+          "Acremar la mantequilla con el azúcar y vainilla; añadir las yemas y batir.",
+          "Tamizar harina, maicena y polvo para hornear; incorporar hasta formar una masa suave y reposar 15 minutos.",
+          "Extender a 1/2 cm de grosor, cortar círculos, enfriar brevemente y hornear a 180 °C de 10 a 15 minutos sin que doren demasiado.",
+          "Una vez frías las tapitas, unir de dos en dos con dulce de leche al centro y rodar los bordes en coco rallado."
+        ]
+      },
+      {
+        id: "arepas",
+        continente: "América",
+        icono: "🫓",
+        titulo: "Arepas Rellenas",
+        fotoLocal: "./fotos/arepas.jpg",
+        ingredientes: [
+          "1 kg de harina de maíz blanca precocida (tipo P.A.N.)",
+          "1.5 litros de agua y sal (c/n)",
+          "80 g de mantequilla",
+          "600 g de queso mozzarella rallado",
+          "Queso manchego y 24 rebanadas de jamón para rellenar"
+        ],
+        pasos: [
+          "Mezclar el agua tibia con sal y mantequilla; añadir poco a poco la harina de maíz precocida y amasar.",
+          "Incorporar el queso mozzarella rallado a la masa y dejar reposar unos minutos.",
+          "Formar discos medianos y cocer en plancha o sartén engrasada 5 minutos por cada lado hasta dorar.",
+          "Abrir por la mitad cuando entibien y rellenar con jamón y queso manchego."
+        ]
+      },
+
+      // OCEANÍA
+      {
+        id: "fish-and-chips",
+        continente: "Oceanía",
+        icono: "🐠",
+        titulo: "Fish and Chips",
+        fotoLocal: "./fotos/fish-and-chips.jpg",
+        ingredientes: [
+          "400 g de filete de pescado en bastones",
+          "700 g de pan molido sazonado",
+          "2 huevos batidos",
+          "350 g de papa en bastones",
+          "350 ml de aceite para freír, sal y pimienta"
+        ],
+        pasos: [
+          "Cortar el filete de pescado en bastones medianos y salpimentar.",
+          "Pasar cada bastón por huevo batido y después por pan molido.",
+          "Freír el pescado en aceite caliente hasta dorar y escurrir en papel absorbente.",
+          "Freír las papas en bastones hasta que estén crocantes por fuera y suaves por dentro; sazonar con sal al salir."
+        ]
+      },
+      {
+        id: "pua-roa",
+        continente: "Oceanía",
+        icono: "🍖",
+        titulo: "Pua’a Roa (Cerdo Aromático al Horno)",
+        fotoLocal: "./fotos/pua-roa.jpg",
+        ingredientes: [
+          "2 kg de costilla de cerdo",
+          "180 g de mantequilla",
+          "20 g tomillo fresco, 20 g orégano, 20 g eneldo, 10 hojas hierbabuena y 3 hojas laurel",
+          "1 cebolla en pluma y 2 dientes de ajo",
+          "Sal, pimienta y papel aluminio u hoja de plátano"
+        ],
+        pasos: [
+          "Acremar la mantequilla con orégano, hierbabuena picada, eneldo, tomillo, laurel, ajo, sal y pimienta.",
+          "Limpiar el exceso de grasa de la costilla, colocar sobre papel aluminio u hoja de plátano y untar con la mantequilla aromática.",
+          "Añadir la cebolla en pluma y hojas de hierbabuena; envolver herméticamente.",
+          "Hornear en charola a 200 °C durante 40 minutos o hasta alcanzar 69 °C internos; abrir con cuidado y servir."
+        ]
+      },
+      {
+        id: "tarta-pavlova",
+        continente: "Oceanía",
+        icono: "🍓",
+        titulo: "Tarta Pavlova",
+        fotoLocal: "./fotos/tarta-pavlova.jpg",
+        ingredientes: [
+          "100 g de claras de huevo",
+          "165 g de azúcar",
+          "10 g de maicena y 1 cda de vinagre de manzana",
+          "400 g de crema para batir y 50 g de azúcar glass",
+          "200 g de frutos rojos, kiwi y mango"
+        ],
+        pasos: [
+          "Precalentar el horno a 100 °C y montar las claras a velocidad media.",
+          "Cuando espumen, añadir poco a poco el azúcar, la maicena y el vinagre hasta obtener un merengue firme y brillante.",
+          "Formar un disco sobre papel encerado y hornear 40 minutos hasta que el exterior esté seco y crujiente; dejar enfriar.",
+          "Montar la crema para batir con el azúcar glass, cubrir el merengue frío y decorar con kiwi, mango y frutos rojos."
+        ]
+      },
+
+      // ÁFRICA
+      {
+        id: "shakshuka",
+        continente: "África",
+        icono: "🍳",
+        titulo: "Shakshuka",
+        fotoLocal: "./fotos/shakshuka.jpg",
+        ingredientes: [
+          "600 g de tomate maduro y 2 cdas de puré de tomate",
+          "1 pimiento morrón rojo y 1 pimiento morrón amarillo",
+          "1/2 cebolla y 1 diente de ajo",
+          "2 cdas de aceite de oliva",
+          "1/8 cdita páprika, 1/8 cdita comino y 1/8 cdita canela",
+          "6 huevos, sal, pimienta y cilantro fresco"
+        ],
+        pasos: [
+          "Sofreír la cebolla con el aceite de oliva y las especias a fuego medio hasta que esté traslúcida.",
+          "Agregar el ajo, el puré de tomate y los pimientos picados; mezclar 1 minuto.",
+          "Añadir los tomates picados y cocinar a fuego medio hasta que suelten jugo y la salsa espese; rectificar sal.",
+          "Hacer 6 huecos en la salsa y cascar un huevo en cada espacio.",
+          "Tapar y cocinar a fuego medio-bajo de 5 a 8 minutos hasta cuajar las claras dejando las yemas tiernas; decorar con cilantro."
+        ]
+      }
+    ];
+
+    let continenteActivo = "Todos";
+    let recetaActual = recetario[0];
+
+    const continenteEmojis = {
+      Asia: "🥢 Cocina de Asia",
+      Europa: "🥖 Cocina de Europa",
+      América: "🌽 Cocina de América",
+      Oceanía: "🥝 Cocina de Oceanía",
+      África: "🥘 Cocina de África"
+    };
+
+    function getPhotoStorageKey(id) {
+      return `sensochef_foto_${id}`;
+    }
+
+    function renderRecipePhoto() {
+      const marco = document.getElementById("recipePhotoPreview");
+      const guardada = localStorage.getItem(getPhotoStorageKey(recetaActual.id));
+
+      marco.innerHTML = "";
+      const img = document.createElement("img");
+      img.alt = `Fotografía de clase de ${recetaActual.titulo}`;
+
+      if (guardada) {
+        img.src = guardada;
+        marco.appendChild(img);
+        return;
+      }
+
+      img.src = recetaActual.fotoLocal;
+      img.onload = () => {
+        marco.innerHTML = "";
+        marco.appendChild(img);
+      };
+      img.onerror = () => {
+        marco.innerHTML = `
+          <span style="font-size:2.4rem;">${recetaActual.icono}</span>
+          <strong style="margin-top:0.35rem;">Sin foto cargada aún</strong>
+          <small style="color:var(--texto-suave);">Sube una foto tomada en clase para <em>${recetaActual.titulo}</em>.</small>
+        `;
+      };
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          localStorage.setItem(getPhotoStorageKey(recetaActual.id), e.target.result);
+        } catch (err) {
+          console.warn("No se pudo guardar en localStorage por tamaño de imagen:", err);
+        }
+        const marco = document.getElementById("recipePhotoPreview");
+        marco.innerHTML = `<img src="${e.target.result}" alt="Fotografía de clase de ${recetaActual.titulo}" />`;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = "";
+    }
+
+    function removeRecipePhoto() {
+      localStorage.removeItem(getPhotoStorageKey(recetaActual.id));
+      renderRecipePhoto();
+    }
+
+    function renderRecipeButtons() {
+      const grid = document.getElementById("recipeGrid");
+      const textoBusqueda = document.getElementById("searchRecipe").value.toLowerCase().trim();
+      grid.innerHTML = "";
+
+      const filtradas = recetario.filter((r) => {
+        const coincideContinente = continenteActivo === "Todos" || r.continente === continenteActivo;
+        const coincideTexto =
+          r.titulo.toLowerCase().includes(textoBusqueda) ||
+          r.ingredientes.some((ing) => ing.toLowerCase().includes(textoBusqueda));
+        return coincideContinente && coincideTexto;
+      });
+
+      if (filtradas.length === 0) {
+        grid.innerHTML = "<p>No se encontraron recetas con ese filtro.</p>";
+        return;
+      }
+
+      filtradas.forEach((receta) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "receta-card-btn" + (receta.id === recetaActual.id ? " seleccionada" : "");
+        btn.innerHTML = `<span style="font-size:1.4rem;">${receta.icono}</span> <span>${receta.titulo}</span>`;
+        btn.addEventListener("click", () => {
+          seleccionarReceta(receta.id);
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function seleccionarReceta(id) {
+      stopSpeech();
+      const encontrada = recetario.find((r) => r.id === id);
+      if (!encontrada) return;
+      recetaActual = encontrada;
+
+      document.getElementById("recipeBadge").textContent = continenteEmojis[recetaActual.continente];
+      document.getElementById("recipeTitle").textContent = `${recetaActual.icono} ${recetaActual.titulo}`;
+      document.getElementById("progressRecipeName").textContent = `Receta: ${recetaActual.titulo}`;
+
+      renderRecipePhoto();
+
+      const ingUl = document.getElementById("recipeIngredients");
+      ingUl.innerHTML = "";
+      recetaActual.ingredientes.forEach((ing) => {
+        const li = document.createElement("li");
+        li.textContent = ing;
+        ingUl.appendChild(li);
+      });
+
+      const pasosUl = document.getElementById("recipeSteps");
+      pasosUl.innerHTML = "";
+      recetaActual.pasos.forEach((paso, index) => {
+        const li = document.createElement("li");
+        li.className = "paso-item";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "task";
+        checkbox.id = `step-${recetaActual.id}-${index}`;
+
+        const label = document.createElement("label");
+        label.htmlFor = checkbox.id;
+        label.textContent = `Paso ${index + 1}: ${paso}`;
+
+        checkbox.addEventListener("change", () => {
+          label.classList.toggle("paso-completado", checkbox.checked);
+          updateProgress();
+        });
+
+        li.appendChild(checkbox);
+        li.appendChild(label);
+        pasosUl.appendChild(li);
+      });
+
+      renderRecipeButtons();
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const tasks = document.querySelectorAll(".task");
+      const total = tasks.length;
+      const completed = Array.from(tasks).filter((t) => t.checked).length;
+      const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+      document.getElementById("progressBar").style.width = percentage + "%";
+      document.getElementById("progressText").textContent =
+        `${percentage}% completado (${completed} de ${total} pasos)`;
+    }
+
+    function resetCurrentProgress() {
+      document.querySelectorAll(".task").forEach((cb) => {
+        cb.checked = false;
+        cb.dispatchEvent(new Event("change"));
+      });
+    }
+
+    function hablarTexto(texto) {
+      if (!("speechSynthesis" in window)) {
+        alert("Tu navegador no admite lectura en voz alta.");
+        return;
+      }
+      stopSpeech();
+      const utterance = new SpeechSynthesisUtterance(texto);
+      utterance.lang = "es-MX";
+      utterance.rate = 0.95;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakRecipe() {
+      const texto =
+        `Receta: ${recetaActual.titulo}. ` +
+        `Ingredientes: ${recetaActual.ingredientes.join(", ")}. ` +
+        `Procedimiento: ` +
+        recetaActual.pasos.map((p, i) => `Paso ${i + 1}: ${p}`).join(" ");
+      hablarTexto(texto);
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    document.getElementById("continentFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-continente]");
+      if (!btn) return;
+      continenteActivo = btn.dataset.continente;
+
+      document.querySelectorAll("#continentFilters button").forEach((b) => {
+        b.className = b === btn ? "btn btn-activo" : "btn btn-secundario";
+      });
+
+      renderRecipeButtons();
+    });
+
+    document.getElementById("searchRecipe").addEventListener("input", renderRecipeButtons);
+
+    // ==================== QUIZ INTERACTIVO (TÉCNICAS, CORTES E HIGIENE) ====================
+    const questions = [
+      {
+        question: "[Higiene] ¿Qué debes hacer con los vegetales antes de cortarlos y cocinarlos en una práctica?",
+        options: [
+          { icon: "🧼", text: "Lavarlos y desinfectarlos correctamente", correct: true },
+          { icon: "🔥", text: "Pasarlos directo por la sartén sin lavar", correct: false },
+          { icon: "🧂", text: "Cubrirlos con sal y guardarlos sin lavar", correct: false }
+        ]
+      },
+      {
+        question: "[Higiene] ¿Por qué se recomienda lavar el arroz de sushi o el arroz blanco antes de cocerlo?",
+        options: [
+          { icon: "🌾", text: "Para que no absorba agua durante la cocción", correct: false },
+          { icon: "💧", text: "Para retirar exceso de almidón e impurezas hasta que el agua salga clara", correct: true },
+          { icon: "🧊", text: "Para congelarlo antes de llevarlo al fuego", correct: false }
+        ]
+      },
+      {
+        question: "[Higiene] ¿Qué significa realizar una buena 'mise en place' antes de encender el fuego?",
+        options: [
+          { icon: "📋", text: "Pesar, medir, cortar y organizar ingredientes y utensilios previamente", correct: true },
+          { icon: "🍽️", text: "Montar el plato terminado antes de cocinar", correct: false },
+          { icon: "🧽", text: "Apagar la estufa a la mitad de la receta", correct: false }
+        ]
+      },
+      {
+        question: "[Cortes] ¿Qué tipo de corte se utiliza en las verduras del Teppanyaki Mixto y en la cebolla de la Tortilla Española?",
+        options: [
+          { icon: "🔪", text: "Corte en juliana (tiras delgadas y uniformes)", correct: true },
+          { icon: "⭕", text: "Corte torneado en forma de barril", correct: false },
+          { icon: "🌀", text: "Corte en espiral de papa", correct: false }
+        ]
+      },
+      {
+        question: "[Cortes] ¿Qué nombre recibe el corte en cubos muy pequeños usado para cebolla, ajo o cebollín?",
+        options: [
+          { icon: "🧱", text: "Brunoise", correct: true },
+          { icon: "🍟", text: "Bastones gruesos", correct: false },
+          { icon: "🥦", text: "Ramillete o sommité", correct: false }
+        ]
+      },
+      {
+        question: "[Cortes] ¿Qué corte se emplea en las papas del Poutine o en los filetes del Fish and Chips?",
+        options: [
+          { icon: "📏", text: "Bastones", correct: true },
+          { icon: "🔘", text: "Cincelado en flor", correct: false },
+          { icon: "🌿", text: "Chiffonade en hilo", correct: false }
+        ]
+      },
+      {
+        question: "[Técnicas] ¿Qué técnica se aplica al cocinar los panes Bao rellenos de cerdo agridulce?",
+        options: [
+          { icon: "💨", text: "Cocción al vapor", correct: true },
+          { icon: "🔥", text: "Gratinado al horno con queso", correct: false },
+          { icon: "🧊", text: "Marinación en frío", correct: false }
+        ]
+      },
+      {
+        question: "[Técnicas] ¿Qué técnica de cocción en horno se utiliza para preparar la Crème Brûlée?",
+        options: [
+          { icon: "♨️", text: "Baño María", correct: true },
+          { icon: "🍟", text: "Fritura profunda", correct: false },
+          { icon: "💨", text: "Cocción al vapor", correct: false }
+        ]
+      },
+      {
+        question: "[Técnicas] Al preparar la Crème Brûlée, ¿por qué se vierte la crema caliente poco a poco sobre las yemas batiendo?",
+        options: [
+          { icon: "🌡️", text: "Para temperar la mezcla y evitar que las yemas se cuajen de golpe", correct: true },
+          { icon: "🍬", text: "Para convertir el azúcar en caramelo líquido", correct: false },
+          { icon: "🫧", text: "Para montar las yemas a punto de turrón", correct: false }
+        ]
+      },
+      {
+        question: "[Técnicas] ¿Cuál es el propósito principal de saltear a fuego alto en preparaciones como el Teppanyaki?",
+        options: [
+          { icon: "⚡", text: "Cocinar rápido, dorar y conservar jugos y textura crujiente de los vegetales", correct: true },
+          { icon: "💤", text: "Deshidratar los alimentos durante varias horas", correct: false },
+          { icon: "❄️", text: "Enfriar los ingredientes antes de mezclar", correct: false }
+        ]
+      },
+      {
+        question: "[Higiene] ¿Qué ingrediente es de color naranja y se usa en el Teppanyaki Mixto?",
+        options: [
+          { icon: "🍅", text: "Jitomate", correct: false },
+          { icon: "🥦", text: "Brócoli", correct: false },
+          { icon: "🥕", text: "Zanahoria", correct: true }
+        ]
+      },
+      {
+        question: "[Recetario] ¿De qué continente es originario el plato Shakshuka?",
+        options: [
+          { icon: "🥘", text: "África", correct: true },
+          { icon: "🥝", text: "Oceanía", correct: false },
+          { icon: "🥢", text: "Asia", correct: false }
+        ]
+      }
+    ];
+
+    let currentQuestionIndex = 0;
+
+    function speakQuestion() {
+      const q = questions[currentQuestionIndex];
+      const opcionesTexto = q.options
+        .map((opt, idx) => `Opción ${idx + 1}: ${opt.text}`)
+        .join(". ");
+      hablarTexto(`${q.question}. ${opcionesTexto}`);
+    }
+
+    function speakOption(index) {
+      const q = questions[currentQuestionIndex];
+      const opt = q.options[index];
+      if (!opt) return;
+      hablarTexto(`Opción ${index + 1}: ${opt.text}`);
+    }
+
+    function loadQuestion() {
+      const q = questions[currentQuestionIndex];
+      document.getElementById("questionText").textContent =
+        `Pregunta ${currentQuestionIndex + 1} de ${questions.length}: ${q.question}`;
+      document.getElementById("feedbackText").textContent = "";
+      document.getElementById("feedbackText").className = "retroalimentacion";
+
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
+
+      q.options.forEach((opt, idx) => {
+        const fila = document.createElement("div");
+        fila.className = "opcion-fila";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opcion-btn";
+        btn.innerHTML = `<span style="font-size:1.5rem;">${opt.icon}</span> <span>${opt.text}</span>`;
+        btn.addEventListener("click", () => {
+          const feedback = document.getElementById("feedbackText");
+          if (opt.correct) {
+            feedback.textContent = "¡Muy bien! Respuesta correcta.";
+            feedback.className = "retroalimentacion correcto";
+            hablarTexto("¡Muy bien! Respuesta correcta.");
+          } else {
+            feedback.textContent = "Casi, intenta con otra opción.";
+            feedback.className = "retroalimentacion incorrecto";
+            hablarTexto("Casi, intenta con otra opción.");
+          }
+        });
+
+        const btnVoz = document.createElement("button");
+        btnVoz.type = "button";
+        btnVoz.className = "opcion-voz-btn";
+        btnVoz.setAttribute("aria-label", `Escuchar opción ${idx + 1}: ${opt.text}`);
+        btnVoz.title = "Escuchar esta opción";
+        btnVoz.textContent = "🔊";
+        btnVoz.addEventListener("click", () => speakOption(idx));
+
+        fila.appendChild(btn);
+        fila.appendChild(btnVoz);
+        container.appendChild(fila);
+      });
+    }
+
+    function nextQuestion() {
+      stopSpeech();
+      currentQuestionIndex = (currentQuestionIndex + 1) % questions.length;
+      loadQuestion();
+    }
+
+    // ==================== RÚBRICA DOCENTE ====================
+    const criteriosRubrica = [
+      {
+        id: "higiene",
+        nombre: "Higiene y seguridad alimentaria",
+        niveles: {
+          4: "Aplica lavado y desinfección constante, usa equipo/cuchillería con seguridad y mantiene su estación limpia de inicio a fin.",
+          3: "Cumple con la higiene y seguridad en la mayor parte de la práctica, con mínimos recordatorios.",
+          2: "Presenta descuidos ocasionales en limpieza o manejo de utensilios que requieren intervención.",
+          1: "Omite medidas básicas de higiene o seguridad, poniendo en riesgo la inocuidad o su integridad."
+        }
+      },
+      {
+        id: "mise_en_place",
+        nombre: "Mise en place y organización",
+        niveles: {
+          4: "Reúne, pesa y corta ingredientes con precisión y orden antes de iniciar cocciones; aprovecha bien insumos.",
+          3: "Realiza su mise en place de forma ordenada, con ligeras omisiones o ajustes durante la sesión.",
+          2: "Inicia la cocción con preparación incompleta o desordenada, lo que genera retrasos.",
+          1: "No organiza previamente ingredientes ni utensilios, dificultando el desarrollo de la receta."
+        }
+      },
+      {
+        id: "tecnica_pasos",
+        nombre: "Ejecución técnica y seguimiento de pasos",
+        niveles: {
+          4: "Domina las técnicas de la receta y marca con honestidad su avance paso a paso en SensoChef.",
+          3: "Ejecuta correctamente las técnicas principales y registra la mayoría de los pasos en la aplicación.",
+          2: "Presenta fallos técnicos moderados o deja pasos sin verificar en el seguimiento de la práctica.",
+          1: "Requiere guía constante para ejecutar la receta y no da seguimiento al procedimiento."
+        }
+      },
+      {
+        id: "tiempo",
+        nombre: "Manejo del tiempo (Cronómetro)",
+        niveles: {
+          4: "Administra bien los tiempos de cocción, reposo o fermentación apoyándose en el cronómetro y entrega a tiempo.",
+          3: "Gestiona el tiempo adecuadamente con leves variaciones que no afectan el resultado final.",
+          2: "Tiene dificultades para calcular tiempos y entrega el platillo con retraso moderado.",
+          1: "Pierde la noción del tiempo de cocción o reposo, afectando la textura o cocción del platillo."
+        }
+      },
+      {
+        id: "montaje_evidencia",
+        nombre: "Resultado sensorial, montaje y evidencia",
+        niveles: {
+          4: "Logra sabor, textura y presentación acordes al platillo y sube o vincula la fotografía del resultado en su receta.",
+          3: "Buen sabor y presentación aceptable; registra evidencia fotográfica o realiza ajustes menores.",
+          2: "El platillo presenta detalles a mejorar en sabor o montaje; falta completar la evidencia en la app.",
+          1: "El platillo no cumple con los estándares básicos de la receta ni cuenta con registro de práctica."
+        }
+      }
+    ];
+
+    const puntajesSeleccionados = {};
+
+    function renderRubrica() {
+      const tbody = document.getElementById("rubricaBody");
+      tbody.innerHTML = "";
+
+      criteriosRubrica.forEach((crit) => {
+        const tr = document.createElement("tr");
+
+        const tdNombre = document.createElement("td");
+        tdNombre.innerHTML = `<strong>${crit.nombre}</strong>`;
+        tr.appendChild(tdNombre);
+
+        [4, 3, 2, 1].forEach((pts) => {
+          const td = document.createElement("td");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "celda-puntaje-btn" + (puntajesSeleccionados[crit.id] === pts ? " activa" : "");
+          btn.textContent = crit.niveles[pts];
+          btn.addEventListener("click", () => {
+            puntajesSeleccionados[crit.id] = pts;
+            renderRubrica();
+            actualizarPuntajeRubrica();
+          });
+          td.appendChild(btn);
+          tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function actualizarPuntajeRubrica() {
+      const evaluados = Object.keys(puntajesSeleccionados).length;
+      const suma = Object.values(puntajesSeleccionados).reduce((acc, val) => acc + val, 0);
+      const calificacionSobre10 = ((suma / 20) * 10).toFixed(1);
+
+      document.getElementById("rubricaTotalText").textContent =
+        `Puntaje: ${suma} / 20 pts · Calificación: ${calificacionSobre10} / 10`;
+      document.getElementById("rubricaDetalleText").textContent =
+        `Criterios evaluados: ${evaluados} de ${criteriosRubrica.length}.`;
+    }
+
+    function resetRubrica() {
+      Object.keys(puntajesSeleccionados).forEach((k) => delete puntajesSeleccionados[k]);
+      renderRubrica();
+      actualizarPuntajeRubrica();
+    }
+
+    seleccionarReceta("teppanyaki");
+    loadQuestion();
+    renderRubrica();
+    actualizarPuntajeRubrica();
+  </script>
+</body>
+</html>

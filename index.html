@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SensoChef | Aprende y cocina</title>
+
+<style>
+:root {
+    --verde: #39785c;
+    --verde-claro: #e6f2e9;
+    --naranja: #f2a65a;
+    --crema: #fffaf0;
+    --texto: #34443b;
+    --blanco: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--crema);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+header {
+    background: var(--verde);
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+img{
+    height: 100px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #ffd28b;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+nav button {
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 9px 12px;
+    cursor: pointer;
+    font-size: 15px;
+    border-radius: 8px;
+}
+
+nav button:hover {
+    background: #ffffff30;
+}
+
+.hero {
+    padding: 65px 8%;
+    text-align: center;
+    background: linear-gradient(135deg, #e6f2e9, #fff0d9);
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    color: var(--verde);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    font-size: 18px;
+}
+
+.hero button, .action {
+    background: var(--naranja);
+    border: none;
+    padding: 13px 24px;
+    margin-top: 22px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #49351f;
+    font-size: 16px;
+}
+
+.hero button:hover, .action:hover {
+    background: #ed9440;
+}
+
+main {
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+h2 {
+    color: var(--verde);
+    margin-bottom: 15px;
+    font-size: 28px;
+}
+
+.intro {
+    margin-bottom: 25px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 3px 12px #00000010;
+    border: 1px solid #e9e9e9;
+}
+
+.card .emoji {
+    font-size: 45px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    color: var(--verde);
+    margin-bottom: 10px;
+}
+
+.card button {
+    border: none;
+    background: var(--verde);
+    color: white;
+    padding: 10px 16px;
+    margin-top: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: #285b43;
+}
+
+.recipe-step {
+    background: white;
+    border-left: 6px solid var(--naranja);
+    padding: 18px;
+    border-radius: 10px;
+    margin: 14px 0;
+}
+
+.recipe-step strong {
+    color: var(--verde);
+}
+
+.check-item {
+    display: block;
+    background: white;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.check-item input {
+    margin-right: 12px;
+    transform: scale(1.3);
+}
+
+.progress {
+    height: 18px;
+    background: #ddd;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 18px 0;
+}
+
+#progressBar {
+    width: 0%;
+    height: 100%;
+    background: var(--verde);
+    transition: width .3s;
+}
+
+.quiz-option {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #cbd9ce;
+    border-radius: 10px;
+    background: white;
+    text-align: left;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.quiz-option:hover {
+    background: var(--verde-claro);
+}
+
+#quizResult {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+footer {
+    background: var(--verde);
+    color: white;
+    padding: 25px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo"><img src="logo-sensochef.jpg" alt=""> Senso<span>Chef</span></div>
+
+    <nav>
+        <button onclick="showSection('inicio')">Inicio</button>
+        <button onclick="showSection('recetas')">Recetas</button>
+        <button onclick="showSection('ingredientes')">Ingredientes</button>
+        <button onclick="showSection('utensilios')">Utensilios</button>
+        <button onclick="showSection('tecnicas')">Técnicas</button>
+        <button onclick="showSection('actividades')">Actividades</button>
+        <button onclick="showSection('lista')">Mi progreso</button>
+    </nav>
+</header>
+
+<div class="hero" id="portada">
+    <h1>¡Bienvenido a SensoChef!</h1>
+    <p>
+        Aprende gastronomía explorando, observando y practicando.
+        Cada persona aprende a su propio ritmo.
+    </p>
+    <button onclick="showSection('recetas')">
+        Comenzar a aprender
+    </button>
+</div>
+
+<main>
+
+<!-- INICIO -->
+<section id="inicio" class="section active">
+    <h2>Bienvenido a nuestra cocina de aprendizaje</h2>
+
+    <p class="intro">
+        SensoChef es una herramienta educativa que utiliza
+        recursos visuales, actividades interactivas y
+        procedimientos organizados para facilitar el aprendizaje
+        de la gastronomía.
+    </p>
+
+    <div class="grid">
+        <div class="card">
+            <span class="emoji">👩‍🍳</span>
+            <h3>Aprende recetas</h3>
+            <p>Conoce preparaciones mediante instrucciones ordenadas.</p>
+            <button onclick="showSection('recetas')">Explorar</button>
+        </div>
+
+        <div class="card">
+            <span class="emoji">🥕</span>
+            <h3>Descubre ingredientes</h3>
+            <p>Identifica alimentos, características y usos culinarios.</p>
+            <button onclick="showSection('ingredientes')">Explorar</button>
+        </div>
+
+        <div class="card">
+            <span class="emoji">🔪</span>
+            <h3>Conoce los utensilios</h3>
+            <p>Identifica herramientas y su función en la cocina.</p>
+            <button onclick="showSection('utensilios')">Explorar</button>
+        </div>
+
+        <div class="card">
+            <span class="emoji">🎯</span>
+            <h3>Practica lo aprendido</h3>
+            <p>Realiza actividades para comprobar tus conocimientos.</p>
+            <button onclick="showSection('actividades')">Practicar</button>
+        </div>
+    </div>
+</section>
+
+<!-- RECETAS -->
+<section id="recetas" class="section">
+    <h2>👩‍🍳 Recetas paso a paso</h2>
+    <p class="intro">Ejemplo de preparación: ensalada fresca.</p>
+
+    <div class="card">
+        <span class="emoji">🥗</span>
+        <h3>Ensalada fresca</h3>
+        <p><strong>Ingredientes:</strong> lechuga, tomate,
+        pepino, zanahoria, limón y sal.</p>
+
+        <div class="recipe-step">
+            <strong>Paso 1:</strong>
+            Lava y desinfecta los vegetales.
+        </div>
+
+        <div class="recipe-step">
+            <strong>Paso 2:</strong>
+            Lava tus manos y prepara una tabla de corte limpia.
+        </div>
+
+        <div class="recipe-step">
+            <strong>Paso 3:</strong>
+            Corta la lechuga, el tomate y el pepino.
+        </div>
+
+        <div class="recipe-step">
+            <strong>Paso 4:</strong>
+            Ralla la zanahoria.
+        </div>
+
+        <div class="recipe-step">
+            <strong>Paso 5:</strong>
+            Mezcla los ingredientes en un recipiente.
+        </div>
+
+        <div class="recipe-step">
+            <strong>Paso 6:</strong>
+            Agrega limón y sal. Sirve y disfruta.
+        </div>
+    </div>
+</section>
+
+<!-- INGREDIENTES -->
+<section id="ingredientes" class="section">
+    <h2>🥕 Biblioteca de ingredientes</h2>
+    <p class="intro">Conoce algunos ingredientes utilizados en gastronomía.</p>
+
+    <div class="grid">
+        <div class="card">
+            <span class="emoji">🥕</span>
+            <h3>Zanahoria</h3>
+            <p>Color: naranja.</p>
+            <p>Uso: ensaladas, sopas y guarniciones.</p>
+        </div>
+
+        <div class="card">
+            <span class="emoji">🍅</span>
+            <h3>Tomate</h3>
+            <p>Color: rojo.</p>
+            <p>Uso: salsas, ensaladas y guisos.</p>
+        </div>
+
+        <div class="card">
+            <span class="emoji">🥬</span>
+            <h3>Lechuga</h3>
+            <p>Color: verde.</p>
+            <p>Uso: ensaladas y acompañamientos.</p>
+        </div>
+
+        <div class="card">
+            <span class="emoji">🍋</span>
+            <h3>Limón</h3>
+            <p>Color: verde o amarillo.</p>
+            <p>Uso: aderezos, bebidas y marinados.</p>
+        </div>
+    </div>
+</section>
+
+<!-- UTENSILIOS -->
+<section id="utensilios" class="section">
+    <h2>🔪 Utensilios y equipos</h2>
+
+    <div class="grid">
+        <div class="card">
+            <span class="emoji">🔪</span>
+            <h3>Cuchillo</h3>
+            <p>Se utiliza para cortar y picar alimentos.</p>
+        </div>
+
+        <div class="card">
+            <span class="emoji">🥄</span>
+            <h3>Cuchara</h3>
+            <p>Sirve para mezclar, medir y servir.</p>
+        </div>
+
+        <div class="card">
+            <span class="emoji">🍳</span>
+            <h3>Sartén</h3>
+            <p>Se utiliza para freír y saltear alimentos.</p>
+        </div>
+
+        <div class="card">
+            <span class="emoji">🥣</span>
+            <h3>Recipiente</h3>
+            <p>Permite mezclar y contener ingredientes.</p>
+        </div>
+
+        <div class="card">
+            <span class="emoji">🥄</span>
+            <h3>Batidor</h3>
+            <p>Se utiliza para integrar y airear mezclas.</p>
+        </div>
+
+        <div class="card">
+            <span class="emoji">⚖️</span>
+            <h3>Báscula</h3>
+            <p>Permite pesar ingredientes con precisión.</p>
+        </div>
+    </div>
+</section>
+
+<!-- TECNICAS -->
+<section id="tecnicas" class="section">
+    <h2>🔥 Técnicas culinarias</h2>
+
+    <div class="grid">
+        <div class="card">
+            <span class="emoji">🔪</span>
+            <h3>Corte</h3>
+            <p>Dividir alimentos utilizando un cuchillo
+            y una tabla de corte.</p>
+        </div>
+
+        <div class="card">
+            <span class="emoji">🍳</span>
+            <h3>Saltear</h3>
+            <p>Cocinar alimentos rápidamente con poca grasa
+            y movimiento constante.</p>
+        </div>
+
+        <div class="card">
+            <span class="emoji">💧</span>
+            <h3>Hervir</h3>
+            <p>Cocinar alimentos en un líquido a temperatura
+            de ebullición.</p>
+        </div>
+
+        <div class="card">
+            <span class="emoji">♨️</span>
+            <h3>Cocción al vapor</h3>
+            <p>Cocinar utilizando el vapor de agua caliente.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ACTIVIDADES -->
+<section id="actividades" class="section">
+    <h2>🎯 Actividades interactivas</h2>
+    <p>Selecciona la respuesta correcta.</p>
+
+    <div class="card">
+        <h3 id="question">¿Qué utensilio se utiliza para cortar alimentos?</h3>
+
+        <button class="quiz-option" onclick="checkAnswer(this, false)">
+            🥄 Cuchara
+        </button>
+
+        <button class="quiz-option" onclick="checkAnswer(this, true)">
+            🔪 Cuchillo
+        </button>
+
+        <button class="quiz-option" onclick="checkAnswer(this, false)">
+            🥣 Recipiente
+        </button>
+
+        <p id="quizResult" aria-live="polite"></p>
+
+        <button class="action" onclick="nextQuestion()">
+            Siguiente pregunta
+        </button>
+    </div>
+</section>
+
+<!-- PROGRESO -->
+<section id="lista" class="section">
+    <h2>✅ Mi lista de verificación</h2>
+
+    <p>Marca las actividades que hayas completado.</p>
+
+    <div class="progress">
+        <div id="progressBar"></div>
+    </div>
+
+    <p id="progressText">0% completado</p>
+
+    <label class="check-item">
+        <input type="checkbox" class="task">
+        Identifiqué los ingredientes.
+    </label>
+
+    <label class="check-item">
+        <input type="checkbox" class="task">
+        Reconocí los utensilios.
+    </label>
+
+    <label class="check-item">
+        <input type="checkbox" class="task">
+        Aprendí una técnica culinaria.
+    </label>
+
+    <label class="check-item">
+        <input type="checkbox" class="task">
+        Leí una receta paso a paso.
+    </label>
+
+    <label class="check-item">
+        <input type="checkbox" class="task">
+        Realicé una actividad interactiva.
+    </label>
+
+</section>
+
+</main>
+
+<ul>
+    <li><a href="2semestre.html">2DO. SEMESTRE</a></li><br>
+    <li><a href="3semestre.html">3ER. SEMESTRE</a></li><br>
+    <li><a href="4semestre.html">4TO. SEMESTRE</a></li><br>
+    <li><a href="5semestre.html">5TO. SEMESTRE</a></li><br>
+    <li><a href="6semestre.html">6TO. SEMESTRE</a></li><br>
+</ul>
+
+<footer>
+    <h3>🍃 SensoChef</h3>
+    <p>Aprende, explora y cocina a tu manera.</p>
+    <p>Proyecto educativo | CBTis No. 92</p>
+    <p>Sabores sin Barreras</p>
+</footer>
+
+<script>
+
+// NAVEGACIÓN
+function showSection(sectionId) {
+
+    document.querySelectorAll(".section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(sectionId).classList.add("active");
+
+    document.getElementById("portada").style.display =
+        sectionId === "inicio" ? "block" : "none";
+
+    window.scrollTo(0, 0);
+}
+
+// ACTIVIDAD INTERACTIVA
+const questions = [
+    {
+        question: "¿Qué utensilio se utiliza para cortar alimentos?",
+        answers: ["🥄 Cuchara", "🔪 Cuchillo", "🥣 Recipiente"],
+        correct: 1
+    },
+    {
+        question: "¿Qué técnica utiliza agua en ebullición?",
+        answers: ["🔥 Saltear", "💧 Hervir", "🔪 Cortar"],
+        correct: 1
+    },
+    {
+        question: "¿Qué ingrediente es de color naranja?",
+        answers: ["🍅 Tomate", "🥬 Lechuga", "🥕 Zanahoria"],
+        correct: 2
+    }
+];
+
+let currentQuestion = 0;
+
+function loadQuestion() {
+    const q = questions[currentQuestion];
+
+    document.getElementById("question").textContent = q.question;
+
+    const buttons = document.querySelectorAll(".quiz-option");
+
+    buttons.forEach((button, index) => {
+        button.textContent = q.answers[index];
+        button.disabled = false;
+        button.style.background = "white";
+    });
+
+    document.getElementById("quizResult").textContent = "";
+}
+
+function checkAnswer(button, correct) {
+
+    const q = questions[currentQuestion];
+    const buttons = document.querySelectorAll(".quiz-option");
+
+    buttons.forEach((b, index) => {
+        b.disabled = true;
+        if (index === q.correct) {
+            b.style.background = "#d8f0dc";
+        }
+    });
+
+    const result = document.getElementById("quizResult");
+
+    if (correct) {
+        result.textContent = "¡Excelente! Respuesta correcta. 🎉";
+    } else {
+        result.textContent = "¡Sigue intentando! Observa la respuesta correcta.";
+    }
+}
+
+function nextQuestion() {
+    currentQuestion = (currentQuestion + 1) % questions.length;
+    loadQuestion();
+}
+
+// LISTA DE VERIFICACIÓN Y PROGRESO
+const tasks = document.querySelectorAll(".task");
+
+tasks.forEach(task => {
+    task.addEventListener("change", updateProgress);
+});
+
+function updateProgress() {
+
+    const completed = document.querySelectorAll(".task:checked").length;
+    const total = tasks.length;
+
+    const percentage = Math.round((completed / total) * 100);
+
+    document.getElementById("progressBar").style.width =
+        percentage + "%";
+
+    document.getElementById("progressText").textContent =
+        percentage + "% completado (" + completed + " de " + total + ")";
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>

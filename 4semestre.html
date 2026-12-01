@@ -1,0 +1,2341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SensoChef — Panadería y Repostería</title>
+  <style>
+    :root {
+      --bg: #fdf8f2;
+      --surface: #ffffff;
+      --primary: #5c3317;
+      --primary-dark: #3d200c;
+      --accent: #d97724;
+      --accent-soft: #fff0e0;
+      --panaderia: #1e5a96;
+      --panaderia-soft: #e8f2fc;
+      --reposteria: #9c4221;
+      --reposteria-soft: #fff3e6;
+      --text: #231914;
+      --muted: #66554b;
+      --border: #e6d6c3;
+      --ok: #276749;
+      --ok-soft: #e6fffa;
+      --err: #9b2c2c;
+      --err-soft: #fff5f5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 1.7rem 1.25rem;
+      text-align: center;
+      border-bottom: 5px solid var(--accent);
+    }
+
+    header h1 {
+      font-size: 1.95rem;
+    }
+
+    header .lema {
+      margin-top: 0.35rem;
+      font-style: italic;
+      color: #ffe8cf;
+      font-size: 0.98rem;
+    }
+
+    .progress-wrap {
+      max-width: 1120px;
+      margin: 1rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: #ead9c6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .progress-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+      text-align: right;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--surface);
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    nav button {
+      background: var(--accent-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    nav button.active,
+    nav button:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      display: none;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    label {
+      font-weight: bold;
+      font-size: 0.88rem;
+      color: var(--primary-dark);
+    }
+
+    select,
+    input[type="number"],
+    input[type="text"] {
+      padding: 0.45rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.5rem 0.9rem;
+      border-radius: 7px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+
+    .btn:hover {
+      background: var(--primary);
+    }
+
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.8rem;
+      border-radius: 7px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.84rem;
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary.active-pill {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      box-shadow: 0 2px 6px rgba(35, 25, 20, 0.05);
+      margin-bottom: 1.25rem;
+    }
+
+    .recipe-header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .recipe-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: bold;
+      margin-bottom: 0.45rem;
+      margin-right: 0.35rem;
+    }
+
+    .tag-pan {
+      background: var(--panaderia-soft);
+      color: var(--panaderia);
+    }
+
+    .tag-rep {
+      background: var(--reposteria-soft);
+      color: var(--reposteria);
+    }
+
+    .tag-dua {
+      background: var(--accent-soft);
+      color: var(--primary-dark);
+    }
+
+    .sub-heading {
+      margin-top: 1.1rem;
+      padding: 0.45rem 0.75rem;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      color: var(--primary-dark);
+      font-weight: bold;
+      border-radius: 0 6px 6px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+    }
+
+    th,
+    td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: #faf1e6;
+      color: var(--primary-dark);
+    }
+
+    tr.ing-weighed {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    tr.ing-weighed td:first-child {
+      text-decoration: line-through;
+    }
+
+    .ing-check {
+      transform: scale(1.15);
+      accent-color: var(--ok);
+      cursor: pointer;
+    }
+
+    .step-mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 1.15rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .focus-step-box {
+      background: #fff8ee;
+      border: 2px solid var(--accent);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin-top: 0.6rem;
+    }
+
+    .focus-step-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      padding: 0.7rem 0.8rem;
+      margin-top: 0.55rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .step-item:hover {
+      border-color: var(--accent);
+    }
+
+    .step-item.current-step {
+      background: #fff2e0;
+      border-color: var(--accent);
+      box-shadow: inset 4px 0 0 var(--accent);
+    }
+
+    .step-picto {
+      font-size: 1.45rem;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .checklist-item {
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      padding: 0.65rem 0.8rem;
+      margin-top: 0.5rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      margin-top: 0.25rem;
+      transform: scale(1.2);
+      accent-color: var(--accent);
+    }
+
+    .checklist-item.done {
+      background: var(--ok-soft);
+      border-color: #9ae6b4;
+      text-decoration: line-through;
+      color: var(--ok);
+    }
+
+    .note-box {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      background: #fff9ec;
+      border: 1px solid #f0d7a7;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+    }
+
+    .timer-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--accent-soft);
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      margin-top: 0.75rem;
+    }
+
+    .timer-display {
+      font-size: 1.5rem;
+      font-weight: bold;
+      font-family: monospace;
+      color: var(--primary-dark);
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      margin-top: 0.45rem;
+      cursor: pointer;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .quiz-option:hover {
+      background: var(--accent-soft);
+    }
+
+    .quiz-option.correct {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+      font-weight: bold;
+    }
+
+    .quiz-option.wrong {
+      background: var(--err-soft);
+      border-color: var(--err);
+      color: var(--err);
+    }
+
+    .evidence-box {
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .evidence-preview {
+      margin-top: 0.75rem;
+      max-width: 280px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .status-ok {
+      display: inline-block;
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-weight: bold;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    .count-info {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    @media print {
+      nav, .progress-wrap, .toolbar, .recipe-actions, .step-mode-bar, #checklistCard, #practiceTimerCard, #quizCard {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SensoChef · Panadería y Repostería</h1>
+    <p class="lema">"Cada mente aprende, cada sabor enseña"</p>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+    <div class="progress-label" id="progressText">Prácticas completadas: 0</div>
+  </div>
+
+  <nav>
+    <button class="active" onclick="switchTab('recetario', this)">Recetario Interactivo</button>
+    <button onclick="switchTab('taller', this)">Cronómetro y Evidencia</button>
+    <button onclick="switchTab('rubrica', this)">Rúbrica Docente</button>
+    <button><a href="index.html">Regresar a la pagína anterior</a></button>
+  </nav>
+
+  <main>
+    <section id="recetario" class="active">
+      <div class="count-info" id="catalogSummary"></div>
+
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <label for="searchInput">Buscar:</label>
+          <input type="text" id="searchInput" placeholder="Receta o ingrediente..." oninput="filterRecipes()" style="width:175px;" />
+
+          <label for="categoryFilter">Categoría:</label>
+          <select id="categoryFilter" onchange="filterRecipes()">
+            <option value="all">Todas</option>
+            <option value="Panadería">Panadería</option>
+            <option value="Repostería">Repostería</option>
+          </select>
+
+          <label for="recipeSelect">Receta / Ficha:</label>
+          <select id="recipeSelect" onchange="renderRecipe()"></select>
+        </div>
+
+        <div class="toolbar-group">
+          <label for="scaleFactor">Escalado (×):</label>
+          <input type="number" id="scaleFactor" value="1" min="0.25" step="0.25" style="width:72px;" oninput="renderRecipe()" />
+          <button type="button" class="btn-secondary" onclick="setScalePreset(0.5)">0.5×</button>
+          <button type="button" class="btn-secondary" onclick="setScalePreset(1)">1×</button>
+          <button type="button" class="btn-secondary" onclick="setScalePreset(2)">2×</button>
+
+          <label for="unitSelect">Unidad:</label>
+          <select id="unitSelect" onchange="renderRecipe()">
+            <option value="g">Gramos (g)</option>
+            <option value="kg">Kilogramos (kg)</option>
+            <option value="oz">Onzas (oz)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card" id="recipeCard"></div>
+      <div class="card" id="checklistCard"></div>
+      <div class="card" id="practiceTimerCard"></div>
+      <div class="card" id="quizCard"></div>
+    </section>
+
+    <section id="taller">
+      <div class="card">
+        <span class="tag tag-dua">Apoyo en laboratorio</span>
+        <h2>Cronómetro general y evidencia fotográfica</h2>
+        <p style="margin-top:0.4rem; color:var(--muted);">Controla tiempos de reposo, fermentación, cocción o infusión y registra la evidencia de la práctica.</p>
+
+        <div class="timer-box">
+          <label for="timerMinutes">Minutos:</label>
+          <input type="number" id="timerMinutes" value="15" min="1" max="180" style="width:80px;" />
+          <button class="btn" onclick="startGlobalTimer()">Iniciar</button>
+          <button class="btn-secondary" onclick="pauseGlobalTimer()">Pausar</button>
+          <button class="btn-secondary" onclick="resetGlobalTimer()">Reiniciar</button>
+          <span class="timer-display" id="timerDisplay">15:00</span>
+        </div>
+
+        <div class="evidence-box">
+          <label for="studentName">Nombre o equipo:</label>
+          <input type="text" id="studentName" placeholder="Ej. Equipo 1 / Alumno" />
+          <br /><br />
+          <label for="photoInput">Subir foto del producto terminado:</label>
+          <input type="file" id="photoInput" accept="image/*" onchange="previewPhoto(event)" />
+          <br />
+          <img id="photoPreview" class="evidence-preview" alt="Vista previa de evidencia" />
+          <br />
+          <button class="btn" onclick="markCompleted()">Marcar práctica completada</button>
+          <div id="completedMsg"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rubrica">
+      <div class="card">
+        <span class="tag tag-dua">Evaluación formativa</span>
+        <h2>Rúbrica de desempeño en taller</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Criterio</th>
+              <th>En proceso (1 pt)</th>
+              <th>Logrado (2 pts)</th>
+              <th>Destacado (3 pts)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Higiene y Mise en Place</strong></td>
+              <td>Requiere recordatorios constantes de higiene o pesaje.</td>
+              <td>Prepara insumos y utensilios con orden básico.</td>
+              <td>Aplica higiene, orden y pesaje exacto de forma autónoma.</td>
+            </tr>
+            <tr>
+              <td><strong>Técnica (Panadería / Repostería)</strong></td>
+              <td>Presenta dificultad en amasado, laminado, batido o temperatura.</td>
+              <td>Ejecuta los pasos principales con apoyo ocasional.</td>
+              <td>Domina texturas, fermentaciones, tiempos y temperaturas.</td>
+            </tr>
+            <tr>
+              <td><strong>Trabajo en equipo y autonomía</strong></td>
+              <td>Depende de indicaciones continuas.</td>
+              <td>Colabora y utiliza apoyos visuales o lectura en voz alta.</td>
+              <td>Autogestiona su avance y apoya a sus compañeros.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const RECIPES = [
+      // ==================== PANADERÍA ====================
+      {
+        id: "baguette",
+        category: "Panadería",
+        title: "Baguette",
+        meta: "Cortar en piezas de 300 g (50–60 cm de largo) | Horno: 220 °C con vapor (15–17 min aprox.)",
+        defaultMinutes: 16,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 1000, unit: "g (100.0%)" },
+              { name: "Levadura Nevada Roja", qty: 100, unit: "g (1.0%)" },
+              { name: "Masa madre", qty: 300, unit: "g (30%)" },
+              { name: "Sal", qty: 200, unit: "g (2.0%)" },
+              { name: "Magnopro", qty: 100, unit: "g (1.0%)" },
+              { name: "Agua", qty: 6100, unit: "g (61.0%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🌾", mins: 1, text: "Mezclar todos los ingredientes secos en 1ra velocidad durante 30 segundos." },
+          { picto: "💧", mins: 3, text: "Agregar el agua y seguir mezclando durante 3 minutos en 1ra velocidad." },
+          { picto: "🥣", mins: 6, text: "Cambiar a 2da velocidad y mezclar hasta obtener el desarrollo total de la masa (temperatura final 26 °C a 28 °C)." },
+          { picto: "⚖️", mins: 10, text: "Pesar, cortar en piezas de 300 g, bolear y reposar 10 minutos; formar piezas de 50 a 60 cm de largo." },
+          { picto: "🌡️", mins: 16, text: "Fermentar a 35 °C y 80% de humedad relativa hasta el volumen requerido; cortar y hornear con vapor a 220 °C de 15 a 17 min aprox." }
+        ],
+        note: "Se puede refrigerar unas 12 horas aprox.; al día siguiente se saca de refrigeración y se deja fermentar a temperatura ambiente hasta el volumen deseado.",
+        quiz: {
+          q: "¿A qué temperatura se hornea la baguette con vapor según la ficha?",
+          options: ["160 °C", "220 °C", "250 °C"],
+          answer: 1,
+          feedback: "¡Correcto! Se hornea con vapor a 220 °C durante 15 a 17 minutos aproximadamente."
+        }
+      },
+      {
+        id: "bolillo",
+        category: "Panadería",
+        title: "Bolillo",
+        meta: "Fermentación a 35 °C y 80% HR | Horno: 220 °C con vapor (12–15 min aprox.)",
+        defaultMinutes: 14,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 1000, unit: "g (100%)" },
+              { name: "Levadura Nevada Roja", qty: 10, unit: "g (1.0%)" },
+              { name: "Sal", qty: 10, unit: "g (1.0%)" },
+              { name: "Azúcar", qty: 20, unit: "g (2.0%)" },
+              { name: "Magnopro", qty: 10, unit: "g (1.0%)" },
+              { name: "Agua", qty: 600, unit: "g (60%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🌾", mins: 1, text: "Mezclar todos los ingredientes secos en 1ra velocidad durante 30 segundos." },
+          { picto: "💧", mins: 3, text: "Agregar el agua y seguir mezclando durante 3 minutos en 1ra velocidad." },
+          { picto: "🥣", mins: 6, text: "Cambiar a 2da velocidad y mezclar hasta el desarrollo total de la masa (temperatura final 26 °C a 28 °C)." },
+          { picto: "🥖", mins: 10, text: "Sacar la masa, pesar, cortar, reposar 10 minutos, formar las piezas y fermentar a 35 °C y 80% HR hasta el volumen requerido." },
+          { picto: "🔥", mins: 14, text: "Cortar de extremo a extremo el bolillo y hornear con vapor a 220 °C de 12 a 15 min aprox." }
+        ],
+        quiz: {
+          q: "¿Cuál es la temperatura final recomendada para la masa de bolillo?",
+          options: ["18 °C a 20 °C", "26 °C a 28 °C", "38 °C a 40 °C"],
+          answer: 1,
+          feedback: "¡Muy bien! La temperatura final de la masa debe ubicarse entre 26 °C y 28 °C."
+        }
+      },
+      {
+        id: "bolillo-fermentacion",
+        category: "Panadería",
+        title: "Bolillo de Fermentación",
+        meta: "Fermentación a 35 °C y 80% HR | Horno: 220 °C con vapor (12–15 min aprox.)",
+        defaultMinutes: 14,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 1000, unit: "g (100%)" },
+              { name: "Levadura Nevada Roja", qty: 7, unit: "g (0.7%)" },
+              { name: "Magimix", qty: 10, unit: "g (1.0%)" },
+              { name: "Azúcar", qty: 20, unit: "g (2.0%)" },
+              { name: "Sal", qty: 20, unit: "g (2.0%)" },
+              { name: "Agua", qty: 540, unit: "g (54%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🌾", mins: 1, text: "Mezclar en 1ra velocidad durante 30 segundos todos los ingredientes secos." },
+          { picto: "💧", mins: 5, text: "Agregar el agua y desarrollar la masa del 60% al 70%." },
+          { picto: "🛡️", mins: 30, text: "Sacar la masa y fermentar hasta doblar su volumen cubierta con plástico para evitar costra." },
+          { picto: "⚙️", mins: 8, text: "Tomar porciones y pasar por molinilla o sobadora hasta desarrollar y quedar elástica; pesar, cortar y formar." },
+          { picto: "🔥", mins: 14, text: "Fermentar a 35 °C y 80% HR hasta el volumen requerido, cortar de extremo a extremo y hornear con vapor a 220 °C de 12 a 15 min aprox." }
+        ],
+        quiz: {
+          q: "¿Por qué se cubre la masa con plástico durante su primera fermentación?",
+          options: ["Para que se enfríe rápido", "Para evitar que se forme costra", "Para reducir el volumen"],
+          answer: 1,
+          feedback: "¡Exacto! Cubrir la masa evita que se reseque y forme costra."
+        }
+      },
+      {
+        id: "brioche",
+        category: "Panadería",
+        title: "Brioche",
+        meta: "División: 300 g en 6 bolas de 50 g (1,800 g en cortadora) | Horno: 180 °C (20–25 min)",
+        defaultMinutes: 22,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 2000, unit: "g (100%)" },
+              { name: "Azúcar", qty: 240, unit: "g (12%)" },
+              { name: "Sal", qty: 40, unit: "g (2.0%)" },
+              { name: "Levadura Nevada Oro", qty: 24, unit: "g (1.2%)" },
+              { name: "Pluspan", qty: 10, unit: "g (0.5%)" },
+              { name: "Magnopro", qty: 10, unit: "g (0.5%)" },
+              { name: "Leche en polvo", qty: 80, unit: "g (4%)" },
+              { name: "Hielo", qty: 140, unit: "g (7.0%)" },
+              { name: "Agua", qty: 80, unit: "g (4.0%)" },
+              { name: "Huevo", qty: 900, unit: "g (45%)" },
+              { name: "Mantequilla", qty: 900, unit: "g (45%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🌾", mins: 1, text: "Mezclar todos los ingredientes secos durante 30 segundos en 1ra velocidad." },
+          { picto: "🧊", mins: 3, text: "Agregar hielo y agua, y mezclar durante 3 minutos en velocidad baja." },
+          { picto: "🧈", mins: 8, text: "Cambiar a velocidad media hasta 90% de desarrollo; parar, pasar a 1ra velocidad e incorporar mantequilla poco a poco hasta 100% de desarrollo (temp. 25–27 °C)." },
+          { picto: "❄️", mins: 30, text: "Fermentar 15 h a 5 °C (o 1 h a temp. ambiente y 30 min en congelador/refrigerador); dividir, reposar 5 min, formar, bolear y acomodar en moldes." },
+          { picto: "🔥", mins: 22, text: "Fermentar en cámara 60 a 70 min a 28 °C y 70% HR; hornear de 20 a 25 minutos a 180 °C." }
+        ],
+        quiz: {
+          q: "¿Cómo se incorpora la mantequilla en el brioche?",
+          options: ["De golpe en velocidad alta", "Poco a poco tras bajar a 1ra velocidad cerca del desarrollo", "Al final después de hornear"],
+          answer: 1,
+          feedback: "¡Correcto! Se incorpora poco a poco en 1ra velocidad hasta completar el desarrollo sin calentar de más la masa."
+        }
+      },
+      {
+        id: "ciabatta",
+        category: "Panadería",
+        title: "Ciabatta",
+        meta: "Fermentación a 35 °C y 80% HR | Horno: 240 °C con vapor (18–20 min aprox.)",
+        defaultMinutes: 19,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 1000, unit: "g (100.00%)" },
+              { name: "Levadura Nevada Roja", qty: 10, unit: "g (1.00%)" },
+              { name: "Magnopro", qty: 5, unit: "g (0.50%)" },
+              { name: "Sal", qty: 20, unit: "g (2.00%)" },
+              { name: "Malta", qty: 3, unit: "g (0.30%)" },
+              { name: "Agua", qty: 790, unit: "g (79.00%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🌾", mins: 1, text: "Mezclar todos los ingredientes secos en 1ra velocidad durante 30 segundos." },
+          { picto: "💧", mins: 8, text: "Agregar agua y mezclar 3 minutos en 1ra velocidad; luego pasar a 2da velocidad unos 5 minutos (temp. final 26 °C a 28 °C)." },
+          { picto: "⏱️", mins: 30, text: "Dejar fermentar 30 minutos o hasta duplicar su tamaño." },
+          { picto: "🔥", mins: 19, text: "Fermentar las piezas a 35 °C y 80% HR hasta el volumen requerido; hornear con vapor a 240 °C de 18 a 20 min aprox." }
+        ],
+        note: "El agua depende de la calidad de la harina: se reduce al hornear en charola y tiende a aumentar al hornear a piso.",
+        quiz: {
+          q: "¿Qué característica distingue a la masa de ciabatta en su fórmula?",
+          options: ["Alta hidratación con agua (alrededor de 790 g por kg de harina)", "Sin levadura", "Con 50% de manteca"],
+          answer: 0,
+          feedback: "¡Bien hecho! La ciabatta lleva un alto porcentaje de agua para lograr su miga abierta."
+        }
+      },
+      {
+        id: "concha",
+        category: "Panadería",
+        title: "Concha",
+        meta: "Fermentación a 35 °C y 70% HR o temp. ambiente | Horno: 200 °C (12 min aprox.)",
+        defaultMinutes: 12,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 1000, unit: "g (100%)" },
+              { name: "Levadura Nevada Oro", qty: 10, unit: "g (1.0%)" },
+              { name: "Pluspan", qty: 10, unit: "g (1.0%)" },
+              { name: "Azúcar", qty: 300, unit: "g (30%)" },
+              { name: "Margarina", qty: 150, unit: "g (15%)" },
+              { name: "Mantequilla", qty: 100, unit: "g (10%)" },
+              { name: "Sal", qty: 12, unit: "g (1.2%)" },
+              { name: "Leche en polvo", qty: 40, unit: "g (4.0%)" },
+              { name: "Huevo", qty: 400, unit: "g (40%)" },
+              { name: "Agua", qty: 200, unit: "g (20%)" }
+            ]
+          },
+          {
+            subtitle: "Pasta",
+            items: [
+              { name: "Harina", qty: 1000, unit: "g (100%)" },
+              { name: "Grasa Vegetal", qty: 1000, unit: "g (100%)" },
+              { name: "Azúcar", qty: 1000, unit: "g (100%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🌾", mins: 4, text: "Mezclar harina y secos en 1ra velocidad por 30 segundos; agregar agua y huevos y mezclar 3 minutos." },
+          { picto: "🧈", mins: 7, text: "Cambiar a 2da velocidad; al 70%–80% de desarrollo agregar margarina y mantequilla hasta desarrollo total (temp. final 28 °C a 30 °C)." },
+          { picto: "⏱️", mins: 45, text: "Sacar y reposar 45 a 60 minutos según temperatura ambiente; luego pesar, cortar, bolear y dejar aflojar." },
+          { picto: "🥐", mins: 30, text: "Tapar y fermentar a 35 °C y 70% HR (o a temp. ambiente cubriendo para no resecar) hasta el volumen requerido." },
+          { picto: "🔥", mins: 12, text: "Hornear a 200 °C durante 12 minutos aproximadamente." }
+        ],
+        note: "Para concha gourmet, cambia la grasa vegetal de la pasta por mantequilla; si se va a refrigerar, se recomienda 350 g de azúcar por kilo de harina para evitar resequedad.",
+        quiz: {
+          q: "¿Qué ingredientes forman la pasta básica de concha?",
+          options: ["Harina, grasa vegetal y azúcar en partes iguales", "Harina, levadura y sal", "Leche, huevo y canela"],
+          answer: 0,
+          feedback: "¡Correcto! La pasta base lleva harina, grasa vegetal y azúcar en proporciones iguales."
+        }
+      },
+      {
+        id: "croissant",
+        category: "Panadería",
+        title: "Croissant",
+        meta: "Empaste: 25% de mantequilla fría sobre el peso de la masa | Horno: 160 °C (16 min aprox.)",
+        defaultMinutes: 16,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 1000, unit: "g (100%)" },
+              { name: "Levadura Nevada Oro", qty: 15, unit: "g (1.5%)" },
+              { name: "Magnopro", qty: 10, unit: "g (1.0%)" },
+              { name: "Azúcar", qty: 100, unit: "g (10%)" },
+              { name: "Mantequilla", qty: 50, unit: "g (5.0%)" },
+              { name: "Sal", qty: 22, unit: "g (2.2%)" },
+              { name: "Leche en polvo", qty: 60, unit: "g (6.0%)" },
+              { name: "Agua", qty: 555, unit: "g (55 a 560 g / 55–56%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🌾", mins: 4, text: "Mezclar ingredientes secos en 1ra velocidad por 30 segundos; agregar agua y mezclar 3 minutos en 1ra velocidad." },
+          { picto: "🥣", mins: 30, text: "Cambiar a 2da velocidad, agregar grasa y desarrollar al 100% (temp. final 24 °C); cubrir con plástico y refrigerar a 5 °C por 30 minutos." },
+          { picto: "❄️", mins: 30, text: "Empastar con mantequilla fría (25% del peso de la masa), dar 1 vuelta sencilla y refrigerar 30 min; dar 1 vuelta doble y refrigerar 30 min." },
+          { picto: "🥐", mins: 40, text: "Extender al grosor deseado, cortar triángulos, formar y fermentar a 27 °C y 80% HR hasta el volumen requerido." },
+          { picto: "🔥", mins: 16, text: "Hornear a 160 °C durante 16 minutos aproximadamente." }
+        ],
+        quiz: {
+          q: "¿Por qué se refrigera la masa entre vueltas al laminar croissants?",
+          options: ["Para mantener la mantequilla firme y evitar que se funda dentro de la masa", "Para que fermente más rápido en el horno", "Para eliminar el gluten"],
+          answer: 0,
+          feedback: "¡Excelente! Mantener la mantequilla fría preserva las capas del laminado."
+        }
+      },
+      {
+        id: "danes",
+        category: "Panadería",
+        title: "Danés",
+        meta: "Bastones de 2,000 g + 500 g margarina de empaste | Horno: 180 °C a 200 °C (12 min aprox.)",
+        defaultMinutes: 12,
+        blocks: [
+          {
+            subtitle: "Masa y Empaste",
+            items: [
+              { name: "Harina", qty: 1000, unit: "g (100.0%)" },
+              { name: "Levadura Nevada Oro", qty: 8, unit: "g (0.8%)" },
+              { name: "Magimix", qty: 5, unit: "g (0.5%)" },
+              { name: "Pluspan", qty: 5, unit: "g (0.5%)" },
+              { name: "Leche en polvo", qty: 50, unit: "g (5.0%)" },
+              { name: "Azúcar", qty: 250, unit: "g (25.0%)" },
+              { name: "Margarina", qty: 100, unit: "g (10.0%)" },
+              { name: "Sal", qty: 15, unit: "g (1.5%)" },
+              { name: "Huevo", qty: 300, unit: "g (20.0%)" },
+              { name: "Agua", qty: 300, unit: "g (40.0%)" },
+              { name: "Margarina para empaste", qty: 500, unit: "g" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🌾", mins: 4, text: "Mezclar secos en 1ra velocidad por 30 seg; agregar agua y huevos y mezclar 3 min." },
+          { picto: "🧈", mins: 45, text: "Pasar a 2da velocidad; al 80% de trabajo agregar margarina hasta desarrollo total (temp. final 28 °C a 30 °C); reposar 45–60 min." },
+          { picto: "❄️", mins: 60, text: "Extender, empastar con margarina para danés, dar 3 vueltas sencillas (untar aceite para no resecar) y refrigerar a 5 °C de 1 h a 24 h." },
+          { picto: "🥐", mins: 30, text: "Dar 1 vuelta sencilla más, laminar, cortar, formar y fermentar a 35 °C y 70% HR; barnizar con huevo." },
+          { picto: "🔥", mins: 12, text: "Hornear a 180 °C a 200 °C durante 12 minutos aproximadamente." }
+        ],
+        quiz: {
+          q: "¿Qué se recomienda untar durante las vueltas sencillas del danés para evitar que se reseque?",
+          options: ["Aceite", "Sal gruesa", "Harina extra en exceso"],
+          answer: 0,
+          feedback: "¡Correcto! Untar un poco de aceite ayuda a que la masa no se reseque durante el laminado."
+        }
+      },
+      {
+        id: "donas",
+        category: "Panadería",
+        title: "Donas",
+        meta: "Fermentación a 35 °C y 70% HR | Freír en aceite a 180 °C (45 seg por lado aprox.)",
+        defaultMinutes: 2,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 1000, unit: "g (100%)" },
+              { name: "Levadura Nevada Oro", qty: 10, unit: "g (1.0%)" },
+              { name: "Magimix", qty: 10, unit: "g (1.0%)" },
+              { name: "Azúcar", qty: 200, unit: "g (20%)" },
+              { name: "Grasa Vegetal", qty: 100, unit: "g (10%)" },
+              { name: "Sal", qty: 100, unit: "g (10%)" },
+              { name: "Leche en polvo", qty: 50, unit: "g (5.0%)" },
+              { name: "Huevo", qty: 200, unit: "g (20%)" },
+              { name: "Agua", qty: 400, unit: "g (40%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🌾", mins: 4, text: "Mezclar secos en 1ra velocidad durante 30 segundos; agregar agua y huevos y mezclar 3 minutos en velocidad baja." },
+          { picto: "🥣", mins: 45, text: "Cambiar a 2da velocidad; al 80% de trabajo agregar grasa vegetal hasta desarrollo total (temp. final 28 °C a 30 °C); reposar 45–60 min." },
+          { picto: "🍩", mins: 30, text: "Extender, dar 2 vueltas sencillas, laminar al grosor deseado, cortar y fermentar a 35 °C y 70% HR hasta el volumen requerido." },
+          { picto: "🔥", mins: 2, text: "Freír en aceite a 180 °C durante 45 segundos aproximadamente por cada lado." }
+        ],
+        quiz: {
+          q: "¿A qué temperatura se fríen las donas?",
+          options: ["120 °C", "180 °C", "240 °C"],
+          answer: 1,
+          feedback: "¡Correcto! Se fríen en aceite a 180 °C alrededor de 45 segundos por lado."
+        }
+      },
+      {
+        id: "pan-de-caja",
+        category: "Panadería",
+        title: "Pan de Caja",
+        meta: "Esponja + Masa | Fermentación final a 42 °C y 85% HR | Horno: 220 °C (23 min aprox.)",
+        defaultMinutes: 23,
+        blocks: [
+          {
+            subtitle: "Esponja",
+            items: [
+              { name: "Harina", qty: 400, unit: "g (40.00%)" },
+              { name: "Levadura Nevada Oro", qty: 12, unit: "g (1.20%)" },
+              { name: "Azúcar", qty: 10, unit: "g (1.00%)" },
+              { name: "Sal", qty: 3, unit: "g (0.30%)" },
+              { name: "Agua", qty: 210, unit: "g (21.00%)" }
+            ]
+          },
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 600, unit: "g (60.00%)" },
+              { name: "Pluspan", qty: 20, unit: "g (2.00%)" },
+              { name: "Azúcar", qty: 80, unit: "g (8.00%)" },
+              { name: "Grasa", qty: 45, unit: "g (4.50%)" },
+              { name: "Sal", qty: 17, unit: "g (1.70%)" },
+              { name: "Leche en polvo", qty: 30, unit: "g (3.00%)" },
+              { name: "Agua", qty: 400, unit: "g (40.00%)" },
+              { name: "Gluten", qty: 10, unit: "g (1.00%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🫧", mins: 120, text: "Esponja: mezclar secos 30 seg en 1ra vel., añadir agua, mezclar 1 min en 1ra y 4 min en 2da vel. (temp. inicial 26 °C); fermentar 2 a 4 h a 30 °C y 80% HR." },
+          { picto: "🥣", mins: 10, text: "Masa: incorporar esponja y resto de ingredientes, mezclar 3 min en 1ra vel. y pasar a 2da vel. hasta desarrollo total (temp. final 26 °C)." },
+          { picto: "🍞", mins: 10, text: "Cortar, bolear, reposar 5 a 10 min cubriendo y fermentar a 42 °C y 85% HR hasta el volumen requerido." },
+          { picto: "🔥", mins: 23, text: "Hornear a 220 °C unos 23 min; desmoldar, enfriar a temperatura interna de 32 °C a 35 °C y embolsar." }
+        ],
+        quiz: {
+          q: "¿A qué temperatura interna se debe enfriar el pan de caja antes de embolsar?",
+          options: ["32 °C a 35 °C", "60 °C a 70 °C", "5 °C"],
+          answer: 0,
+          feedback: "¡Muy bien! Enfriar hasta 32 °C–35 °C internos evita condensación y humedad dentro de la bolsa."
+        }
+      },
+      {
+        id: "pan-de-caja-directo",
+        category: "Panadería",
+        title: "Pan de Caja con Proceso Directo",
+        meta: "Fermentación final a 42 °C y 85% HR | Horno: 240 °C (23 min aprox.)",
+        defaultMinutes: 23,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 1000, unit: "g (100%)" },
+              { name: "Levadura Nevada Oro", qty: 12, unit: "g (1.2%)" },
+              { name: "Pluspan", qty: 20, unit: "g (2.0%)" },
+              { name: "Azúcar", qty: 80, unit: "g (8.0%)" },
+              { name: "Grasa Vegetal", qty: 40, unit: "g (4.0%)" },
+              { name: "Sal", qty: 20, unit: "g (2.0%)" },
+              { name: "Leche en polvo", qty: 50, unit: "g (5.0%)" },
+              { name: "Agua", qty: 610, unit: "g (61%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🌾", mins: 4, text: "Mezclar secos en 1ra velocidad por 30 segundos; agregar agua y mezclar 3 minutos." },
+          { picto: "🧈", mins: 8, text: "Cambiar a 2da velocidad; al 80% de trabajo agregar grasa vegetal hasta desarrollo total (temp. final 26 °C)." },
+          { picto: "🍞", mins: 10, text: "Cortar, bolear, reposar 5 a 10 min, desgasificar, formar o trenzar, poner en molde y fermentar a 42 °C y 85% HR." },
+          { picto: "🔥", mins: 23, text: "Hornear a 240 °C unos 23 min; desmoldar, enfriar a temperatura interna de 32 °C a 35 °C y embolsar." }
+        ],
+        quiz: {
+          q: "¿En qué momento del amasado se agrega la grasa vegetal en este proceso directo?",
+          options: ["Al 80% de trabajo en 2da velocidad", "Antes de pesar la harina", "Después de hornear"],
+          answer: 0,
+          feedback: "¡Correcto! Incorporarla alrededor del 80% del desarrollo favorece la estructura de la masa."
+        }
+      },
+      {
+        id: "pan-cilantro",
+        category: "Panadería",
+        title: "Pan Cilantro",
+        meta: "Piezas de 300 g | Fermentación a 37 °C y 70% HR",
+        defaultMinutes: 20,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 1000, unit: "g (100%)" },
+              { name: "Harina integral", qty: 10, unit: "g (1.0%)" },
+              { name: "Levadura Nevada Roja", qty: 30, unit: "g (3.0%)" },
+              { name: "Sal", qty: 300, unit: "g (30%)" },
+              { name: "Leche en polvo", qty: 150, unit: "g (15%)" },
+              { name: "Magnopro", qty: 100, unit: "g (10%)" },
+              { name: "Agua", qty: 12, unit: "g (1.2%)" },
+              { name: "Aceite de oliva", qty: 40, unit: "g (4.0%)" },
+              { name: "Cilantro molido o fresco", qty: 400, unit: "g (40%)" },
+              { name: "Orégano", qty: 200, unit: "g (20%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🌿", mins: 4, text: "Mezclar secos en velocidad baja por 30 seg; agregar agua y mezclar 3 min en 1ra velocidad." },
+          { picto: "🥣", mins: 8, text: "Pasar a 2da velocidad hasta 70% de desarrollo; agregar aceite de oliva, cilantro y orégano y desarrollar al 100%." },
+          { picto: "🥖", mins: 20, text: "Pesar piezas de 300 g, formar al gusto, fermentar a 37 °C y 70% HR hasta el volumen deseado y realizar cortes." }
+        ],
+        note: "También puede refrigerarse toda la noche; al día siguiente se saca y se fermenta.",
+        quiz: {
+          q: "¿Cuándo se incorporan el aceite de oliva, el cilantro y el orégano?",
+          options: ["Al 70% de desarrollo en 2da velocidad", "Antes de encender la batidora", "Al sacar el pan del horno"],
+          answer: 0,
+          feedback: "¡Bien hecho! Se agregan al 70% de desarrollo y se continúa hasta el 100%."
+        }
+      },
+      {
+        id: "pan-hierbas-zanahoria",
+        category: "Panadería",
+        title: "Pan de Finas Hierbas y Zanahoria",
+        meta: "Piezas de 300 g | Fermentación a 38 °C y 80% HR | Horno: 220 °C (18–20 min aprox.)",
+        defaultMinutes: 19,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 1800, unit: "g (90%)" },
+              { name: "Harina integral", qty: 200, unit: "g (10%)" },
+              { name: "Sal", qty: 40, unit: "g (2.0%)" },
+              { name: "Azúcar", qty: 40, unit: "g (2.0%)" },
+              { name: "Leche en polvo", qty: 60, unit: "g (3.0%)" },
+              { name: "Levadura Nevada Roja", qty: 20, unit: "g (1.0%)" },
+              { name: "Magnopro", qty: 20, unit: "g (1.0%)" },
+              { name: "Agua", qty: 700, unit: "g (3.5%)" },
+              { name: "Zanahoria rallada", qty: 800, unit: "g (40%)" },
+              { name: "Perejil picado", qty: 80, unit: "g (4.0%)" },
+              { name: "Mejorana picada", qty: 50, unit: "g (2.5%)" },
+              { name: "Aceite de oliva", qty: 100, unit: "g (5.0%)" },
+              { name: "Rabo de cebolla picado", qty: 100, unit: "g (5.0%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🥕", mins: 4, text: "Mezclar secos en 1ra velocidad por 30 seg; agregar agua, aceite de oliva, zanahoria rallada, perejil, mejorana y rabo de cebolla y mezclar 3 min en 1ra vel." },
+          { picto: "🥣", mins: 8, text: "Cambiar a 2da velocidad y desarrollar al 100%." },
+          { picto: "⏱️", mins: 20, text: "Cortar y pesar piezas de 300 g, bolear, reposar 20 min cubriendo para evitar resequedad y formar." },
+          { picto: "🔥", mins: 19, text: "Fermentar a 38 °C y 80% HR hasta el volumen requerido; hornear a 220 °C de 18 a 20 minutos aprox." }
+        ],
+        quiz: {
+          q: "¿Qué combinación de harinas se utiliza en esta receta?",
+          options: ["90% harina blanca y 10% harina integral", "100% harina de maíz", "50% avena y 50% centeno"],
+          answer: 0,
+          feedback: "¡Correcto! Lleva 1,800 g (90%) de harina y 200 g (10%) de harina integral."
+        }
+      },
+      {
+        id: "pan-hamburguesa",
+        category: "Panadería",
+        title: "Pan Hamburguesa",
+        meta: "Fermentación a 42 °C y 85% HR | Horno: 240 °C (8–10 min aprox.)",
+        defaultMinutes: 9,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 1000, unit: "g (100%)" },
+              { name: "Levadura Nevada Oro", qty: 10, unit: "g (1.0%)" },
+              { name: "Pluspan", qty: 20, unit: "g (2.0%)" },
+              { name: "Azúcar", qty: 150, unit: "g (15%)" },
+              { name: "Grasa vegetal", qty: 80, unit: "g (8.0%)" },
+              { name: "Sal", qty: 20, unit: "g (2.0%)" },
+              { name: "Leche en polvo", qty: 60, unit: "g (6.0%)" },
+              { name: "Agua", qty: 570, unit: "g (57%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🌾", mins: 4, text: "Mezclar secos en 1ra velocidad por 30 seg; agregar agua y mezclar 3 min." },
+          { picto: "🧈", mins: 8, text: "Cambiar a 2da velocidad; al 80% de desarrollo agregar grasa vegetal hasta el desarrollo total." },
+          { picto: "🍔", mins: 10, text: "Reposar 5 a 10 min, cortar, bolear, colocar en charola, reposar y dar forma; fermentar a 42 °C y 85% HR." },
+          { picto: "🔥", mins: 9, text: "Rociar con agua, decorar con ajonjolí, hornear a 240 °C de 8 a 10 min aprox. y enfriar a 32–35 °C internos antes de embolsar." }
+        ],
+        quiz: {
+          q: "¿Qué se hace justo antes de meter el pan de hamburguesa al horno?",
+          options: ["Rociar con agua y decorar con ajonjolí", "Cubrirlo con azúcar glass", "Congelarlo 2 horas"],
+          answer: 0,
+          feedback: "¡Exacto! Se rocía con agua y se decora con ajonjolí antes de hornear."
+        }
+      },
+      {
+        id: "pan-au-levain",
+        category: "Panadería",
+        title: "Pan au Levain",
+        meta: "Esponja Livendo (18 h a 30 °C) + Masa | Piezas de 500 g | Horno: 240 °C con vapor (35 min aprox.)",
+        defaultMinutes: 35,
+        blocks: [
+          {
+            subtitle: "Esponja Livendo",
+            items: [
+              { name: "Harina", qty: 200, unit: "g (20.00%)" },
+              { name: "Rustillix", qty: 10, unit: "g (0.10%)" },
+              { name: "Sal", qty: 30, unit: "g (0.30%)" },
+              { name: "Agua (a 30 °C)", qty: 1100, unit: "g (11.00%)" }
+            ]
+          },
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 8000, unit: "g (80.00%)" },
+              { name: "L.P. Golondrina", qty: 15, unit: "g (0.15%)" },
+              { name: "Magnopro", qty: 50, unit: "g (0.50%)" },
+              { name: "Sal", qty: 170, unit: "g (1.70%)" },
+              { name: "Malta", qty: 30, unit: "g (0.30%)" },
+              { name: "Agua", qty: 5050, unit: "g (50.50%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🫧", mins: 180, text: "Esponja: diluir Livendo LV1 con agua a 30 °C, agregar sal y harina hasta consistencia homogénea; fermentar 18 h a 30 °C (pH final 3.8)." },
+          { picto: "🌾", mins: 7, text: "Masa: mezclar secos 30 seg en 1ra vel., agregar agua y mezclar 3 min en 1ra vel.; pasar a 2da vel., añadir esponja Livendo y mezclar 3 min (temp. final 26–28 °C)." },
+          { picto: "⏱️", mins: 20, text: "Fermentar en recipiente plástico a temperatura ambiente por 3 horas; pesar y bolear piezas de 500 g y reposar 20 minutos." },
+          { picto: "🔥", mins: 35, text: "Formar tipo bolillo o baguette, fermentar a 27 °C y 80% HR, cortar y hornear con vapor a 240 °C unos 35 minutos." }
+        ],
+        quiz: {
+          q: "¿Cuánto tiempo fermenta la esponja Livendo a 30 °C?",
+          options: ["18 horas", "15 minutos", "4 horas"],
+          answer: 0,
+          feedback: "¡Correcto! La esponja Livendo fermenta 18 horas a 30 °C."
+        }
+      },
+      {
+        id: "pan-de-muerto",
+        category: "Panadería",
+        title: "Pan de Muerto",
+        meta: "Fermentación a 35 °C y 70% HR | Horno: 180 °C (25 min aprox. según peso)",
+        defaultMinutes: 25,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 1000, unit: "g (100%)" },
+              { name: "Levadura Nevada Oro", qty: 15, unit: "g (1.5%)" },
+              { name: "Magimix 40", qty: 5, unit: "g (0.5%)" },
+              { name: "Pluspan", qty: 5, unit: "g (0.5%)" },
+              { name: "Azúcar", qty: 350, unit: "g (35%)" },
+              { name: "Margarina", qty: 200, unit: "g (20%)" },
+              { name: "Mantequilla", qty: 100, unit: "g (10%)" },
+              { name: "Sal", qty: 20, unit: "g (2.0%)" },
+              { name: "Leche en polvo", qty: 80, unit: "g (8.0%)" },
+              { name: "Ralladura de naranja", qty: 35, unit: "g (3.5%)" },
+              { name: "Esencia de azahar", qty: 5, unit: "g (0.5%)" },
+              { name: "Huevo", qty: 400, unit: "g (40%)" },
+              { name: "Leche evaporada", qty: 200, unit: "g (20%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🌾", mins: 4, text: "Mezclar secos en 1ra velocidad por 30 seg; agregar leche evaporada y huevos y mezclar 3 min." },
+          { picto: "🍊", mins: 8, text: "Pasar a 2da velocidad; al 50% agregar margarina y mantequilla hasta ~90% de desarrollo; volver a 1ra vel., añadir ralladura de naranja y esencia de azahar hasta 100% (temp. final 28–30 °C)." },
+          { picto: "💀", mins: 60, text: "Reposar ~60 min según temperatura ambiente; pesar, cortar, bolear, decorar y fermentar a 35 °C y 70% HR (pegar bolita/cabeza con agua antes de hornear)." },
+          { picto: "🔥", mins: 25, text: "Hornear a 180 °C unos 25 min según peso; al enfriar, decorar con mantequilla y azúcar." }
+        ],
+        note: "Piezas medianas (250 g): 190–200 °C por 15–20 min; grandes (500 g): 170–190 °C por 15–20 min.",
+        quiz: {
+          q: "¿Qué aromas característicos se incorporan en el pan de muerto?",
+          options: ["Ralladura de naranja y esencia de azahar", "Romero y ajo", "Pimienta negra y vinagre"],
+          answer: 0,
+          feedback: "¡Muy bien! Ralladura de naranja y esencia de azahar aportan su aroma tradicional."
+        }
+      },
+      {
+        id: "pan-rustico",
+        category: "Panadería",
+        title: "Pan Rústico",
+        meta: "Horno: 220 °C (25 min con 10 seg de vapor)",
+        defaultMinutes: 25,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 1000, unit: "g (100.0%)" },
+              { name: "Sal", qty: 20, unit: "g (2.0%)" },
+              { name: "Rustilix", qty: 20, unit: "g (2.0%)" },
+              { name: "L.P. Golondrina", qty: 6, unit: "g (0.06%)" },
+              { name: "Agua", qty: 630, unit: "g (63%)" },
+              { name: "Malta", qty: 3, unit: "g (0.03%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "💧", mins: 35, text: "Mezclar harina y agua en 1ra velocidad durante 3 minutos y dejar reposar de 30 a 40 minutos." },
+          { picto: "🌾", mins: 6, text: "Agregar sal, Rustilix, malta y levadura; mezclar 3 min en 1ra velocidad y luego 3 min en 2da velocidad (~60% de desarrollo)." },
+          { picto: "⏱️", mins: 20, text: "Dejar reposar la masa de 2:00 a 3:00 horas; cortar, pesar y reposar 20 min a temperatura ambiente cubriendo para evitar resequedad." },
+          { picto: "🔥", mins: 25, text: "Formar, fermentar de 1:00 a 2:00 horas a temperatura ambiente y hornear a 220 °C por 25 minutos con 10 segundos de vapor." }
+        ],
+        quiz: {
+          q: "¿Qué ingredientes se mezclan al inicio antes del reposo de 30–40 minutos?",
+          options: ["Harina y agua", "Mantequilla y azúcar glas", "Huevo y levadura"],
+          answer: 0,
+          feedback: "¡Correcto! Se inician mezclando harina y agua durante 3 minutos."
+        }
+      },
+      {
+        id: "pan-de-viena",
+        category: "Panadería",
+        title: "Pan de Viena",
+        meta: "Bolear piezas de 250 g | Fermentar a 28 °C y 70% HR (60 min) | Horno: 180 °C (15–18 min)",
+        defaultMinutes: 16,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 5000, unit: "g (100%)" },
+              { name: "Sal", qty: 100, unit: "g (2.0%)" },
+              { name: "Azúcar", qty: 400, unit: "g (8.0%)" },
+              { name: "Levadura Nevada Oro", qty: 60, unit: "g (1.2%)" },
+              { name: "Pluspan", qty: 25, unit: "g (0.5%)" },
+              { name: "Fortilix", qty: 25, unit: "g (0.5%)" },
+              { name: "Agua", qty: 2800, unit: "g (56%)" },
+              { name: "Huevo", qty: 250, unit: "g (5.0%)" },
+              { name: "Leche en polvo", qty: 150, unit: "g (3.0%)" },
+              { name: "Mantequilla", qty: 400, unit: "g (8.0%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🌾", mins: 4, text: "Mezclar secos en velocidad baja por 30 seg; agregar huevos y agua y mezclar 3 min en 1ra velocidad." },
+          { picto: "🧈", mins: 8, text: "Cambiar a 2da velocidad hasta 70% de desarrollo, incorporar mantequilla y seguir hasta desarrollo total (temp. final 26 °C)." },
+          { picto: "🥖", mins: 10, text: "Pesar y bolear piezas de 250 g, reposar 10 min cubriendo con plástico, formar tipo baguette y hacer ~15 cortes (sajar) antes de fermentar." },
+          { picto: "🔥", mins: 60, text: "Fermentar a 28 °C y 70% HR por 60 min hasta volumen requerido, barnizar con leche o huevo y hornear a 180 °C por 15–18 min." }
+        ],
+        quiz: {
+          q: "¿De qué peso se bolean las piezas en la elaboración de pan de Viena?",
+          options: ["250 g", "50 g", "1,000 g"],
+          answer: 0,
+          feedback: "¡Muy bien! Se pesan y bolean piezas de 250 g."
+        }
+      },
+      {
+        id: "panetone",
+        category: "Panadería",
+        title: "Panetone",
+        meta: "Piezas de 400 a 800 g | Fermentación final a 35 °C y 70% HR | Horno: 180 °C (30–35 min aprox.)",
+        defaultMinutes: 32,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 4000, unit: "g (100%)" },
+              { name: "Levadura Nevada Oro", qty: 60, unit: "g (1.5%)" },
+              { name: "Magnopro", qty: 20, unit: "g (0.5%)" },
+              { name: "Pluspan", qty: 20, unit: "g (0.5%)" },
+              { name: "Azúcar", qty: 1000, unit: "g (25%)" },
+              { name: "Masa madre", qty: 1200, unit: "g (30%)" },
+              { name: "Margarina", qty: 900, unit: "g (22.5%)" },
+              { name: "Mantequilla", qty: 900, unit: "g (22.5%)" },
+              { name: "Sal", qty: 40, unit: "g (2.0%)" },
+              { name: "Leche en polvo", qty: 80, unit: "g (8.0%)" },
+              { name: "Esencia (Panetone)", qty: 6, unit: "g (0.60%)" },
+              { name: "Pasas", qty: 230, unit: "g (23%)" },
+              { name: "Biznaga de colores", qty: 230, unit: "g (23%)" },
+              { name: "Huevo", qty: 800, unit: "g (20%)" },
+              { name: "Yemas de huevo", qty: 800, unit: "g (20%)" },
+              { name: "Agua", qty: 500, unit: "g (12.5%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🌾", mins: 4, text: "Mezclar ingredientes secos con la masa madre en 1ra velocidad durante 1 minuto; agregar huevo, yemas y agua y mezclar 3 minutos en 1ra velocidad." },
+          { picto: "🧈", mins: 8, text: "Pasar a 2da velocidad (~70% desarrollo) y agregar margarina y mantequilla hasta incorporar; volver a 1ra vel., añadir pasas, biznaga y esencia hasta desarrollo total (temp. final 26–28 °C)." },
+          { picto: "⏱️", mins: 60, text: "Fermentar ~60 min; pesar piezas de 400 a 800 g, bolear, poner en moldes y fermentar a 35 °C y 70% HR hasta el volumen requerido." },
+          { picto: "🔥", mins: 32, text: "Cortar la parte superior en cruz con tijeras y hornear a 180 °C durante 30 a 35 minutos aproximadamente." }
+        ],
+        quiz: {
+          q: "¿Qué corte se realiza en la parte superior del panetone antes de hornear?",
+          options: ["Corte en cruz con tijeras", "En espiral con cuchillo de sierra", "Sin cortes"],
+          answer: 0,
+          feedback: "¡Correcto! Se corta la parte superior en cruz con tijeras antes de llevar al horno."
+        }
+      },
+      {
+        id: "pizza",
+        category: "Panadería",
+        title: "Pizza",
+        meta: "Piezas de 500 g | Reposo 30 min a temp. ambiente (o refrigerar en bola 8–12 h)",
+        defaultMinutes: 30,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 1000, unit: "g (100%)" },
+              { name: "Levadura Nevada Roja", qty: 12, unit: "g (1.2%)" },
+              { name: "Leche en polvo", qty: 30, unit: "g (3.0%)" },
+              { name: "Polvo para hornear", qty: 20, unit: "g (2.0%)" },
+              { name: "Sal", qty: 20, unit: "g (2.0%)" },
+              { name: "Agua", qty: 500, unit: "g (50%)" },
+              { name: "Aceite de olivo", qty: 100, unit: "g (10%)" },
+              { name: "Magimix 40", qty: 7, unit: "g (0.7%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🌾", mins: 1, text: "Mezclar todos los ingredientes secos durante 30 segundos en velocidad baja." },
+          { picto: "🫒", mins: 3, text: "Incorporar agua y aceite de olivo y mezclar en velocidad baja durante 3 minutos." },
+          { picto: "🥣", mins: 6, text: "Cambiar a velocidad media y desarrollar la masa al 100% (elástica)." },
+          { picto: "🍕", mins: 30, text: "Pesar piezas de 500 g, bolear, reposar 30 min a temp. ambiente (untadas con aceite y cubiertas); extender y fermentar hasta duplicar o refrigerar en bola 8–12 h." }
+        ],
+        quiz: {
+          q: "¿Cuánto tiempo se puede refrigerar la masa de pizza en bola?",
+          options: ["De 8 a 12 horas", "Solo 5 minutos", "1 semana a temperatura ambiente"],
+          answer: 0,
+          feedback: "¡Muy bien! Puede refrigerarse en bola de 8 a 12 horas."
+        }
+      },
+      {
+        id: "pizza-precocida",
+        category: "Panadería",
+        title: "Pizza Precocida",
+        meta: "Piezas de 450–500 g | Fermentación a 35–38 °C y 70% HR | Horno: 250 °C (5–7 min aprox.)",
+        defaultMinutes: 6,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 1000, unit: "g (100%)" },
+              { name: "Azúcar", qty: 20, unit: "g (2.0%)" },
+              { name: "Levadura Nevada Roja", qty: 12, unit: "g (1.2%)" },
+              { name: "Magimix", qty: 10, unit: "g (1.0%)" },
+              { name: "Agua", qty: 550, unit: "g (500 a 600 g / 55–60%)" },
+              { name: "Aceite vegetal", qty: 40, unit: "g (4.0%)" },
+              { name: "Sal", qty: 20, unit: "g (2.0%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🌾", mins: 4, text: "Mezclar secos 30 seg en velocidad baja; agregar agua y aceite vegetal y mezclar 3 min en velocidad baja." },
+          { picto: "🥣", mins: 6, text: "Cambiar a velocidad media y desarrollar al 100% (elástica)." },
+          { picto: "🍕", mins: 30, text: "Pesar piezas de 450–500 g, bolear, untar con aceite, reposar 30 min, extender, picar/rallar y poner en mallas engrasadas." },
+          { picto: "🔥", mins: 6, text: "Fermentar a 35–38 °C y 70% HR hasta duplicar tamaño y hornear a 250 °C de 5 a 7 min aprox.; temperar y decorar." }
+        ],
+        quiz: {
+          q: "¿A qué temperatura y tiempo aproximado se precuece la base de pizza?",
+          options: ["250 °C de 5 a 7 minutos", "120 °C por 45 minutos", "160 °C por 30 minutos"],
+          answer: 0,
+          feedback: "¡Correcto! Se hornea a 250 °C entre 5 y 7 minutos aproximadamente."
+        }
+      },
+      {
+        id: "rosca-de-reyes",
+        category: "Panadería",
+        title: "Rosca de Reyes",
+        meta: "Fermentación a 35 °C y 70% HR | Horno: 170 °C (25 min aprox.)",
+        defaultMinutes: 25,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 1000, unit: "g (100%)" },
+              { name: "Levadura Nevada Oro", qty: 10, unit: "g (1.0%)" },
+              { name: "Magimix", qty: 5, unit: "g (0.5%)" },
+              { name: "Pluspan", qty: 5, unit: "g (0.5%)" },
+              { name: "Azúcar", qty: 300, unit: "g (30%)" },
+              { name: "Sal", qty: 20, unit: "g (2.0%)" },
+              { name: "Mantequilla", qty: 150, unit: "g (15%)" },
+              { name: "Margarina", qty: 150, unit: "g (15%)" },
+              { name: "Rompope", qty: 75, unit: "g (7.5%)" },
+              { name: "Ralladura limón y naranja", qty: 50, unit: "g (5.0%)" },
+              { name: "Huevo", qty: 400, unit: "g (40%)" },
+              { name: "Leche evaporada", qty: 200, unit: "g (20%)" }
+            ]
+          },
+          {
+            subtitle: "Pasta",
+            items: [
+              { name: "Margarina", qty: 800, unit: "g" },
+              { name: "Azúcar glas", qty: 800, unit: "g" },
+              { name: "Huevo", qty: 50, unit: "g (1 pieza)" },
+              { name: "Harina", qty: 1100, unit: "g" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🌾", mins: 4, text: "Mezclar secos en 1ra velocidad por 30 seg; agregar leche evaporada y huevos y mezclar 3 min en 1ra velocidad." },
+          { picto: "🧈", mins: 8, text: "Cambiar a 2da velocidad, añadir margarina y mantequilla (~90% desarrollo); pasar a 1ra vel., añadir rompope y ralladuras hasta desarrollo total (temp. final 26–30 °C)." },
+          { picto: "👑", mins: 60, text: "Reposar ~60 min según temperatura ambiente; cortar, pesar, bolear, reposar 10 min, formar roscas, introducir figuras, barnizar con huevo y decorar con fruta." },
+          { picto: "🔥", mins: 25, text: "Fermentar a 35 °C y 70% HR hasta volumen requerido y hornear a 170 °C durante 25 minutos aproximadamente." }
+        ],
+        note: "Para la pasta: trabajar margarina y azúcar glas en velocidad baja ligeramente ~10 min sin sobreablandar, agregar el huevo batiendo 5 min y al final la harina en velocidad baja ~3 min.",
+        quiz: {
+          q: "¿Qué líquido aromático adicional lleva la masa de Rosca de Reyes?",
+          options: ["Rompope", "Agua mineral", "Vinagre de manzana"],
+          answer: 0,
+          feedback: "¡Exacto! Lleva 75 g de rompope junto con ralladura de limón y naranja."
+        }
+      },
+      {
+        id: "sema",
+        category: "Panadería",
+        title: "Sema",
+        meta: "Fermentación a 30 °C y 70% HR | Horno: 180 °C a 200 °C (12–15 min aprox.)",
+        defaultMinutes: 14,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 700, unit: "g (70%)" },
+              { name: "Harina integral", qty: 300, unit: "g (30%)" },
+              { name: "Levadura Nevada Oro", qty: 15, unit: "g (1.5%)" },
+              { name: "Pluspan", qty: 10, unit: "g (1.0%)" },
+              { name: "Grasa Vegetal", qty: 200, unit: "g (20%)" },
+              { name: "Sal", qty: 10, unit: "g (1.0%)" },
+              { name: "Miel", qty: 250, unit: "g (25%)" },
+              { name: "Agua", qty: 300, unit: "g (30%)" },
+              { name: "Huevo", qty: 100, unit: "g (10%)" },
+              { name: "Piloncillo quebrado", qty: 250, unit: "g (25%)" }
+            ]
+          },
+          {
+            subtitle: "Miel",
+            items: [
+              { name: "Piloncillo", qty: 3000, unit: "g" },
+              { name: "Agua", qty: 1000, unit: "g" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🍯", mins: 4, text: "Mezclar secos en 1ra velocidad por 30 seg; agregar agua y miel y mezclar 3 min." },
+          { picto: "🥣", mins: 8, text: "Cambiar a 2da velocidad; al 80% de trabajo agregar grasa vegetal hasta desarrollo total (temp. final 28–30 °C) y al final incorporar el piloncillo quebrado." },
+          { picto: "🔥", mins: 25, text: "Reposar 20–30 min, pesar, cortar, bolear, reposar, formar, fermentar a 30 °C y 70% HR y hornear a 180–200 °C de 12 a 15 min aprox." }
+        ],
+        quiz: {
+          q: "¿Qué ingrediente se incorpora al final del desarrollo de la masa de sema?",
+          options: ["Piloncillo quebrado", "Levadura fresca", "Hielo"],
+          answer: 0,
+          feedback: "¡Correcto! El piloncillo quebrado se integra al final del amasado."
+        }
+      },
+      {
+        id: "telera",
+        category: "Panadería",
+        title: "Telera",
+        meta: "Fermentación a 35 °C y 70% HR | Horno: 15 min aprox.",
+        defaultMinutes: 15,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 1000, unit: "g (100%)" },
+              { name: "Levadura Nevada Roja", qty: 7, unit: "g (0.70%)" },
+              { name: "Magimix", qty: 10, unit: "g (1.0%)" },
+              { name: "Azúcar", qty: 30, unit: "g (2.0%)" },
+              { name: "Sal", qty: 20, unit: "g (2.0%)" },
+              { name: "Agua", qty: 540, unit: "g (54%)" },
+              { name: "Masa madre", qty: 300, unit: "g (30%)" },
+              { name: "Grasa", qty: 50, unit: "g (3.0%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🌾", mins: 4, text: "Mezclar secos en 1ra velocidad por 30 seg; agregar agua y mezclar 3 min en 1ra velocidad." },
+          { picto: "🥣", mins: 7, text: "Cambiar a 2da velocidad, agregar grasa y masa madre y mezclar hasta desarrollo total (temp. final 26 °C a 28 °C)." },
+          { picto: "🔥", mins: 15, text: "Pesar, cortar, formar, fermentar a 35 °C y 70% HR hasta volumen requerido y hornear unos 15 minutos." }
+        ],
+        quiz: {
+          q: "¿Qué ingredientes se añaden al pasar a 2da velocidad en la telera?",
+          options: ["Grasa y masa madre", "Azúcar glas y canela", "Solo agua fría"],
+          answer: 0,
+          feedback: "¡Muy bien! Se incorporan la grasa y la masa madre al cambiar a 2da velocidad."
+        }
+      },
+      {
+        id: "tortilla-de-harina",
+        category: "Panadería",
+        title: "Tortilla de Harina",
+        meta: "Reposo 20 min | Prensas a 180 °C | Cocción: 180–210 °C",
+        defaultMinutes: 20,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 2000, unit: "g (100%)" },
+              { name: "Polvo para hornear", qty: 40, unit: "g (2.0%)" },
+              { name: "Sal", qty: 40, unit: "g (2.0%)" },
+              { name: "Manteca vegetal", qty: 220, unit: "g (11%)" },
+              { name: "Leche en polvo", qty: 40, unit: "g (2.0%)" },
+              { name: "Tortillix", qty: 20, unit: "g (1.0%)" },
+              { name: "Propionato de calcio", qty: 6, unit: "g (0.30%)" },
+              { name: "Agua", qty: 1200, unit: "g (60%)" },
+              { name: "Sabor mantequilla", qty: 30, unit: "g (1.5%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "💧", mins: 3, text: "Agregar agua, manteca vegetal y sabor mantequilla; mezclar 3 min en 1ra velocidad." },
+          { picto: "🌾", mins: 4, text: "Mezclar secos en 1ra velocidad por 30 seg; cambiar a 2da velocidad y mezclar 4 min (temp. de masa 30 °C a 32 °C)." },
+          { picto: "🫓", mins: 20, text: "Pesar, cortar, bolear, reposar 20 min, pasar por prensas a 180 °C, cocer a 180–210 °C, enfriar a 30 °C y empacar." }
+        ],
+        note: "El propionato de calcio se dosifica entre 0.30% y 0.50% según conservación; si se licúa chile chipotle, verde o jitomate, se toma agua de la misma fórmula.",
+        quiz: {
+          q: "¿Cuál es la función del propionato de calcio en la tortilla de harina?",
+          options: ["Actuar como conservador", "Dar color rojo", "Sustituir toda la harina"],
+          answer: 0,
+          feedback: "¡Correcto! El propionato de calcio ayuda a prolongar la conservación de la tortilla."
+        }
+      },
+
+      // ==================== REPOSTERÍA (PANADIS) ====================
+      {
+        id: "bisquet",
+        category: "Repostería",
+        title: "Bisquet",
+        meta: "Reposo 20 min + 2 vueltas sencillas + reposo 20 min | Horno: 180 °C (15 min aprox.)",
+        defaultMinutes: 15,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina", qty: 1000, unit: "g (100%)" },
+              { name: "Polvo para hornear", qty: 30, unit: "g (3.0%)" },
+              { name: "Levadura Nevada Oro", qty: 10, unit: "g (1.0%)" },
+              { name: "Azúcar", qty: 120, unit: "g (12%)" },
+              { name: "Margarina", qty: 500, unit: "g (50%)" },
+              { name: "Sal", qty: 20, unit: "g (2.0%)" },
+              { name: "Leche en polvo", qty: 40, unit: "g (4.0%)" },
+              { name: "Huevo", qty: 300, unit: "g (30%)" },
+              { name: "Agua", qty: 300, unit: "g (30%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🌾", mins: 4, text: "Mezclar harina, margarina, leche en polvo y polvo para hornear en 1ra velocidad por 3 a 4 min hasta textura arenosa o quebradiza." },
+          { picto: "🥣", mins: 6, text: "Disolver en el agua la sal, azúcar y levadura; agregar y mezclar 2 min en 1ra vel. y 2 a 4 min en 2da vel. hasta pasta homogénea." },
+          { picto: "🥐", mins: 20, text: "Reposar 20 min, extender, dar 2 vueltas sencillas, cortar al peso deseado, barnizar con yema de huevo y reposar 20 min a temperatura ambiente." },
+          { picto: "🔥", mins: 15, text: "Hornear a 180 °C durante 15 minutos aproximadamente." }
+        ],
+        quiz: {
+          q: "¿Qué textura debe lograrse al inicio al mezclar harina, margarina, leche en polvo y polvo para hornear?",
+          options: ["Textura arenosa o quebradiza", "Líquida como crema", "Chiclosa y elástica"],
+          answer: 0,
+          feedback: "¡Muy bien! Se busca una textura arenosa o quebradiza antes de integrar los líquidos."
+        }
+      },
+      {
+        id: "galleta-de-bolsa",
+        category: "Repostería",
+        title: "Galleta de Bolsa",
+        meta: "Duya estrella de 8 picos | Horno: 200 °C (15 min aprox.)",
+        defaultMinutes: 15,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina de Trigo", qty: 1500, unit: "g (1.500 kg / 100%)" },
+              { name: "Manteca vegetal 'Tolteca'", qty: 375, unit: "g (0.375 kg / 25.000%)" },
+              { name: "Margarina 'Delia Bizcocho'", qty: 375, unit: "g (0.375 kg / 25.000%)" },
+              { name: "Maicena", qty: 50, unit: "g (0.050 kg / 3.3%)" },
+              { name: "Huevo entero Fresco", qty: 350, unit: "g (0.350 kg / 23.3%)" },
+              { name: "Leche fresca", qty: 350, unit: "g (0.350 kg / 23.3%)" },
+              { name: "Azúcar estándar", qty: 700, unit: "g (0.700 kg / 46.7%)" },
+              { name: "Sabor vainilla", qty: 10, unit: "g (0.010 kg / 0.7%)" },
+              { name: "Color amarillo huevo", qty: 5, unit: "g (0.005 kg / 0.3%)" },
+              { name: "Relleno de fresa 'Delia'", qty: 100, unit: "g (c/s)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🧈", mins: 5, text: "Cremar con paleta en 2da velocidad por 5 min harina, margarina Delia, manteca y maicena; reservar." },
+          { picto: "🥣", mins: 3, text: "Batir a mano azúcar, huevo, leche, vainilla y color hasta disolver azúcar; incorporar poco a poco al cazo en 2da velocidad por 3 min." },
+          { picto: "🍪", mins: 15, text: "Llenar manga con duya estrella de 8 picos (60–70%), formar figuras tipo almeja y cacahuate en charola sin engrasar y hornear a 200 °C por ~15 min." },
+          { picto: "🍓", mins: 10, text: "Enfriar, unir en sándwich con relleno de fresa Delia, espolvorear azúcar glass y colocar en capacillo de mantecada." }
+        ],
+        quiz: {
+          q: "¿Qué tipo de duya se emplea para formar la galleta de bolsa?",
+          options: ["Duya estrella de 8 picos", "Duya plana de 10 cm", "No se usa duya"],
+          answer: 0,
+          feedback: "¡Correcto! Se utiliza manga con duya estrella de 8 picos."
+        }
+      },
+      {
+        id: "galleta-espejo",
+        category: "Repostería",
+        title: "Galleta Espejo",
+        meta: "Extender a ~1 cm de grosor | Horno: 190 °C (15 min aprox.)",
+        defaultMinutes: 15,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina de trigo", qty: 2000, unit: "g (2.000 kg / 100%)" },
+              { name: "Manteca vegetal 'Tolteca'", qty: 500, unit: "g (0.500 kg / 25.000%)" },
+              { name: "Margarina Bizcocho Delia", qty: 500, unit: "g (0.500 kg / 25.000%)" },
+              { name: "Azúcar estándar", qty: 1000, unit: "g (1.000 kg / 50.000%)" },
+              { name: "Huevo entero fresco", qty: 400, unit: "g (0.400 kg / 20.000%)" },
+              { name: "Leche fresca", qty: 300, unit: "g (0.300 kg / 15.000%)" },
+              { name: "Polvo para hornear", qty: 40, unit: "g (0.040 kg / 2.000%)" },
+              { name: "Sabor Vainilla", qty: 20, unit: "g (0.020 kg / 1.000%)" },
+              { name: "Amarillo huevo en polvo", qty: 5, unit: "g (0.005 kg / 0.250%)" },
+              { name: "Gloss Chocolate o Vainilla", qty: 100, unit: "g (C/N)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🧈", mins: 5, text: "Cremar en 2da velocidad por 3 min manteca, margarina, azúcar, sabor y color; agregar huevo y leche poco a poco en 2da velocidad por 2 min." },
+          { picto: "🌾", mins: 2, text: "Agregar harina y polvo para hornear y mezclar en 1ra velocidad por 2 min." },
+          { picto: "🍪", mins: 15, text: "Extender en tablero enharinado a ~1 cm de grosor, cortar con molde, poner en charola sin engrasar y hornear a 190 °C por ~15 min." },
+          { picto: "🍫", mins: 10, text: "Enfriar y decorar con cobertura/gloss de chocolate y/o blanca." }
+        ],
+        quiz: {
+          q: "¿A qué grosor aproximado se extiende la masa de galleta espejo?",
+          options: ["Alrededor de 1 cm", "5 cm", "1 milímetro"],
+          answer: 0,
+          feedback: "¡Muy bien! Se extiende a ~1 cm de grosor antes de cortar."
+        }
+      },
+      {
+        id: "polvoron-amarillo",
+        category: "Repostería",
+        title: "Polvorón Amarillo",
+        meta: "Horno: 190 °C (20 min aprox., no debe dorar)",
+        defaultMinutes: 20,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina de trigo", qty: 1000, unit: "g (1.000 kg / 100%)" },
+              { name: "Manteca vegetal", qty: 500, unit: "g (0.500 kg / 50.000%)" },
+              { name: "Azúcar estándar", qty: 500, unit: "g (0.500 kg / 50.000%)" },
+              { name: "Huevo", qty: 50, unit: "g (0.050 kg / 5.000%)" },
+              { name: "Sabor Vainilla", qty: 10, unit: "g (0.010 kg / 1.000%)" },
+              { name: "Amarillo huevo en polvo", qty: 5, unit: "g (0.005 kg / 0.500%)" },
+              { name: "Bicarbonato de sodio", qty: 12, unit: "g (0.012 kg / 1.200%)" },
+              { name: "Polvo para hornear", qty: 30, unit: "g (0.030 kg / 3.000%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🧈", mins: 4, text: "Agregar manteca vegetal, azúcar, huevo, bicarbonato, sabor y color; cremar en 2da velocidad por 4 minutos hasta incorporar." },
+          { picto: "🌾", mins: 3, text: "Incorporar la harina y el polvo para hornear de golpe y mezclar en 1ra velocidad por 3 minutos." },
+          { picto: "🔥", mins: 20, text: "Cortar con molde redondo, colocar en charola sin engrasar y hornear a 190 °C por 20 minutos aprox. (no debe dorar)." }
+        ],
+        quiz: {
+          q: "¿Qué indicación de cocción es clave para el polvorón amarillo?",
+          options: ["Hornear ~20 min a 190 °C sin que llegue a dorar", "Dorar hasta que se queme la base", "Cocer al vapor"],
+          answer: 0,
+          feedback: "¡Correcto! Se hornea alrededor de 20 minutos a 190 °C cuidando que no dore."
+        }
+      },
+      {
+        id: "polvoron-sevillano",
+        category: "Repostería",
+        title: "Polvorón Sevillano",
+        meta: "Grosor ~2 cm | Horno: 170 °C (20 min aprox.)",
+        defaultMinutes: 20,
+        blocks: [
+          {
+            subtitle: "Masa",
+            items: [
+              { name: "Harina de Trigo", qty: 1000, unit: "g (1.000 kg / 100%)" },
+              { name: "Manteca Vegetal (Tolteca)", qty: 600, unit: "g (0.600 kg / 60.000%)" },
+              { name: "Azúcar Glass", qty: 600, unit: "g (0.600 kg / 60.000%)" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🧈", mins: 4, text: "Cremar manteca y azúcar glass en 2da velocidad por 4 minutos hasta que blanquee." },
+          { picto: "🌾", mins: 3, text: "Incorporar la harina de golpe y mezclar en 1ra velocidad por 3 minutos hasta integrar." },
+          { picto: "🔥", mins: 20, text: "Adelgazar a ~2 cm de grosor, cortar al gusto, poner en charola sin engrasar, hornear a 170 °C por ~20 min, enfriar y espolvorear azúcar glass." }
+        ],
+        quiz: {
+          q: "¿Qué tres ingredientes base componen el polvorón sevillano?",
+          options: ["Harina de trigo, manteca vegetal y azúcar glass", "Harina, levadura y huevo", "Avena, miel y pasas"],
+          answer: 0,
+          feedback: "¡Excelente! Lleva 1,000 g de harina, 600 g de manteca vegetal y 600 g de azúcar glass."
+        }
+      },
+
+      // ==================== REPOSTERÍA (FICHAS LAROUSSE POSTRES) ====================
+      {
+        id: "larousse-frutas-hueso-pepitas",
+        category: "Repostería",
+        title: "Ficha Larousse: Frutas con Hueso y Pepitas",
+        meta: "Fuente: Larousse Postres (Pierre Hermé) | Albaricoque, cereza, melocotón, ciruela, pera, manzana, higo",
+        defaultMinutes: 10,
+        blocks: [
+          {
+            subtitle: "Insumos clave de la ficha",
+            items: [
+              { name: "Albaricoque / Cereza / Melocotón / Ciruela", qty: 100, unit: "g de referencia (frutas con hueso)" },
+              { name: "Pera / Manzana / Higo / Membrillo", qty: 100, unit: "g de referencia (frutas con pepitas)" },
+              { name: "Zumo de limón (antioxidante)", qty: 15, unit: "g aprox. para frutas que oxidan rápido" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "💧", mins: 3, text: "Seleccionar piezas maduras y aromáticas; lavar frutas con piel lisa o escaldar 1 segundo si cuesta pelar el melocotón." },
+          { picto: "🍋", mins: 2, text: "Rociar de inmediato con zumo de limón las peras y manzanas peladas para evitar que se oxiden y oscurezcan." },
+          { picto: "🥧", mins: 10, text: "Aplicar en tartas, clafutis, compotas, confituras, flanes, coulis o frutas pochées según la textura de la fruta." }
+        ],
+        note: "Según Larousse Postres, el membrillo y la manzana aportan pectina útil para jaleas y compotas; las frutas con hueso se conservan mejor a temperatura ambiente si no hace calor excesivo para no perder sabor.",
+        quiz: {
+          q: "¿Qué recurso recomienda Larousse Postres para evitar que peras o manzanas peladas se ennegrezcan?",
+          options: ["Rociarlas de inmediato con zumo de limón", "Lavarlas con agua caliente", "Guardarlas en el congelador sin tapar"],
+          answer: 0,
+          feedback: "¡Correcto! La acidez del zumo de limón neutraliza la oxidación."
+        }
+      },
+      {
+        id: "larousse-citricos-bayas",
+        category: "Repostería",
+        title: "Ficha Larousse: Cítricos, Bayas y Frutas Rojas",
+        meta: "Fuente: Larousse Postres (Pierre Hermé) | Limón, lima, naranja, mandarina, fresa, frambuesa, mora, arándano",
+        defaultMinutes: 10,
+        blocks: [
+          {
+            subtitle: "Insumos clave de la ficha",
+            items: [
+              { name: "Cítricos (limón, lima, naranja, mandarina, bergamota)", qty: 100, unit: "g de referencia (ricos en vitamina C y pectina/aroma)" },
+              { name: "Bayas y frutas rojas (fresa, frambuesa, grosella, mora, arándano)", qty: 100, unit: "g de referencia" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🧼", mins: 3, text: "Lavar y cepillar muy bien la corteza de los cítricos antes de rallar o confitar; lavar las fresas en colador antes de quitarles el rabillo." },
+          { picto: "🍓", mins: 2, text: "Evitar lavar las frambuesas si es posible para no ablandarlas ni empaparlas; emplear bayas y frutas rojas en coulis, bavarois, mousses, tartas y confituras." },
+          { picto: "🍊", mins: 10, text: "Utilizar ralladura y zumo recién exprimido de cítricos en cremas, flanes, bizcochos, sorbetes y mermeladas." }
+        ],
+        note: "Las semillas y tejidos de las bayas y frutas rojas aportan pectina que favorece la gelificación en confituras y jaleas.",
+        quiz: {
+          q: "¿Qué precaución señala Larousse Postres sobre las frambuesas?",
+          options: ["No lavarlas para evitar que queden remojadas y con mal aspecto", "Cocerlas 2 horas antes de usarlas", "Pelarles cada grano"],
+          answer: 0,
+          feedback: "¡Muy bien! Las frambuesas son muy frágiles y no conviene lavarlas."
+        }
+      },
+      {
+        id: "larousse-exoticas-hortalizas",
+        category: "Repostería",
+        title: "Ficha Larousse: Frutas Exóticas y Hortalizas Dulces",
+        meta: "Fuente: Larousse Postres (Pierre Hermé) | Piña, plátano, maracuyá, mango, guayaba, zanahoria, calabaza, boniato",
+        defaultMinutes: 10,
+        blocks: [
+          {
+            subtitle: "Insumos clave de la ficha",
+            items: [
+              { name: "Frutas tropicales (piña, plátano, maracuyá, mango, papaya, guayaba)", qty: 100, unit: "g de referencia" },
+              { name: "Hortalizas de uso pastelero (zanahoria, calabaza, boniato, ruibarbo)", qty: 100, unit: "g de referencia" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🌡️", mins: 3, text: "Conservar plátano y piña en lugar fresco (no en refrigerador, donde el frío daña o ennegrece); filtrar pulpa de maracuyá si se desea retirar semillas." },
+          { picto: "🥕", mins: 5, text: "Rallar zanahoria o cocer y hacer puré de calabaza o boniato para pasteles, muffins, pudines y confituras." },
+          { picto: "🍍", mins: 10, text: "Integrar frutas tropicales y hortalizas dulces en sorbetes, tartas, compotas, mousses y bizcochos especiados." }
+        ],
+        note: "El ruibarbo y la calabaza combinan muy bien con especias como jengibre, canela o nuez moscada.",
+        quiz: {
+          q: "¿Por qué no conviene guardar plátanos o piñas en el frigorífico según la ficha?",
+          options: ["Porque el frío afecta su calidad y ennegrece el plátano", "Porque se vuelven salados", "Porque pierden el azúcar"],
+          answer: 0,
+          feedback: "¡Exacto! Es mejor mantenerlos en un lugar fresco."
+        }
+      },
+      {
+        id: "larousse-frutos-secos-desecados",
+        category: "Repostería",
+        title: "Ficha Larousse: Frutos Secos y Frutas Desecadas",
+        meta: "Fuente: Larousse Postres (Pierre Hermé) | Almendra, avellana, nuez, pacana, pistacho, coco, orejones, pasas, ciruelas pasas",
+        defaultMinutes: 15,
+        blocks: [
+          {
+            subtitle: "Insumos clave de la ficha",
+            items: [
+              { name: "Frutos secos (almendra, avellana, nuez, pacana, pistacho, coco)", qty: 100, unit: "g de referencia (ricos en lípidos)" },
+              { name: "Frutas desecadas (orejones, higos secos, ciruelas pasas, uvas pasas)", qty: 100, unit: "g de referencia" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "💧", mins: 10, text: "Rehidratar orejones, ciruelas pasas o uvas pasas en agua tibia, té, vino o ron antes de incorporarlas a tartas, compotas o masas." },
+          { picto: "🥜", mins: 5, text: "Verificar frescor de nueces y frutos secos (ricos en grasas, pueden enranciarse); moler, picar o tostar para bizcochos, frangipane y crujientes." },
+          { picto: "🧁", mins: 15, text: "Utilizar en masas quebradas, cremas de almendra o pistacho, arroz con leche, pudines y decoraciones." }
+        ],
+        note: "Al deshidratarse, las frutas secas concentran azúcares y energía, aunque pierden vitamina C por el calor.",
+        quiz: {
+          q: "¿Qué se recomienda hacer con orejones y ciruelas pasas antes de usarlos en muchas preparaciones?",
+          options: ["Remojarlos/rehidratarlos en líquido tibio (agua, té, vino o ron)", "Freírlos en aceite hirviendo", "Molerse en seco sin revisar"],
+          answer: 0,
+          feedback: "¡Correcto! Remojarlos ayuda a rehidratarlos y mejorar su textura."
+        }
+      },
+      {
+        id: "larousse-especias-hierbas-flores",
+        category: "Repostería",
+        title: "Ficha Larousse: Especias, Hierbas Aromáticas y Flores",
+        meta: "Fuente: Larousse Postres (Pierre Hermé) | Vainilla, canela, cardamomo, anís, menta, verbena, rosa, jazmín, lavanda",
+        defaultMinutes: 10,
+        blocks: [
+          {
+            subtitle: "Insumos clave de la ficha",
+            items: [
+              { name: "Especias (vainilla, canela, clavo, nuez moscada, jengibre, cardamomo, anís)", qty: 5, unit: "g de referencia (dosificar con precisión)" },
+              { name: "Hierbas y flores (menta, toronjil, verbena, rosa, jazmín, espliego/lavanda)", qty: 10, unit: "g de referencia" }
+            ]
+          }
+        ],
+        steps: [
+          { picto: "🫙", mins: 2, text: "Guardar especias, semillas y flores secas en tarros herméticos a temperatura ambiente (evitar la nevera para no apagar su aroma)." },
+          { picto: "🌿", mins: 8, text: "Infusionar vainilla, anís estrellado, cardamomo, verbena o flores comestibles (retirando pistilos/estambres si aplica) en leches, cremas o almíbares." },
+          { picto: "🌸", mins: 5, text: "Decorar o perfumar postres con moderación cuidando el equilibrio de sabores." }
+        ],
+        note: "Las especias y aromas concentrados se dosifican con cuidado para realzar cremas, compotas, galletas, helados y jarabes sin saturar.",
+        quiz: {
+          q: "¿Dónde se recomienda conservar las especias secas según Larousse Postres?",
+          options: ["En tarro hermético a temperatura ambiente", "En el congelador destapadas", "Al sol directo"],
+          answer: 0,
+          feedback: "¡Muy bien! El tarro hermético a temperatura ambiente protege su aroma."
+        }
+      }
+    ];
+
+    let completedCount = 0;
+
+    let globalTimerSeconds = 15 * 60;
+    let globalTimerInterval = null;
+
+    let practiceTimerSeconds = 15 * 60;
+    let practiceTimerInterval = null;
+    let currentPracticeId = null;
+
+    const checklistState = {};
+    const quizAnsweredState = {};
+    const weighedIngredients = {};
+    let stepMode = "all"; // "all" | "focus"
+    let activeStepIndex = 0;
+
+    function updateSummary() {
+      const panCount = RECIPES.filter(r => r.category === "Panadería").length;
+      const repCount = RECIPES.filter(r => r.category === "Repostería").length;
+      document.getElementById("catalogSummary").textContent =
+        `Total en recetario: ${RECIPES.length} entradas (${panCount} de Panadería · ${repCount} de Repostería)`;
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll("main section").forEach(s => s.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    function filterRecipes() {
+      const cat = document.getElementById("categoryFilter").value;
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const select = document.getElementById("recipeSelect");
+      const prevSelected = select.value;
+
+      const filtered = RECIPES.filter(r => {
+        const matchCat = cat === "all" || r.category === cat;
+        const matchText =
+          !q ||
+          r.title.toLowerCase().includes(q) ||
+          r.meta.toLowerCase().includes(q) ||
+          r.blocks.some(b => b.items.some(i => i.name.toLowerCase().includes(q)));
+        return matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        select.innerHTML = `<option value="">Sin coincidencias</option>`;
+        document.getElementById("recipeCard").innerHTML =
+          `<p style="color:var(--muted);">No se encontraron recetas o fichas con "<strong>${q}</strong>". Intenta con otro término.</p>`;
+        document.getElementById("checklistCard").innerHTML = "";
+        document.getElementById("practiceTimerCard").innerHTML = "";
+        document.getElementById("quizCard").innerHTML = "";
+        return;
+      }
+
+      select.innerHTML = filtered
+        .map(r => `<option value="${r.id}">[${r.category}] ${r.title}</option>`)
+        .join("");
+
+      if (filtered.some(r => r.id === prevSelected)) {
+        select.value = prevSelected;
+      }
+
+      renderRecipe();
+    }
+
+    function setScalePreset(val) {
+      document.getElementById("scaleFactor").value = val;
+      renderRecipe();
+    }
+
+    function formatScaledQty(qty, factor, unitMode) {
+      const grams = qty * factor;
+      if (unitMode === "kg") {
+        return `${+(grams / 1000).toFixed(3)} kg`;
+      }
+      if (unitMode === "oz") {
+        return `${+(grams * 0.03527396).toFixed(2)} oz`;
+      }
+      return `${+grams.toFixed(2)} g`;
+    }
+
+    function getDefaultStepsForChecklist(recipe) {
+      const base = [
+        "Higiene personal, lavado de manos y revisión de mise en place.",
+        "Pesaje y medición de ingredientes según el factor de escalado."
+      ];
+      const recipeSteps = recipe.steps.map(s => s.text);
+      const closing = [
+        "Limpieza del área de trabajo y registro de evidencia fotográfica."
+      ];
+      return [...base, ...recipeSteps, ...closing];
+    }
+
+    function renderRecipe() {
+      const id = document.getElementById("recipeSelect").value;
+      const recipe = RECIPES.find(r => r.id === id);
+      if (!recipe) return;
+
+      if (currentPracticeId !== recipe.id) {
+        activeStepIndex = 0;
+      }
+
+      const factor = parseFloat(document.getElementById("scaleFactor").value) || 1;
+      const unitMode = document.getElementById("unitSelect").value;
+      const tagClass = recipe.category === "Panadería" ? "tag-pan" : "tag-rep";
+
+      if (!weighedIngredients[recipe.id]) {
+        weighedIngredients[recipe.id] = {};
+      }
+      const ingState = weighedIngredients[recipe.id];
+      const totalIngs = recipe.blocks.reduce((acc, b) => acc + b.items.length, 0);
+      const weighedCount = Object.values(ingState).filter(Boolean).length;
+
+      const blocksHtml = recipe.blocks
+        .map((blk, bIdx) => {
+          const rows = blk.items
+            .map((ing, iIdx) => {
+              const key = `${bIdx}-${iIdx}`;
+              const checked = !!ingState[key];
+              const formatted = formatScaledQty(ing.qty, factor, unitMode);
+              return `
+                <tr class="${checked ? "ing-weighed" : ""}" onclick="toggleIngredient('${recipe.id}', '${key}')" style="cursor:pointer;">
+                  <td><input type="checkbox" class="ing-check" ${checked ? "checked" : ""} onclick="event.stopPropagation(); toggleIngredient('${recipe.id}', '${key}')" /></td>
+                  <td>${ing.name}</td>
+                  <td><strong>${formatted}</strong> <span style="color:var(--muted); font-size:0.82rem;">(${ing.unit})</span></td>
+                </tr>`;
+            })
+            .join("");
+
+          return `
+            <div class="sub-heading">
+              <span>${blk.subtitle}</span>
+              <span style="font-size:0.82rem; font-weight:normal; color:var(--muted);">Toca un ingrediente para marcarlo como pesado</span>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:42px;">Listo</th>
+                  <th>Ingrediente / Insumo</th>
+                  <th>Cantidad (${factor}×)</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>`;
+        })
+        .join("");
+
+      if (activeStepIndex >= recipe.steps.length) {
+        activeStepIndex = 0;
+      }
+      const currentStep = recipe.steps[activeStepIndex];
+
+      const focusHtml = `
+        <div class="focus-step-box">
+          <div class="focus-step-top">
+            <span class="tag tag-dua" style="margin:0;">Paso ${activeStepIndex + 1} de ${recipe.steps.length}</span>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+              <button type="button" class="btn-secondary" onclick="prevStep('${recipe.id}')" ${activeStepIndex === 0 ? "disabled" : ""}>← Anterior</button>
+              <button type="button" class="btn-secondary" onclick="nextStep('${recipe.id}')" ${activeStepIndex === recipe.steps.length - 1 ? "disabled" : ""}>Siguiente →</button>
+              ${currentStep.mins ? `<button type="button" class="btn" onclick="loadStepTimer(${currentStep.mins})">⏱ Usar ${currentStep.mins} min</button>` : ""}
+            </div>
+          </div>
+          <div style="display:flex; gap:0.75rem; align-items:flex-start; margin-top:0.5rem;">
+            <div class="step-picto" style="font-size:1.8rem;">${currentStep.picto}</div>
+            <div style="font-size:1rem;"><strong>Paso ${activeStepIndex + 1}:</strong> ${currentStep.text}</div>
+          </div>
+        </div>`;
+
+      const allStepsHtml = recipe.steps
+        .map(
+          (st, idx) => `
+          <div class="step-item ${idx === activeStepIndex ? "current-step" : ""}" onclick="selectStep('${recipe.id}', ${idx})">
+            <div class="step-picto" aria-hidden="true">${st.picto}</div>
+            <div style="flex:1;">
+              <strong>Paso ${idx + 1}:</strong> ${st.text}
+            </div>
+            ${st.mins ? `<button type="button" class="btn-secondary" onclick="event.stopPropagation(); loadStepTimer(${st.mins})">⏱ ${st.mins}m</button>` : ""}
+          </div>`
+        )
+        .join("");
+
+      const noteHtml = recipe.note ? `<div class="note-box"><strong>Nota técnica:</strong> ${recipe.note}</div>` : "";
+
+      document.getElementById("recipeCard").innerHTML = `
+        <div class="recipe-header-top">
+          <div>
+            <span class="tag ${tagClass}">${recipe.category}</span>
+            <span class="tag tag-dua">Mise en place: ${weighedCount}/${totalIngs}</span>
+            <h2>${recipe.title}</h2>
+            <p style="color:var(--muted); margin-top:0.25rem;">${recipe.meta}</p>
+          </div>
+          <div class="recipe-actions">
+            <button type="button" class="btn-secondary" onclick="clearWeighed('${recipe.id}')">Limpiar pesaje</button>
+            <button type="button" class="btn-secondary" onclick="speakRecipe()">🔊 Leer</button>
+            <button type="button" class="btn-secondary" onclick="stopSpeech()">⏹ Detener</button>
+            <button type="button" class="btn-secondary" onclick="window.print()">🖨 Imprimir</button>
+          </div>
+        </div>
+
+        ${blocksHtml}
+
+        <div class="step-mode-bar">
+          <h3 style="color:var(--primary-dark); margin:0;">Elaboración / Guía</h3>
+          <div style="display:flex; gap:0.4rem;">
+            <button type="button" class="btn-secondary ${stepMode === "all" ? "active-pill" : ""}" onclick="setStepMode('${recipe.id}', 'all')">Todos los pasos</button>
+            <button type="button" class="btn-secondary ${stepMode === "focus" ? "active-pill" : ""}" onclick="setStepMode('${recipe.id}', 'focus')">Paso a paso enfocado</button>
+          </div>
+        </div>
+
+        ${stepMode === "focus" ? focusHtml : allStepsHtml}
+        ${noteHtml}
+      `;
+
+      renderChecklist(recipe);
+      renderPracticeTimer(recipe);
+      renderQuiz(recipe);
+    }
+
+    function toggleIngredient(recipeId, key) {
+      if (!weighedIngredients[recipeId]) weighedIngredients[recipeId] = {};
+      weighedIngredients[recipeId][key] = !weighedIngredients[recipeId][key];
+      renderRecipe();
+    }
+
+    function clearWeighed(recipeId) {
+      weighedIngredients[recipeId] = {};
+      renderRecipe();
+    }
+
+    function setStepMode(recipeId, mode) {
+      stepMode = mode;
+      renderRecipe();
+    }
+
+    function selectStep(recipeId, idx) {
+      activeStepIndex = idx;
+      renderRecipe();
+    }
+
+    function prevStep(recipeId) {
+      if (activeStepIndex > 0) {
+        activeStepIndex--;
+        renderRecipe();
+      }
+    }
+
+    function nextStep(recipeId) {
+      const recipe = RECIPES.find(r => r.id === recipeId);
+      if (recipe && activeStepIndex < recipe.steps.length - 1) {
+        activeStepIndex++;
+        renderRecipe();
+      }
+    }
+
+    function loadStepTimer(mins) {
+      pausePracticeTimer();
+      practiceTimerSeconds = mins * 60;
+      const input = document.getElementById("practiceMinutes");
+      if (input) input.value = mins;
+      updatePracticeTimerDisplay();
+      document.getElementById("practiceTimerCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderChecklist(recipe) {
+      const items = getDefaultStepsForChecklist(recipe);
+      if (!checklistState[recipe.id]) {
+        checklistState[recipe.id] = new Array(items.length).fill(false);
+      }
+      const states = checklistState[recipe.id];
+      const doneCount = states.filter(Boolean).length;
+
+      const listHtml = items
+        .map((txt, idx) => {
+          const checked = states[idx] ? "checked" : "";
+          const doneClass = states[idx] ? "done" : "";
+          return `
+            <label class="checklist-item ${doneClass}">
+              <input type="checkbox" ${checked} onchange="toggleChecklistItem('${recipe.id}', ${idx})" />
+              <span>${txt}</span>
+            </label>`;
+        })
+        .join("");
+
+      document.getElementById("checklistCard").innerHTML = `
+        <span class="tag tag-dua">Check-list de práctica</span>
+        <h3>Pasos para completar: ${recipe.title}</h3>
+        <p class="count-info" style="margin-top:0.25rem;">Completados: <strong>${doneCount}</strong> de <strong>${items.length}</strong> pasos</p>
+        ${listHtml}
+      `;
+    }
+
+    function toggleChecklistItem(recipeId, idx) {
+      if (!checklistState[recipeId]) return;
+      checklistState[recipeId][idx] = !checklistState[recipeId][idx];
+      const recipe = RECIPES.find(r => r.id === recipeId);
+      if (recipe) renderChecklist(recipe);
+    }
+
+    function renderPracticeTimer(recipe) {
+      if (currentPracticeId !== recipe.id) {
+        pausePracticeTimer();
+        currentPracticeId = recipe.id;
+        practiceTimerSeconds = (recipe.defaultMinutes || 15) * 60;
+      }
+
+      document.getElementById("practiceTimerCard").innerHTML = `
+        <span class="tag tag-dua">Cronómetro de la práctica</span>
+        <h3>Temporizador — ${recipe.title}</h3>
+        <div class="timer-box">
+          <label for="practiceMinutes">Minutos:</label>
+          <input type="number" id="practiceMinutes" value="${Math.max(1, Math.ceil(practiceTimerSeconds / 60))}" min="1" max="240" style="width:80px;" onchange="setPracticeMinutes()" />
+          <button class="btn" onclick="startPracticeTimer()">Iniciar</button>
+          <button class="btn-secondary" onclick="pausePracticeTimer()">Pausar</button>
+          <button class="btn-secondary" onclick="resetPracticeTimer()">Reiniciar</button>
+          <span class="timer-display" id="practiceTimerDisplay">${formatSeconds(practiceTimerSeconds)}</span>
+        </div>
+      `;
+    }
+
+    function formatSeconds(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updatePracticeTimerDisplay() {
+      const el = document.getElementById("practiceTimerDisplay");
+      if (el) el.textContent = formatSeconds(practiceTimerSeconds);
+    }
+
+    function setPracticeMinutes() {
+      pausePracticeTimer();
+      const mins = parseInt(document.getElementById("practiceMinutes").value, 10) || 15;
+      practiceTimerSeconds = mins * 60;
+      updatePracticeTimerDisplay();
+    }
+
+    function startPracticeTimer() {
+      if (practiceTimerInterval) return;
+      practiceTimerInterval = setInterval(() => {
+        if (practiceTimerSeconds > 0) {
+          practiceTimerSeconds--;
+          updatePracticeTimerDisplay();
+        } else {
+          pausePracticeTimer();
+          alert("¡Tiempo de práctica finalizado!");
+        }
+      }, 1000);
+    }
+
+    function pausePracticeTimer() {
+      clearInterval(practiceTimerInterval);
+      practiceTimerInterval = null;
+    }
+
+    function resetPracticeTimer() {
+      setPracticeMinutes();
+    }
+
+    function renderQuiz(recipe) {
+      const qData = recipe.quiz;
+      if (!qData) {
+        document.getElementById("quizCard").innerHTML = "";
+        return;
+      }
+      const chosen = quizAnsweredState[recipe.id];
+
+      const optionsHtml = qData.options
+        .map((opt, idx) => {
+          let cls = "quiz-option";
+          if (chosen !== undefined) {
+            if (idx === qData.answer) cls += " correct";
+            else if (idx === chosen) cls += " wrong";
+          }
+          return `<button class="${cls}" onclick="answerQuiz('${recipe.id}', ${idx})">${opt}</button>`;
+        })
+        .join("");
+
+      let fbHtml = "";
+      if (chosen !== undefined) {
+        if (chosen === qData.answer) {
+          fbHtml = `<div class="status-ok">${qData.feedback}</div>`;
+        } else {
+          fbHtml = `<div class="note-box" style="background:var(--err-soft); border-color:#feb2b2; color:var(--err);">Revisa el paso o la nota técnica e inténtalo de nuevo.</div>`;
+        }
+      }
+
+      document.getElementById("quizCard").innerHTML = `
+        <span class="tag tag-dua">Refuerzo del conocimiento</span>
+        <h3>Reto rápido para el alumno</h3>
+        <p style="margin-top:0.35rem;"><strong>${qData.q}</strong></p>
+        ${optionsHtml}
+        ${fbHtml}
+      `;
+    }
+
+    function answerQuiz(recipeId, optionIdx) {
+      quizAnsweredState[recipeId] = optionIdx;
+      const recipe = RECIPES.find(r => r.id === recipeId);
+      if (recipe) renderQuiz(recipe);
+    }
+
+    function speakRecipe() {
+      if (!("speechSynthesis" in window)) return;
+      stopSpeech();
+      const id = document.getElementById("recipeSelect").value;
+      const factor = parseFloat(document.getElementById("scaleFactor").value) || 1;
+      const recipe = RECIPES.find(r => r.id === id);
+      if (!recipe) return;
+
+      const ingText = recipe.blocks
+        .flatMap(b => b.items.map(i => `${+(i.qty * factor).toFixed(2)} gramos de ${i.name}`))
+        .join(", ");
+      const stepText = recipe.steps.map((s, idx) => `Paso ${idx + 1}: ${s.text}`).join(". ");
+      const utter = new SpeechSynthesisUtterance(
+        `${recipe.category}. ${recipe.title}. Ingredientes: ${ingText}. Elaboración: ${stepText}`
+      );
+      utter.lang = "es-MX";
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function updateGlobalTimerDisplay() {
+      document.getElementById("timerDisplay").textContent = formatSeconds(globalTimerSeconds);
+    }
+
+    function startGlobalTimer() {
+      if (globalTimerInterval) return;
+      globalTimerInterval = setInterval(() => {
+        if (globalTimerSeconds > 0) {
+          globalTimerSeconds--;
+          updateGlobalTimerDisplay();
+        } else {
+          pauseGlobalTimer();
+          alert("¡Tiempo finalizado en el taller SensoChef!");
+        }
+      }, 1000);
+    }
+
+    function pauseGlobalTimer() {
+      clearInterval(globalTimerInterval);
+      globalTimerInterval = null;
+    }
+
+    function resetGlobalTimer() {
+      pauseGlobalTimer();
+      const mins = parseInt(document.getElementById("timerMinutes").value, 10) || 15;
+      globalTimerSeconds = mins * 60;
+      updateGlobalTimerDisplay();
+    }
+
+    function previewPhoto(event) {
+      const file = event.target.files[0];
+      const img = document.getElementById("photoPreview");
+      if (!file) return;
+      img.src = URL.createObjectURL(file);
+      img.style.display = "block";
+    }
+
+    function markCompleted() {
+      completedCount++;
+      const pct = Math.min(100, completedCount * 10);
+      document.getElementById("progressBar").style.width = `${pct}%`;
+      document.getElementById("progressText").textContent = `Prácticas completadas: ${completedCount}`;
+      const name = document.getElementById("studentName").value.trim() || "Estudiante/Equipo";
+      document.getElementById("completedMsg").innerHTML =
+        `<span class="status-ok">Evidencia registrada para ${name}</span>`;
+    }
+
+    document.getElementById("timerMinutes").addEventListener("change", resetGlobalTimer);
+    updateSummary();
+    filterRecipes();
+    updateGlobalTimerDisplay();
+  </script>
+</body>
+</html>
